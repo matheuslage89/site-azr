@@ -1,116 +1,2537 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AZR // Alternative Zouk Rio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #f4f4f5; }
-        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZR — Alternative Zouk Rio | Festival Internacional</title>
+  <meta name="description" content="AZR — Alternative Zouk Rio. O congresso internacional de Zouk Alternativo no Rio de Janeiro, bailes até o amanhecer e curadoria musical de ponta." />
+  <meta name="theme-color" content="#050507" />
+
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/matheuslage89/azr-assets/0295d3fdb83b6a14a945edc5e99aecc362162af7/AZR%20logo%20Brilho%20Tratada.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AZR — Alternative Zouk Rio | Festival Internacional" />
+  <meta property="og:description" content="Toda a criatividade e conexão do Zouk Alternativo numa experiência intensiva de tirar o fôlego no Rio de Janeiro. 2 a 3 de Janeiro." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/matheuslage89/azr-assets/0295d3fdb83b6a14a945edc5e99aecc362162af7/AZR%20logo%20Brilho%20Tratada.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050507',
+            card: '#0E0E12',
+            surface: '#16161C',
+            gold: {
+              200: '#FEF08A',
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+              700: '#A16207',
+            }
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 38px -6px rgba(250, 204, 21, 0.5)',
+            'gold-soft': '0 10px 40px -15px rgba(234, 179, 8, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #050507;
+      color: #FAFAFA;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Montserrat', sans-serif; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FDE047 35%, #FACC15 68%, #CA8A04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #FEF08A 0%, #FACC15 48%, #CA8A04 100%);
+    }
+    .gold-border-glow {
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      box-shadow: 0 0 32px rgba(250, 204, 21, 0.1);
+    }
+    .glass-nav {
+      background: rgba(5, 5, 7, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-logo-radial-fade {
+      -webkit-mask-image: radial-gradient(circle at center, #000 28%, rgba(0, 0, 0, 0.55) 40%, transparent 50%);
+      mask-image: radial-gradient(circle at center, #000 28%, rgba(0, 0, 0, 0.55) 40%, transparent 50%);
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050507; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FACC15; }
+
+    .leaflet-container { background: #08080B; font-family: 'Inter', sans-serif; }
+    .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(75%); }
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #0E0E12 !important;
+      color: #FAFAFA !important;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75) !important;
+    }
+    .leaflet-popup-close-button { color: #A1A1AA !important; }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.85);
+      border: 2px solid #050507;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #FACC15;
+      animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-orange-500 selection:text-white">
+<body class="bg-obsidian text-[#FAFAFA] antialiased selection:bg-gold-400 selection:text-black">
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <span class="text-2xl font-black tracking-tighter text-white">AZR<span class="text-orange-500">.</span></span>
-            <a href="#passes" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
-                Garantir Passe
-            </a>
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/10 transition-all duration-300">
+    <div class="w-full max-w-[1440px] pl-2 pr-4 sm:pl-3 sm:pr-6 lg:pl-4 lg:pr-8">
+      <div class="flex items-center justify-between h-14 md:h-16 overflow-visible">
+        <a href="#hero" class="flex items-center gap-3 shrink-0 group relative z-10">
+          <img
+            id="navbar-logo-img"
+            src=""
+            alt="AZR Logo"
+            class="hidden h-[86px] md:h-[96px] max-w-[190px] md:max-w-[240px] w-auto object-contain hero-logo-radial-fade select-none group-hover:scale-105 transition-transform"
+          />
+          <div id="navbar-logo-fallback" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center text-black font-display font-black text-lg tracking-tighter shadow-gold-glow group-hover:scale-105 transition-transform">
+              AZR
+            </div>
+            <div class="hidden sm:block leading-tight">
+              <span class="block font-display font-extrabold text-sm tracking-widest text-white">ALTERNATIVE</span>
+              <span class="block text-[11px] font-semibold tracking-[0.22em] text-gold-400">ZOUK RIO</span>
+            </div>
+          </div>
+        </a>
+
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-semibold uppercase tracking-wider text-[#A1A1AA]"></nav>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="flex items-center bg-card border border-white/10 rounded-lg p-1" role="group" aria-label="Language switcher">
+            <button onclick="setLanguage('pt')" data-lang-btn="pt" class="px-2.5 py-1 text-xs font-bold rounded-md transition-all">PT</button>
+            <button onclick="setLanguage('en')" data-lang-btn="en" class="px-2.5 py-1 text-xs font-bold rounded-md transition-all">EN</button>
+            <button onclick="setLanguage('es')" data-lang-btn="es" class="px-2.5 py-1 text-xs font-bold rounded-md transition-all">ES</button>
+          </div>
+
+          <a href="#passes" data-i18n="nav.cta" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl gold-gradient-bg text-black font-display font-extrabold text-xs md:text-sm uppercase tracking-wider shadow-gold-glow hover:brightness-110 transition-all">
+            Garantir Passe
+          </a>
+
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-card border border-white/10 text-white hover:border-gold-400/50 transition-colors" aria-label="Abrir Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
         </div>
-    </nav>
+      </div>
+    </div>
 
-    <!-- Hero -->
-    <section class="min-h-screen flex items-center justify-center text-center px-4 pt-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-950/30 via-zinc-950 to-zinc-950">
-        <div class="max-w-3xl">
-            <span class="inline-block py-1 px-3 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-semibold tracking-widest uppercase mb-6">
-                Rio de Janeiro • Brasil
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#08080B] border-t border-white/10 px-4 py-5 space-y-3"></div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-start gap-2 sm:gap-3 pt-20 md:pt-20 pb-6 sm:pb-8 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          id="hero-bg-img"
+          src="https://raw.githubusercontent.com/matheuslage89/azr-assets/c7339e21e11cbefd34a939fe8a9ea52f4007ae21/Fundo%20Couro%20Preto.png"
+          alt="Fundo Couro Preto — Alternative Zouk Rio"
+          class="w-full h-full object-cover opacity-85"
+        />
+        <video id="hero-bg-video" class="hidden w-full h-full object-cover opacity-85" autoplay muted loop playsinline></video>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050507]/45 via-[#050507]/15 to-[#050507]/90"></div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 -mt-20 sm:-mt-32 md:-mt-40 flex flex-col items-center text-center">
+        <img
+          id="hero-main-logo-img"
+          src="https://raw.githubusercontent.com/matheuslage89/azr-assets/0295d3fdb83b6a14a945edc5e99aecc362162af7/AZR%20logo%20Brilho%20Tratada.jpg"
+          alt="Logo Oficial — Alternative Zouk Rio"
+          class="w-[440px] h-[440px] sm:w-[580px] sm:h-[580px] md:w-[680px] md:h-[680px] object-contain hero-logo-radial-fade select-none pointer-events-none"
+        />
+
+        <h1 id="hero-title-fallback" class="hidden font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] uppercase py-8">
+          <span class="block text-white">ALTERNATIVE</span>
+          <span class="block gold-gradient-text">ZOUK RIO</span>
+        </h1>
+      </div>
+
+      <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 -mt-20 sm:-mt-32 md:-mt-40 text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/55 border border-gold-400/35 backdrop-blur-md mb-2 shadow-gold-soft">
+          <span class="w-2 h-2 rounded-full bg-gold-300 animate-ping"></span>
+          <span id="hero-badge" class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-gold-200"></span>
+        </div>
+
+        <p id="hero-subtitle" class="max-w-2xl mx-auto text-sm sm:text-lg text-zinc-200 font-normal leading-relaxed mb-3 sm:mb-4"></p>
+
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <a href="#passes" id="hero-btn-primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 rounded-xl gold-gradient-bg text-black font-display font-black text-sm uppercase tracking-wider shadow-gold-glow hover:scale-[1.03] hover:brightness-110 transition-all">
+            <span></span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <button onclick="openTeaserModal()" id="hero-btn-secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 rounded-xl bg-black/55 hover:bg-black/75 border border-white/20 hover:border-gold-400/60 text-white font-display font-bold text-sm uppercase tracking-wider backdrop-blur-md transition-all">
+            <span class="w-7 h-7 rounded-full bg-gold-400/20 border border-gold-400/50 flex items-center justify-center text-gold-400">
+              <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <h1 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-6">
-                ALTERNATIVE <span class="text-orange-500">ZOUK</span> RIO
-            </h1>
-            <p class="text-zinc-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-                Conexão, musicalidade e evolução. Uma imersão nas vertentes contemporâneas do Brazilian Zouk no coração do Rio.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#passes" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-8 py-4 rounded-xl text-lg transition shadow-lg shadow-orange-600/20">
-                    Ver Passes e Lotes
-                </a>
-                <a href="#sobre" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-8 py-4 rounded-xl text-lg transition">
-                    Saiba Mais
-                </a>
-            </div>
+            <span id="hero-btn-secondary-text"></span>
+          </button>
         </div>
+
+        <div class="mt-4 sm:mt-6 flex justify-center">
+          <a href="#conceito" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-gold-400 transition-colors">
+            <span data-i18n="hero.scroll" class="text-[10px] font-bold uppercase tracking-[0.25em]">Explorar</span>
+            <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Passes -->
-    <section id="passes" class="py-24 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-5xl font-black text-white mb-4">GARANTA SEU LUGAR</h2>
-            <p class="text-zinc-400">Selecione a modalidade ideal e finalize no Pix ou Cartão.</p>
+    <!-- 2. O CONCEITO -->
+    <section id="conceito" class="py-20 sm:py-28 relative border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-gold-400">
+              <span class="w-8 h-[1px] bg-gold-400"></span>
+              <span data-i18n="conceito.eyebrow">O CONCEITO AZR</span>
+            </div>
+            <h2 id="conceito-title" class="font-display font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white leading-tight"></h2>
+            <p id="conceito-text" class="text-[#A1A1AA] text-base sm:text-lg leading-relaxed"></p>
+            <div id="conceito-pillars" class="grid sm:grid-cols-3 gap-4 pt-4"></div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div id="conceito-media-card" class="relative rounded-2xl overflow-hidden bg-card gold-border-glow group">
+              <div class="aspect-video relative">
+                <img id="conceito-banner-img" src="" alt="AZR Concept Showcase" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/30 to-transparent"></div>
+                <div id="conceito-play-overlay" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center">
+                  <div class="relative w-16 h-16 rounded-full gold-gradient-bg flex items-center justify-center text-black shadow-gold-glow pulse-ring group-hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                  <span id="conceito-video-label" class="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-gold-200 bg-black/65 px-3 py-1.5 rounded-full border border-gold-400/30"></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <!-- Card 1 -->
-            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-8 flex flex-col justify-between">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Lote Promocional</span>
-                    <h3 class="text-2xl font-bold text-white mt-2">Full Pass</h3>
-                    <p class="text-4xl font-black text-white my-6">R$ 000<span class="text-sm font-normal text-zinc-400">,00</span></p>
-                    <ul class="space-y-3 text-zinc-300 text-sm mb-8">
-                        <li>✓ Acesso a todos os workshops</li>
-                        <li>✓ Acesso a todas as festas oficiais</li>
-                        <li>✓ Certificado de participação</li>
-                    </ul>
-                </div>
-                <a href="#" target="_blank" class="w-full block text-center bg-white hover:bg-zinc-200 text-zinc-950 font-bold py-3.5 rounded-xl transition">
-                    Comprar Full Pass
-                </a>
-            </div>
-
-            <!-- Card 2 (Destaque) -->
-            <div class="bg-zinc-900 border-2 border-orange-500 rounded-2xl p-8 flex flex-col justify-between relative shadow-2xl shadow-orange-500/10">
-                <span class="absolute -top-3.5 right-6 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Mais Procurado</span>
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Lote Promocional • 2 Pessoas</span>
-                    <h3 class="text-2xl font-bold text-white mt-2">Couple Pass</h3>
-                    <p class="text-4xl font-black text-white my-6">R$ 000<span class="text-sm font-normal text-zinc-400">,00</span></p>
-                    <ul class="space-y-3 text-zinc-300 text-sm mb-8">
-                        <li>✓ 2 Full Passes completos (1 Leader + 1 Follower)</li>
-                        <li>✓ Desconto especial na inscrição em dupla</li>
-                        <li>✓ Acesso a todas as festas</li>
-                    </ul>
-                </div>
-                <a href="#" target="_blank" class="w-full block text-center bg-orange-600 hover:bg-orange-500 text-white font-bold py-3.5 rounded-xl transition">
-                    Comprar Couple Pass
-                </a>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-8 flex flex-col justify-between">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Somente Bailes</span>
-                    <h3 class="text-2xl font-bold text-white mt-2">Party Pass</h3>
-                    <p class="text-4xl font-black text-white my-6">R$ 000<span class="text-sm font-normal text-zinc-400">,00</span></p>
-                    <ul class="space-y-3 text-zinc-300 text-sm mb-8">
-                        <li>✓ Acesso a todas as festas oficiais do evento</li>
-                        <li>✓ DJs nacionais e internacionais</li>
-                        <li>✗ Não inclui workshops diurnos</li>
-                    </ul>
-                </div>
-                <a href="#" target="_blank" class="w-full block text-center bg-white hover:bg-zinc-200 text-zinc-950 font-bold py-3.5 rounded-xl transition">
-                    Comprar Party Pass
-                </a>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <footer class="border-t border-zinc-900 py-10 text-center text-zinc-500 text-sm">
-        <p>© Alternative Zouk Rio (AZR). Todos os direitos reservados.</p>
-    </footer>
+    <!-- 3. ARTISTAS -->
+    <section id="Artistas" class="py-20 sm:py-28 bg-[#08080B] border-t border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="Artistas.eyebrow"></span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4" data-i18n="Artistas.title"></h2>
+          <p class="text-[#A1A1AA] text-base sm:text-lg" data-i18n="Artistas.subtitle"></p>
+        </div>
+        <div id="Artistas-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
 
+    <!-- 4. DJS -->
+    <section id="djs" class="py-20 sm:py-28 border-t border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="djs.eyebrow"></span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4" data-i18n="djs.title"></h2>
+          <p class="text-[#A1A1AA] text-base sm:text-lg" data-i18n="djs.subtitle"></p>
+        </div>
+        <div id="djs-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. PROGRAMAÇÃO -->
+    <section id="programacao" class="py-20 sm:py-28 bg-[#08080B] border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="programacao.eyebrow"></span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4" data-i18n="programacao.title"></h2>
+          <p class="text-[#A1A1AA] text-base sm:text-lg" data-i18n="programacao.subtitle"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div id="programacao-slots" class="lg:col-span-7 grid sm:grid-cols-2 gap-5"></div>
+
+          <div class="lg:col-span-5 bg-card rounded-2xl p-5 gold-border-glow">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-400" data-i18n="programacao.arteTitulo"></span>
+              <span class="text-[11px] text-[#A1A1AA]" data-i18n="programacao.cliqueAmpliar"></span>
+            </div>
+
+            <div onclick="openScheduleLightbox()" class="relative rounded-xl overflow-hidden border border-white/10 cursor-zoom-in group bg-obsidian">
+              <img id="schedule-poster-img" src="" alt="Cronograma Oficial AZR" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-black/80 border border-gold-400/40 text-xs font-bold uppercase tracking-wider text-gold-200 flex items-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                  <span data-i18n="programacao.ampliarBtn"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row gap-3">
+              <button onclick="openScheduleLightbox()" class="flex-1 py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-wider text-white transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span data-i18n="programacao.verTelaCheia"></span>
+              </button>
+              <a id="schedule-download-btn" href="#" download="AZR-Cronograma-Oficial.svg" class="flex-1 py-3 px-4 rounded-xl gold-gradient-bg text-black text-xs font-display font-extrabold uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span data-i18n="programacao.baixarBtn"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PASSES E LOTES -->
+    <section id="passes" class="py-20 sm:py-28 border-t border-white/5 relative">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(250,204,21,0.09)_0%,transparent_60%)] pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="passes.eyebrow"></span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4" data-i18n="passes.title"></h2>
+          <p class="text-[#A1A1AA] text-base sm:text-lg" data-i18n="passes.subtitle"></p>
+        </div>
+
+        <div class="mb-14">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#A1A1AA]" data-i18n="passes.historicoLotes"></h3>
+            <span id="lote-ativo-pill" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gold-400/15 text-gold-300 border border-gold-400/40"></span>
+          </div>
+          <div id="lotes-timeline" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <div id="passes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto"></div>
+      </div>
+    </section>
+
+    <!-- 7. LISTA VIP -->
+    <section id="vip" class="py-20 sm:py-24 bg-[#08080B] border-t border-white/5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#14141A] via-[#0E0E12] to-[#08080B] p-8 sm:p-12 gold-border-glow">
+          <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold-400/15 blur-3xl pointer-events-none"></div>
+
+          <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-[11px] font-bold uppercase tracking-widest text-gold-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-300"></span>
+                <span data-i18n="vip.badge"></span>
+              </span>
+              <h2 class="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-white" data-i18n="vip.title"></h2>
+              <p class="text-[#A1A1AA] text-sm sm:text-base leading-relaxed" data-i18n="vip.subtitle"></p>
+            </div>
+
+            <div class="lg:col-span-6">
+              <form id="vip-form" onsubmit="handleVipSubmit(event)" class="space-y-4">
+                <div>
+                  <label for="vip-nome" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="vip.labelNome"></label>
+                  <input id="vip-nome" name="nome" type="text" required data-i18n-placeholder="vip.placeholderNome" placeholder="Ex: Marina Silva" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm transition-colors" />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="vip-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="vip.labelWhatsapp"></label>
+                    <input id="vip-whatsapp" name="whatsapp" type="tel" required data-i18n-placeholder="vip.placeholderWhatsapp" placeholder="+55 21 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm transition-colors" />
+                  </div>
+                  <div>
+                    <label for="vip-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="vip.labelEmail"></label>
+                    <input id="vip-email" name="email" type="email" required data-i18n-placeholder="vip.placeholderEmail" placeholder="voce@email.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm transition-colors" />
+                  </div>
+                </div>
+
+                <button id="vip-submit-btn" type="submit" class="w-full py-4 rounded-xl gold-gradient-bg text-black font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-gold-glow hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                  <span data-i18n="vip.btnEnviar"></span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+              </form>
+
+              <div id="vip-success" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-6 text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white" data-i18n="vip.sucessoTitulo"></h3>
+                <p class="text-sm text-zinc-300" data-i18n="vip.sucessoDesc"></p>
+                <a id="vip-group-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-extrabold text-xs uppercase tracking-wider transition-colors">
+                  <span data-i18n="vip.btnGrupo"></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LOCALIZAÇÃO -->
+    <section id="localizacao" class="py-20 sm:py-28 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="localizacao.eyebrow"></span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4" data-i18n="localizacao.title"></h2>
+          <p class="text-[#A1A1AA] text-base sm:text-lg" data-i18n="localizacao.subtitle"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div id="location-cards" class="space-y-4"></div>
+
+            <div class="bg-card rounded-2xl p-4 border border-white/10 flex flex-wrap items-center gap-4 text-xs text-[#A1A1AA]">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full bg-gold-300 border border-black inline-block"></span>
+                <span data-i18n="localizacao.legendaAulas"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full bg-gold-600 border border-black inline-block"></span>
+                <span data-i18n="localizacao.legendaFestas"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full bg-sky-400 border border-white inline-block"></span>
+                <span data-i18n="localizacao.legendaMetro"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="w-full h-[440px] lg:h-full min-h-[420px] rounded-2xl overflow-hidden gold-border-glow relative bg-card">
+              <div id="azr-map" class="w-full h-full z-10"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section id="faq" class="py-20 sm:py-28 bg-[#08080B] border-t border-white/5">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="faq.eyebrow"></span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4" data-i18n="faq.title"></h2>
+        </div>
+        <div id="faq-accordion" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-white/10 bg-[#050507] py-12 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <img id="footer-logo-img" src="" alt="AZR Logo" class="hidden h-8 max-w-[120px] w-auto object-contain rounded-md" />
+          <div id="footer-logo-fallback" class="w-9 h-9 rounded-lg gold-gradient-bg flex items-center justify-center text-black font-display font-black text-sm">AZR</div>
+          <div>
+            <p class="font-display font-extrabold text-sm tracking-wider text-white">ALTERNATIVE ZOUK RIO</p>
+            <p class="text-xs text-[#A1A1AA]" data-i18n="footer.producao"></p>
+          </div>
+        </div>
+
+        <div id="footer-socials" class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]"></div>
+
+        <div class="text-center md:text-right text-xs text-zinc-500 space-y-1">
+          <p>© 2026 AZR — Alternative Zouk Rio. Todos os direitos reservados.</p>
+          <button onclick="openPolicyModal()" class="underline hover:text-gold-400 transition-colors" data-i18n="footer.politica"></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a id="floating-whatsapp" href="#" target="_blank" rel="noopener" onclick="handleWhatsappClick()" aria-label="WhatsApp AZR" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20BD5A] text-black font-display font-extrabold text-xs uppercase tracking-wider px-4 py-3.5 rounded-full shadow-[0_8px_30px_rgba(37,211,102,0.4)] hover:scale-105 transition-all">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391h.594c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.281.297-.125.578.156.281.703 1.156 1.516 1.875 1.047.938 1.922 1.234 2.203 1.375.281.141.453.109.625-.078.172-.188.719-.844.906-1.141.188-.297.375-.25.625-.156.25.094 1.609.766 1.891.906.281.141.469.203.531.313.063.109.063.641-.188 1.344z"/>
+    </svg>
+    <span class="hidden sm:inline" data-i18n="whatsapp.label"></span>
+  </a>
+
+  <!-- MODAIS -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-4xl bg-card rounded-2xl overflow-hidden gold-border-glow">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+        <h3 id="video-modal-title" class="font-display font-bold text-sm uppercase tracking-wider text-gold-400">Video Player</h3>
+        <button onclick="closeVideoModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white transition-colors" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="aspect-video bg-black">
+        <iframe id="video-modal-iframe" class="w-full h-full" src="" title="AZR Video" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-lg bg-card rounded-2xl overflow-hidden gold-border-glow p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 p-2 rounded-lg bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white transition-colors" aria-label="Fechar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-5">
+        <span id="checkout-lote-badge" class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-300 border border-gold-400/30 mb-2"></span>
+        <h3 id="checkout-pass-name" class="font-display font-black text-2xl text-white uppercase"></h3>
+        <div class="flex items-baseline gap-3 mt-1">
+          <span id="checkout-pass-original-price" class="hidden text-sm line-through text-zinc-500 font-semibold"></span>
+          <p id="checkout-pass-price" class="text-2xl font-display font-black gold-gradient-text"></p>
+        </div>
+      </div>
+
+      <!-- ETAPA 1: FICHA DE INSCRIÇÃO OBRIGATÓRIA -->
+      <form id="checkout-registration-form" onsubmit="handleRegistrationSubmit(event)" class="space-y-4">
+        <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gold-400 pb-2 border-b border-white/10">
+          <span data-i18n="checkout.step1Label"></span>
+          <span class="text-zinc-500">1 / 2</span>
+        </div>
+
+        <div>
+          <label for="reg-nome" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regNome"></label>
+          <input id="reg-nome" name="nomeCompleto" type="text" required data-i18n-placeholder="checkout.regNomePlaceholder" placeholder="Ex: Marina Silva" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="reg-instagram" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regInstagram"></label>
+            <input id="reg-instagram" name="instagram" type="text" required data-i18n-placeholder="checkout.regInstagramPlaceholder" placeholder="@seuuser" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm" />
+          </div>
+          <div>
+            <label for="reg-telefone" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regTelefone"></label>
+            <input id="reg-telefone" name="telefone" type="tel" required data-i18n-placeholder="checkout.regTelefonePlaceholder" placeholder="+55 21 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="reg-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regEmail"></label>
+            <input id="reg-email" name="email" type="email" required data-i18n-placeholder="checkout.regEmailPlaceholder" placeholder="voce@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm" />
+          </div>
+          <div>
+            <label for="reg-idade" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regIdade"></label>
+            <input id="reg-idade" name="idade" type="number" min="14" max="99" required placeholder="25" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="reg-role" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regRole"></label>
+            <select id="reg-role" name="role" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+              <option value="" id="reg-role-placeholder"></option>
+              <option value="Leader / Condutor" id="reg-role-leader"></option>
+              <option value="Follower / Conduzido" id="reg-role-follower"></option>
+              <option value="Ambos / Switch" id="reg-role-switch"></option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-nivel" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regNivel"></label>
+            <select id="reg-nivel" name="nivel" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+              <option value="" id="reg-nivel-placeholder"></option>
+              <option value="Iniciante / Iniciado" id="reg-nivel-beg"></option>
+              <option value="Intermediário" id="reg-nivel-int"></option>
+              <option value="Avançado" id="reg-nivel-adv"></option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="reg-pais" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1" data-i18n="checkout.regPais"></label>
+          <input id="reg-pais" name="paisOrigem" type="text" required data-i18n-placeholder="checkout.regPaisPlaceholder" placeholder="Ex: Rio de Janeiro, Brasil" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 px-4 rounded-xl gold-gradient-bg text-black font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-gold-glow hover:brightness-110 transition-all flex items-center justify-center gap-2">
+          <span data-i18n="checkout.continuarPagamento"></span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </form>
+
+      <!-- ETAPA 2: CUPOM E MÉTODOS DE PAGAMENTO -->
+      <div id="checkout-payment-step" class="hidden">
+        <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gold-400 pb-2 mb-4 border-b border-white/10">
+          <button type="button" onclick="backToRegistrationStep()" class="inline-flex items-center gap-1 text-zinc-300 hover:text-gold-400 transition-colors">
+            <span>←</span>
+            <span data-i18n="checkout.editarFicha"></span>
+          </button>
+          <span class="text-zinc-500">2 / 2</span>
+        </div>
+
+        <div id="checkout-participant-summary" class="mb-4 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 flex items-center justify-between gap-2"></div>
+
+        <div id="checkout-coupon-box" class="mb-6 p-4 rounded-xl bg-obsidian/90 border border-white/10">
+          <label for="checkout-coupon-input" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2" data-i18n="checkout.cupomLabel"></label>
+          <div class="flex gap-2">
+            <input
+              id="checkout-coupon-input"
+              type="text"
+              data-i18n-placeholder="checkout.cupomPlaceholder"
+              placeholder="EX: AZR10"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoterCoupon();}"
+              class="flex-1 px-3.5 py-2.5 rounded-lg bg-card border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-xs font-bold uppercase tracking-wider"
+            />
+            <button
+              type="button"
+              onclick="applyPromoterCoupon()"
+              data-i18n="checkout.cupomAplicar"
+              class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-gold-400 text-white hover:text-black font-display font-bold text-xs uppercase tracking-wider transition-colors"
+            ></button>
+            <button
+              id="checkout-coupon-clear"
+              type="button"
+              onclick="clearPromoterCoupon()"
+              title="Remover cupom"
+              class="hidden px-3 py-2.5 rounded-lg bg-white/5 hover:bg-red-500/20 text-zinc-400 hover:text-red-300 text-xs font-bold transition-colors"
+            >✕</button>
+          </div>
+          <p id="checkout-coupon-feedback" class="hidden text-xs mt-2 font-medium"></p>
+        </div>
+
+        <p class="text-xs text-[#A1A1AA] mb-3" data-i18n="checkout.instrucao"></p>
+        <div id="checkout-methods-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-md p-4" onclick="closeScheduleLightbox(event)">
+    <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center">
+      <button onclick="closeScheduleLightbox()" class="self-end mb-3 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+        <span data-i18n="modal.fechar"></span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <img id="schedule-modal-img" src="" alt="Cronograma Ampliado" class="max-h-[82vh] w-auto rounded-2xl border border-gold-400/30 shadow-2xl" />
+    </div>
+  </div>
+
+  <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-xl bg-card rounded-2xl gold-border-glow p-6 sm:p-8 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="font-display font-bold text-lg text-white uppercase" data-i18n="footer.politica"></h3>
+        <button onclick="closePolicyModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="policy-content" class="text-sm text-[#A1A1AA] leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SCHEDULE_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#050507"/>
+            <stop offset="100%" stop-color="#111116"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="50%" stop-color="#FACC15"/>
+            <stop offset="100%" stop-color="#CA8A04"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="1000" fill="url(#bg)"/>
+        <rect x="28" y="28" width="744" height="944" rx="24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.5"/>
+        <text x="400" y="110" text-anchor="middle" fill="#FACC15" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="6">CRONOGRAMA OFICIAL</text>
+        <text x="400" y="165" text-anchor="middle" fill="#FAFAFA" font-family="Montserrat, Arial, sans-serif" font-size="44" font-weight="900">ALTERNATIVE ZOUK RIO</text>
+        <line x1="180" y1="200" x2="620" y2="200" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.55"/>
+        <g font-family="Inter, Arial, sans-serif">
+          <rect x="75" y="250" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
+          <text x="110" y="295" fill="#FACC15" font-size="15" font-weight="800">Dia 1 • Workshops + LAB</text>
+          <text x="110" y="330" fill="#FAFAFA" font-size="22" font-weight="700">14h00 às 18h30 — Técnicas Iniciais &amp; Conexão</text>
+          <text x="110" y="362" fill="#A1A1AA" font-size="15">Rua Arnaldo Quintela, 44 • Botafogo</text>
+
+          <rect x="75" y="420" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
+          <text x="110" y="465" fill="#FACC15" font-size="15" font-weight="800">Na Pista • OPENING NIGHT - Na Pista</text>
+          <text x="110" y="500" fill="#FAFAFA" font-size="22" font-weight="700">às 22:00 — Na Pista - Festa Oficial de Abertura</text>
+          <text x="110" y="532" fill="#A1A1AA" font-size="15">Rua Riachuelo, 20 • Centro / Lapa</text>
+
+          <rect x="75" y="590" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
+          <text x="110" y="635" fill="#FACC15" font-size="15" font-weight="800">Dia 2 • Workshops + Encerramento</text>
+          <text x="110" y="670" fill="#FAFAFA" font-size="22" font-weight="700">14h00 às 18h30 — Estudo Criativo &amp; Encerramento</text>
+          <text x="110" y="702" fill="#A1A1AA" font-size="15">Rua Arnaldo Quintela, 44 • Botafogo</text>
+
+          <rect x="75" y="760" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
+          <text x="110" y="805" fill="#FACC15" font-size="15" font-weight="800">Gold & Fire • CLOSING PARTY - Gold And Fire</text>
+          <text x="110" y="840" fill="#FAFAFA" font-size="22" font-weight="700"> às 21h00 - Gold &amp; Fire - Festa Oficial de Encerramento </text>
+          <text x="110" y="872" fill="#A1A1AA" font-size="15">Rua Riachuelo, 20 • Centro / Lapa</text>
+        </g>
+        <text x="400" y="948" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="14"></text>
+      </svg>
+    `);
+
+    const FALLBACK_AVATAR_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+        <rect width="400" height="480" fill="#0E0E12"/>
+        <circle cx="200" cy="175" r="68" fill="#1A1A22" stroke="#FACC15" stroke-width="2" stroke-opacity="0.5"/>
+        <path d="M85 410c0-68 51-118 115-118s115 50 115 118" fill="#1A1A22" stroke="#FACC15" stroke-width="2" stroke-opacity="0.35"/>
+        <text x="200" y="452" text-anchor="middle" fill="#FACC15" font-family="Montserrat, sans-serif" font-size="18" font-weight="800" letter-spacing="4">AZR ARTIST</text>
+      </svg>
+    `);
+
+    const NAV_ITEMS = [
+      { href: "#conceito", key: "nav.conceito", label: "O Conceito" },
+      { href: "#Artistas", key: "nav.Artistas", label: "Artistas" },
+      { href: "#djs", key: "nav.djs", label: "DJs" },
+      { href: "#programacao", key: "nav.programacao", label: "Programação" },
+      { href: "#passes", key: "nav.passes", label: "Passes" },
+      { href: "#localizacao", key: "nav.localizacao", label: "Localização" },
+      { href: "#faq", key: "nav.faq", label: "FAQ" }
+    ];
+
+    const SITE_CONFIG = {
+      idiomaPadrao: "pt",
+      rastreamento: { metaPixelId: "", googleAnalyticsId: "" },
+      contato: {
+        logoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/0295d3fdb83b6a14a945edc5e99aecc362162af7/AZR%20logo%20Brilho%20Tratada.jpg",
+        whatsappNumero: "5521965685682",
+        whatsappMensagemInicial: {
+          pt: "Olá! Tenho uma dúvida sobre o AZR — Alternative Zouk Rio.",
+          en: "Hello! I have a question about AZR — Alternative Zouk Rio.",
+          es: "¡Hola! Tengo una duda sobre el AZR — Alternative Zouk Rio."
+        },
+        instagramOficial: "https://instagram.com/alternativezoukrio",
+        youtubeOficial: "https://youtube.com/@alternativezoukrio",
+        emailContato: "alternativezoukrio@gmail.com"
+      },
+      hero: {
+        videoFundoUrl: "",
+        imagemFundoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/c7339e21e11cbefd34a939fe8a9ea52f4007ae21/Fundo%20Couro%20Preto.png",
+        teaserVideoAtivo: false,
+        teaserVideoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+        badgeDataLocal: {
+          pt: "2 a 3 de Janeiro • RIO DE JANEIRO, BRASIL",
+          en: "January 2–3 • RIO DE JANEIRO, BRAZIL",
+          es: "2 a 3 de Enero • RÍO DE JANEIRO, BRASIL"
+        },
+        subtitulo: {
+          pt: "Toda a criatividade e conexão do Zouk Alternativo numa experiência intensiva de tirar o fôlego. Tudo que você nunca viu no zouk numa edição que você nunca vai esquecer.",
+          en: "The best of Alternative Zouk in an intense, breathtaking experience. Everything you've never seen in zouk in an edition you'll never forget.",
+          es: "Lo mejor del Zouk Alternativo en una experiencia intensiva que te deja sin aliento. Todo lo que nunca viste en el zouk en una edición que nunca olvidarás."
+        },
+        btnPrimario: { pt: "GARANTIR MEU PASSE", en: "GET MY PASS", es: "COMPRAR MI PASE" },
+        btnSecundario: { pt: "ASSISTIR TEASER", en: "WATCH TEASER", es: "VER TEASER" }
+      },
+      conceito: {
+        titulo: {
+          pt: "Viva o Rio, e o Zouk Alternativo em um só Lugar.",
+          en: "Experience Rio and Alternative Zouk All in One Place.",
+          es: "Vive Río y el Zouk Alternativo en un Solo Lugar."
+        },
+        descricao: {
+          pt: "O Alternative Zouk Rio nasce com a ideia de unir a experiência de viver o Rio de Janeiro, e curtir o que o Zouk Alternativo tem de melhor. Durante um fim de semana intenso, reunimos artistas visionários, DJs de assinatura única e dançarinos do mundo inteiro em uma atmosfera intimista, sensorial e inesquecível.",
+          en: "Alternative Zouk Rio was born from the idea of uniting the experience of living Rio de Janeiro with the very best of Alternative Zouk. Over an intense weekend, we bring together visionary artists, signature DJs, and dancers from around the world in an intimate, sensory, and unforgettable atmosphere.",
+          es: "Alternative Zouk Rio nace con la idea de unir la experiencia de vivir Río de Janeiro y disfrutar de lo mejor del Zouk Alternativo. Durante un fin de semana intenso, reunimos a artistas visionarios, DJs únicos y bailarines de todo el mundo en una atmósfera íntima, sensorial e inolvidable."
+        },
+        bannerImagemUrl: "https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=1400&q=80",
+        videoApresentacaoAtivo: false,
+        videoApresentacaoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+        labelVideo: { pt: "Assistir Manifesto AZR", en: "Watch AZR Manifesto", es: "Ver Manifiesto AZR" },
+        pilares: [
+          {
+            icone: "flame",
+            titulo: { pt: "Técnicas exclusivas", en: "Exclusive Techniques", es: "Técnicas Exclusivas" },
+            desc: {
+              pt: "Profissionais diferenciados, com anos de experiência, vivência nacional e internacional, e técnicas e estilos que você só vê aqui.",
+              en: "Distinct professionals, with years of experience, national and international experience, and techniques and styles you only see here.",
+              es: "Profesionales destacados, con años de experiencia, vivencia nacional e internacional, y técnicas y estilos que solo ves aquí."
+            }
+          },
+          {
+            icone: "music",
+            titulo: { pt: "Eventos e curadoria musical únicos", en: "Unique Events & Sound Curation", es: "Eventos y Curaduría Musical Únicos" },
+            desc: {
+              pt: "Festas pensadas para unir a criação, a conexão, e a melhor experiência do zouk como dança, cultura, comunidade, e diversão.",
+              en: "Parties designed to bring together creativity, connection, and the best experience of zouk as a dance, culture, community, and fun.",
+              es: "Fiestas pensadas para unir la creación, la conexión y la mejor experiencia del zouk como baile, cultura, comunidad y diversión."
+            }
+          },
+          {
+            icone: "compass",
+            titulo: { pt: "Experiência Rio", en: "Rio Experience", es: "Experiencia Río" },
+            desc: {
+              pt: "Locais e experiências desenhadas para viver e conhecer o Rio e suas belezas naturais no clima único do carioca.",
+              en: "Places and experiences designed to live and explore Rio and its natural beauties in the unique vibe of the Carioca lifestyle.",
+              es: "Lugares y experiencias pensados para vivir y conocer Río y sus bellezas naturales en el clima único del carioca."
+            }
+          }
+        ]
+      },
+      Artistas: [
+        {
+          ativo: true,
+          nome: "Malu & Matheus",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Malu%20e%20Matheus%20Com%20Background.jpeg",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com/matheuslage__",
+          instagrams: [
+            { label: "IG Malu", url: "https://instagram.com/maluzinhaflow" },
+            { label: "IG Matheus", url: "https://instagram.com/matheuslage__" }
+          ],
+          bio: {
+            pt: "Artistas internacionais que unem o melhor do Neozouk e do Flow. Com bagagem no Brasil e no exterior, uma didática descomplicada, e uma variedade incrível de movimentos, Malu e Matheus transformam técnica avançada em movimentos leves, precisos, conectados e cheios de energia e identidade na pista.",
+            en: "International artists who bring together the best of Neozouk and Flow. With experience in Brazil and abroad, an uncomplicated teaching style, and an incredible variety of moves, Malu and Matheus turn advanced technique into light, precise, connected movements full of energy and presence on the dance floor",
+            es: "Artistas internacionales que combinan lo mejor del Neozouk y del Flow. Con experiencia en Brasil y en el extranjero, una didáctica sencilla, y una variedad increíble de movimientos, Malu y Matheus transforman la técnica avanzada en movimientos ligeros, precisos, conectados y llenos de energía e identidad en la pista"
+          }
+        },
+        {
+          ativo: true,
+          nome: "Mafie Zouker",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Mafie%20Com%20Background.jpeg",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com/mafiezouker",
+          bio: {
+            pt: "Referência mundial e criador do Neozouk, Mafie Zouker transformou a forma como se pensa o zouk. Com anos de experiência internacional, traduz a essência dessa metodologia em uma diversa gama de movimentos impressionantes e únicos do estilo.",
+            en: "A world reference and creator of Neozouk, Mafie Zouker has transformed the way people think about zouk. With years of international experience, he translates the essence of this methodology into a wide range of impressive and unique moves of the style.",
+            es: "Referencia mundial y creador del Neozouk, Mafie Zouker transformó la forma de pensar el zouk. Con años de experiencia internacional, traduce la esencia de esta metodología en una diversa gama de movimientos impresionantes y únicos del estilo."
+          }
+        },
+        {
+          ativo: true,
+          nome: "Arknjo",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Arknjo%20Com%20Background.jpeg",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com/arknjodoflow",
+          bio: {
+            pt: "Referência internacional e criador do Flow, Arknjo marcou a cena do Zouk com sua visão autêntica e polêmica. Com vasta experiência no Brasil e no exterior, traduz a essência do estilo em movimentos fluidos, sustentados por uma condução diferenciada e surpreendentemente confortável.",
+            en: "An international reference and creator of Flow, Arknjo made his mark on the Zouk scene with his authentic and controversial vision. With extensive experience in Brazil and abroad, he translates the essence of the style into fluid movements, supported by a unique and surprisingly comfortable lead.",
+            es: "Referencia internacional y creador del Flow, Arknjo marcó la escena del Zouk con su visión auténtica y polémica. Con amplia experiencia en Brasil y en el extranjero, traduce la esencia del estilo en movimientos fluidos, sostenidos por una conducción diferenciada y sorprendentemente cómoda."
+          }
+        },
+        {
+          ativo: true,
+          nome: "Andressa Siqueira",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Andressa%20Com%20Background.jpeg",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com/andressasi.queira",
+          bio: {
+            pt: "Revelação do Flow e criadora do projeto \"As condutorAs\", Andressa Siqueira leva para a pista uma leitura autêntica do estilo e forte diálogo com o feminino. Unindo sua vivência na cena nacional à prática como condutora, entrega movimentos fluidos com uma condução leve, segura e muito confortável.",
+            en: "A breakout voice of Flow and creator of the \"As condutorAs\" project, Andressa Siqueira brings an authentic reading of the style and strong resonance with the feminine to the dance floor. Combining her experience in the national scene with her practice as a leader, she delivers fluid movements with a light, secure, and very comfortable lead.",
+            es: "Revelación del Flow y creadora del proyecto \"As condutorAs\", Andressa Siqueira lleva a la pista una lectura auténtica del estilo y un fuerte diálogo con lo femenino. Uniendo su trayectoria en la escena nacional con su práctica como conductora, entrega movimientos fluidos con una conducción ligera, segura y muy cómoda."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Vitor Trivilin",
+          cidadePais: "São Paulo, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Trivilin%20Com%20Background.jpeg",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com/vitor.trivilin",
+          bio: {
+            pt: "Pesquisador de escuta ativa e protagonismo da pessoa conduzida em ritmos lentos e R&B.",
+            en: "Researcher of active listening and follower agency in slow tempos and R&B grooves.",
+            es: "Investigador de escucha activa y protagonismo en ritmos lentos y R&B."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Dani e Juanma",
+          cidadePais: "Brasil / Internacional",
+          fotoUrl: "",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Parceria com foco em conexão, leitura musical e dinâmicas fluidas para a pista alternativa.",
+            en: "Partnership focused on connection, musical reading, and fluid dynamics for the alternative dance floor.",
+            es: "Dupla enfocada en conexión, lectura musical y dinámicas fluidas para la pista alternativa."
+          }
+        },
+        {
+          ativo: true,
+          nome: "Gabriel Leandro",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/9a7af300e7308f20b41a455a7636dc5162d90059/Gabriel%20Com%20Background.jpg",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com/bielduche",
+          bio: {
+            pt: "Revelação do Neozouk, Gabriel Leandro leva para a pista uma leitura criativa do estilo e forte expressão no men style. Unindo sua vivência na cena nacional a uma pesquisa apurada de desenhos de mão e giros próximos, entrega movimentos fluidos com uma condução precisa, conectada e confortável.",
+            en: "A breakout voice of Neozouk, Gabriel Leandro brings a creative take on the style and strong expression in men style to the dance floor. Combining his experience in the national scene with refined research into hand styling and close turns, he delivers fluid movements with a precise, connected, and comfortable lead.",
+            es: "Revelación del Neozouk, Gabriel Leandro lleva a la pista una lectura creativa del estilo y una fuerte expresión en men style. Uniendo su experiencia en la escena nacional con una investigación cuidada de diseños de manos y giros cercanos, entrega movimientos fluidos con una conducción precisa, conectada y cómoda."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Dadinho",
+          cidadePais: "Brasil",
+          fotoUrl: "",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Referência em movimentação expressiva, controle corporal e leitura rítmica em diferentes andamentos.",
+            en: "Known for expressive movement, body control, and rhythmic interpretation across tempos.",
+            es: "Referente en movimiento expresivo, control corporal e interpretación rítmica en distintos tiempos."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Thay",
+          cidadePais: "Brasil",
+          fotoUrl: "",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Abordagem prática voltada à leveza, conexão e adaptação musical nos bailes e laboratórios.",
+            en: "Practical approach focused on lightness, connection, and musical adaptability in parties and labs.",
+            es: "Enfoque práctico centrado en la ligereza, la conexión y la adaptación musical en pistas y labs."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Javi",
+          cidadePais: "Internacional",
+          fotoUrl: "",
+          videoDemoAtivo: false,
+          videoDemoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Artista convidado com trabalho em fluidez, dinâmica de movimento e troca orgânica entre pares.",
+            en: "Guest artist focused on fluidity, movement dynamics, and organic partner exchange.",
+            es: "Artista invitado enfocado en fluidez, dinámica de movimiento e intercambio orgánico en pareja."
+          }
+        }
+      ],
+      djs: [
+        {
+          ativo: true,
+          nome: "DJ Maluzinha",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Malu%20DJ%20Com%20Background.png",
+          instagramUrl: "https://instagram.com/maluzinhaflow",
+          bio: {
+            pt: "Com presença marcante e energia contagiante, DJ Maluzinha transforma a pista em uma experiência de conexão e movimento. Com uma pegada high energy e versatilidade musical, transita entre diferentes estilos e sonoridades, criando sets dinâmicos que acompanham a energia do público e mantêm a pista em constante ebulição. Com experiência como DJ de Zouk e de festas noturnas, no Brasil e no exterior, combina sensibilidade musical e leitura de pista para entregar sets envolventes, vibrantes e cheios de personalidade.",
+            en: "With a striking presence and contagious energy, DJ Maluzinha turns the dance floor into an experience of connection and movement. With a high-energy vibe and musical versatility, she moves between different styles and sounds, creating dynamic sets that match the crowd's energy and keep the floor buzzing. With experience as a Zouk DJ and in nightlife parties, both in Brazil and abroad, she combines musical sensitivity and crowd reading to deliver engaging, vibrant sets full of personality.",
+            es: "Con una presencia destacada y energía contagiosa, DJ Maluzinha transforma la pista en una experiencia de conexión y movimiento. Con un enfoque de alta energía y versatilidad musical, transita entre diferentes estilos y sonoridades, creando sets dinámicos que siguen la energía del público y mantienen la pista en constante ebullición. Con experiencia como DJ de Zouk y de fiestas nocturnas, en Brasil y en el extranjero, combina sensibilidad musical y lectura de la pista para entregar sets envolventes, vibrantes y llenos de personalidad."
+          }
+        },
+        {
+          ativo: true,
+          nome: "Mafie Zouker",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Mafie%20DJ%20Com%20Background.png",
+          instagramUrl: "https://instagram.com/mafiezouker",
+          bio: {
+            pt: "Criador do estilo Neozouk, DJ Mafie Zouker traz uma identidade musical inovadora, explorando novas possibilidades sonoras na cena do Zouk. Influenciado pela música eletrônica e com remixes autorais, constrói sets que surpreendem pela criatividade, diversidade de sonoridades e atmosferas envolventes. Sua pesquisa musical transforma a pista em uma verdadeira viagem sonora, conectando ritmos, texturas e sensações em experiências únicas, onde a inovação e a liberdade criativa conduzem cada momento.",
+            en: "Creator of the Neozouk style, DJ Mafie Zouker brings an innovative musical identity, exploring new sound possibilities in the Zouk scene. Influenced by electronic music and with original remixes, he builds sets that surprise with their creativity, diversity of sounds, and engaging atmospheres. His musical research turns the dance floor into a true sound journey, connecting rhythms, textures, and sensations into unique experiences, where innovation and creative freedom drive every moment.",
+            es: "Creador del estilo Neozouk, DJ Mafie Zouker trae una identidad musical innovadora, explorando nuevas posibilidades sonoras en la escena del Zouk. Influenciado por la música electrónica y con remixes propios, construye sets que sorprenden por su creatividad, diversidad de sonidos y atmósferas envolventes. Su investigación musical transforma la pista en un verdadero viaje sonoro, conectando ritmos, texturas y sensaciones en experiencias únicas, donde la innovación y la libertad creativa guían cada momento."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Arknjo",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Arknjo%20DJ%20Com%20Background.png",
+          instagramUrl: "https://instagram.com/arknjodoflow",
+          bio: {
+            pt: "DJ Arknjo apresenta uma identidade musical marcada pela fusão de sonoridades transcendentais e músicas intensas, criando sets que vão além da pista e despertam diferentes emoções. Com uma abordagem criativa e uma curadoria musical ousada, explora atmosferas, ritmos e sensações que convidam o público a mergulhar em uma verdadeira jornada sonora. Sua proposta une intensidade, conexão e inovação, sempre buscando surpreender, provocar novas experiências e lançar tendências na cena musical.",
+            en: "International curator of Trap-Soul, Chillstep, and cinematic soundscapes for Zouk.",
+            es: "Curador internacional de Trap-Soul, Chillstep y atmósferas cinematográficas para Zouk."
+          }
+        },
+        {
+          ativo: true,
+          nome: "Lord",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Lord%20DJ%20Com%20Background.png",
+          instagramUrl: "https://instagram.com/lordfeiferanibal",
+          bio: {
+            pt: "DJ Lord une a essência inovadora de quem vive e respira música a uma profunda conexão com as raízes e referências históricas do Zouk. Com remixes autorais intensos e uma identidade sonora influenciada pela música eletrônica e por sonoridades transcendentais, constrói sets que conectam passado e futuro em uma experiência musical única. Sua curadoria explora novas possibilidades, combinando tradição, criatividade e intensidade para levar a pista a uma verdadeira viagem sonora, onde cada faixa surpreende e cada transição revela novas sensações.",
+            en: "Lord combines the innovative essence of someone who lives and breathes music with a deep connection to the roots and historical references of Zouk. With intense original remixes and a sound identity influenced by electronic music and transcendental sounds, he creates sets that connect the past and the future in a unique musical experience. His curation explores new possibilities, blending tradition, creativity, and intensity to take the dance floor on a true sonic journey, where every track surprises and every transition unveils new sensations.",
+            es: "Lord une la esencia innovadora de quien vive y respira música con una profunda conexión con las raíces y referencias históricas del Zouk. Con remixes propios e intensos y una identidad sonora influenciada por la música electrónica y por sonoridades transcendentales, construye sets que conectan pasado y futuro en una experiencia musical única. Su curaduría explora nuevas posibilidades, combinando tradición, creatividad e intensidad para llevar la pista a un verdadero viaje sonoro, donde cada tema sorprende y cada transición revela nuevas sensaciones."
+          }
+        },
+        {
+          ativo: true,
+          nome: "Paulo Mac",
+          cidadePais: "Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Paulo%20DJ%20Com%20Background.png",
+          instagramUrl: "https://instagram.com/paulomacoficial",
+          bio: {
+            pt: "Paulo MAC é voz, pena e pista em uma só pessoa. Cantor e compositor de Zouks que marcaram época e seguem sucesso até hoje, ele leva para a cabine a mesma sensibilidade que transformou suas músicas em clássicos. Com forte influência da música eletrônica, reinventa o Zouk sem perder sua alma: melodias eternizadas se encontram com batidas pulsantes e atmosferas imersivas, criando pontes entre a rave e o zouk. Sua curadoria une tudo de melhor desse universo, trazendo pra a pista uma jornada de intensidade, groove e conexão.",
+            en: "Paulo MAC is voice, pen, and the dance floor all in one person. A singer and songwriter of Zouks that marked an era and are still successful today, he brings to the booth the same sensitivity that turned his songs into classics. With a strong electronic music influence, he reinvents Zouk without losing its soul: timeless melodies meet pulsating beats and immersive atmospheres, creating bridges between rave and zouk. His curation brings together the best of this universe, taking the dance floor on a journey of intensity, groove, and connection.",
+            es: "Paulo MAC es voz, pluma y pista en una sola persona. Cantante y compositor de Zouks que marcaron época y siguen siendo exitosos hasta hoy, él lleva a la cabina la misma sensibilidad que convirtió sus canciones en clásicos. Con fuerte influencia de la música electrónica, reinventa el Zouk sin perder su alma: melodías eternizadas se encuentran con ritmos pulsantes y atmósferas envolventes, creando puentes entre la rave y el zouk. Su curaduría une lo mejor de este universo, llevando a la pista un viaje de intensidad, groove y conexión."
+          }
+        },
+        {
+          ativo: false,
+          nome: "DJ Trivz",
+          cidadePais: "São Paulo, Brasil",
+          fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Vitor%20DJ%20Com%20Background.png",
+          instagramUrl: "https://instagram.com/vitor.trivilin",
+          bio: {
+            pt: "Batidas envolventes de R&B contemporâneo, texturas graves e dinâmica pensada para conexão.",
+            en: "Immersive contemporary R&B beats, deep textures, and dynamics built for connection.",
+            es: "Ritmos envolventes de R&B contemporáneo, texturas profundas y dinámica pensada para la conexión."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Gabriel Leandro",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Curadoria focada em texturas urbanas, dinâmicas crescentes e leitura sensível da energia do baile.",
+            en: "Curation focused on urban textures, rising dynamics, and a sensitive reading of the party's energy.",
+            es: "Curaduría enfocada en texturas urbanas, dinámicas crecientes y lectura sensible de la energía del baile."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Alex Zouka",
+          cidadePais: "Brasil",
+          fotoUrl: "",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Sets versáteis explorando nuances de Zouk Alternativo, graves profundos e atmosferas envolventes.",
+            en: "Versatile sets exploring nuances of Alternative Zouk, deep basslines, and immersive atmospheres.",
+            es: "Sets versátiles explorando matices de Zouk Alternativo, bajos profundos y atmósferas envolventes."
+          }
+        },
+        {
+          ativo: false,
+          nome: "Zen Eyer",
+          cidadePais: "Brasil",
+          fotoUrl: "",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Pesquisa sonora voltada à musicalidade, contrastes rítmicos e imersão total na experiência da pista.",
+            en: "Sound research focused on musicality, rhythmic contrasts, and full immersion in the dance floor experience.",
+            es: "Búsqueda sonora enfocada en la musicalidad, contrastes rítmicos e inmersión total en la pista."
+          }
+        },
+        {
+          ativo: false,
+          nome: "DJ Karioca",
+          cidadePais: "Rio de Janeiro, Brasil",
+          fotoUrl: "",
+          instagramUrl: "https://instagram.com",
+          bio: {
+            pt: "Identidade carioca com misturas criativas de R&B, Trap-Soul e grooves pensados para a madrugada.",
+            en: "Carioca identity blending creative mixes of R&B, Trap-Soul, and grooves crafted for late-night sessions.",
+            es: "Identidad carioca con mezclas creativas de R&B, Trap-Soul y grooves pensados para la madrugada."
+          }
+        }
+      ],
+      programacao: {
+        imagemCronogramaUrl: DEFAULT_SCHEDULE_SVG,
+        slots: [
+          {
+            ativo: true,
+            tipo: "aula",
+            titulo: { pt: "Workshops 2-JAN", en: "Workshops JAN 2", es: "Workshops 2-ENE" },
+            dataHorario: { pt: "Sábado • 14h00 às 18h30", en: "Saturday • 2:00 PM – 6:30 PM", es: "Sábado • 14:00 a 18:30" },
+            local: "Espaço Improviso II - Rua Arnaldo Quintela, 44 — Botafogo",
+            descricao: {
+              pt: "4 horas de aula + Alternative LAB RIO",
+              en: "4 hours of classes + Alternative LAB RIO",
+              es: "4 horas de clases + Alternative LAB RIO"
+            }
+          },
+          {
+            ativo: true,
+            tipo: "festa",
+            titulo: { pt: "Na Pista • Opening Night", en: "Na Pista • Opening Night", es: "Na Pista • Opening Night" },
+            dataHorario: { pt: "Sábado • 22h33 às 05h00", en: "Saturday • 10:33 PM – 5:00 AM", es: "Sábado • 22:33 a 05:00" },
+            local: "Experience Music - Rua Riachuelo, 20 — Centro / Lapa",
+            descricao: {
+              pt: "Festa oficial de abertura",
+              en: "Official opening party",
+              es: "Fiesta oficial de apertura"
+            }
+          },
+          {
+            ativo: true,
+            tipo: "aula",
+            titulo: { pt: "Workshops 3-JAN", en: "Workshops JAN 3", es: "Workshops 3-ENE" },
+            dataHorario: { pt: "Domingo • 14h00 às 18h30", en: "Sunday • 2:00 PM – 6:30 PM", es: "Domingo • 14:00 a 18:30" },
+            local: "Espaço Improviso II - Rua Arnaldo Quintela, 44 — Botafogo",
+            descricao: {
+              pt: "4 horas de aula + Encerramento",
+              en: "4 hours of classes + Closing Gathering",
+              es: "4 horas de clases + Cierre"
+            }
+          },
+          {
+            ativo: true,
+            tipo: "festa",
+            titulo: { pt: "Gold And Fire • Closing Party", en: "Gold And Fire • Closing Party", es: "Gold And Fire • Closing Party" },
+            dataHorario: { pt: "Domingo • 21h33 às 04h00", en: "Sunday • 9:33 PM – 4:00 AM", es: "Domingo • 21:33 a 04:00" },
+            local: "Rua Riachuelo, 20 — Centro / Lapa",
+            descricao: {
+              pt: "Grande encerramento em clima Golden, Red & Black para celebrar cada conexão vivida no Rio.",
+              en: "Grand closing party in a Golden, Red & Black vibe celebrating every connection made in Rio.",
+              es: "Gran cierre con temática Golden, Red & Black para celebrar cada conexión vivida en Río."
+            }
+          }
+        ]
+      },
+      lotes: [
+        { id: "promo", nome: { pt: "Lote Promocional", en: "Early Bird", es: "Lote Promocional" }, status: "ativo", precoReferencia: "R$ 300" },
+        { id: "lote1", nome: { pt: "1º Lote", en: "Batch 1", es: "Lote 1" }, status: "breve", precoReferencia: "R$ 400 / R$ 700 / R$ 220" },
+        { id: "lote2", nome: { pt: "2º Lote", en: "Batch 2", es: "Lote 2" }, status: "breve", precoReferencia: "R$ 450 / R$ 800 / R$ 240" },
+        { id: "lote3", nome: { pt: "3º Lote", en: "Batch 3", es: "Lote 3" }, status: "breve", precoReferencia: "R$ 500 / R$ 900 / R$ 260" }
+      ],
+      passes: [
+        {
+          id: "full-pass",
+          ativo: true,
+          destaque: true,
+          badgeDestaque: { pt: "MAIS ESCOLHIDO", en: "MOST POPULAR", es: "MÁS ELEGIDO" },
+          nome: { pt: "Full Pass", en: "Full Pass", es: "Full Pass" },
+          subtitulo: { pt: "Acesso Individual Completo", en: "Full Individual Access", es: "Acceso Individual Completo" },
+          precoAtual: { pt: "R$ 300,00", en: "$70 USD", es: "$70 USD" },
+          precoNumerico: { pt: 300, en: 70, es: 70 },
+          beneficios: {
+            pt: ["Todos os Workshops (Sábado e Domingo)", "Na Pista (Festa de Abertura) + Gold & Fire (Festa de Encerramento)", "Grupo exclusivo de whatsapp", "Comunidade com descontos exclusivos em eventos futuros", "Pulseira oficial AZR", "Prioridade no check-in"],
+            en: ["All Workshops (Saturday & Sunday)", "Na Pista (Opening Party) + Gold & Fire (Closing Party)", "Exclusive WhatsApp group", "Community with exclusive discounts for future events", "Official AZR wristband", "Priority check-in"],
+            es: ["Todos los Workshops (Sábado y Domingo)", "Na Pista (Fiesta de Apertura) + Gold & Fire (Fiesta de Cierre)", "Grupo exclusivo de WhatsApp", "Comunidad con descuentos exclusivos en futuros eventos", "Pulsera oficial AZR", "Prioridad en el check-in"]
+          },
+          pagamentos: {
+            asaas: { ativo: true, link: "https://www.asaas.com/000/c/g3n4awi8sy4jucmv" },
+            pagamentoGlobal: { ativo: true, link: "https://wise.com/pay/me/matheuss4720" }
+          }
+        },
+        {
+          id: "couple-pass",
+          ativo: false,
+          destaque: false,
+          badgeDestaque: { pt: "MAIS ESCOLHIDO", en: "MOST POPULAR", es: "MÁS ELEGIDO" },
+          nome: { pt: "Couple Pass", en: "Couple Pass", es: "Couple Pass" },
+          subtitulo: { pt: "Dupla (2 Full Passes)", en: "Couple (2 Full Passes)", es: "Pareja (2 Full Passes)" },
+          precoAtual: { pt: "R$ 600,00", en: "$120 USD", es: "$120 USD" },
+          precoNumerico: { pt: 600, en: 120, es: 120 },
+          beneficios: {
+            pt: ["2 Full Passes completos (1 Condutor + 1 Conduzido)", "Desconto especial em relação ao individual", "Acesso total a todas as aulas e festas", "Check-in expresso para a dupla"],
+            en: ["2 Full Passes (1 Leader + 1 Follower)", "Special discount compared to single passes", "Full access to all workshops and parties", "Express check-in for the couple"],
+            es: ["2 Full Passes completos (1 Conductor + 1 Conducido)", "Descuento especial frente al pase individual", "Acceso total a todas las clases y fiestas", "Check-in exprés para la pareja"]
+          },
+          pagamentos: {
+            asaas: { ativo: true, link: "COLE_AQUI_LINK_ASAAS_COUPLE_600" },
+            pagamentoGlobal: { ativo: true, link: "https://wise.com/pay/me/matheuss4720" }
+          }
+        },
+        {
+          id: "party-pass",
+          ativo: false,
+          destaque: false,
+          nome: { pt: "Party Pass", en: "Party Pass", es: "Party Pass" },
+          subtitulo: { pt: "Somente Festas Oficiais", en: "Official Parties Only", es: "Solo Fiestas Oficiales" },
+          precoAtual: { pt: "R$ 160,00", en: "$32 USD", es: "$32 USD" },
+          precoNumerico: { pt: 160, en: 32, es: 32 },
+          beneficios: {
+            pt: ["Entrada na Na Pista (Opening Night)", "Entrada na Gold & Fire (Closing Party)", "Mais de 12 horas de festas", "Line-up completo de DJs"],
+            en: ["Entry to Na Pista (Opening Night)", "Entry to Gold & Fire (Closing Party)", "Over 12 hours of parties", "Full DJ line-up"],
+            es: ["Entrada a Na Pista (Opening Night)", "Entrada a Gold & Fire (Closing Party)", "Más de 12 horas de fiestas", "Line-up completo de DJs"]
+          },
+          pagamentos: {
+            asaas: { ativo: true, link: "COLE_AQUI_LINK_ASAAS_PARTY_160" },
+            pagamentoGlobal: { ativo: false, link: "" }
+          }
+        },
+        {
+          id: "day-pass",
+          ativo: false,
+          destaque: false,
+          nome: { pt: "Day Pass", en: "Day Pass", es: "Day Pass" },
+          subtitulo: { pt: "1 Dia de Aulas + Festa da Noite", en: "1 Day Workshops + Night Party", es: "1 Día de Clases + Fiesta Nocturna" },
+          precoAtual: { pt: "R$ 200,00", en: "$40 USD", es: "$40 USD" },
+          precoNumerico: { pt: 200, en: 40, es: 40 },
+          beneficios: {
+            pt: ["Escolha entre Sábado ou Domingo", "Bloco completo de workshops do dia", "Baile oficial da mesma noite incluso", "Ideal para agendas flexíveis"],
+            en: ["Choose Saturday or Sunday", "Full day workshop block", "Same-night official party included", "Ideal for flexible schedules"],
+            es: ["Elige entre Sábado o Domingo", "Bloque completo de clases del día", "Fiesta oficial de la misma noche incluida", "Ideal para agendas flexibles"]
+          },
+          pagamentos: {
+            asaas: { ativo: true, link: "COLE_AQUI_LINK_ASAAS_DAY_200" },
+            pagamentoGlobal: { ativo: false, link: "" }
+          }
+        }
+      ],
+      cuponsPromoters: {
+        ativo: true,
+        percentualDesconto: 0,
+        codigosValidos: [],
+        linksComDesconto: {},
+        especiais: {
+          "M@lu&M@theus": {
+            precos: {
+              "full-pass": { pt: "R$ 250,00", en: "$50 USD", es: "$50 USD" }
+            },
+            precosNumericos: {
+              "full-pass": { pt: 250, en: 50, es: 50 }
+            },
+            links: {
+              "full-pass": {
+                asaas: "https://www.asaas.com/000/c/minikvq7vs1vmoik",
+                pagamentoGlobal: "https://wise.com/pay/me/matheuss4720"
+              }
+            }
+          }
+        }
+      },
+      leads: {
+        googleSheetsWebhookUrl: "https://script.google.com/macros/s/AKfycbyaiY3TfDzhxxUEb2MtACa3WvYnMiLBfeOlltzh2p5hkZOBMQFbpuAK2r91U0fTSlof/exec",
+        grupoVipWhatsappUrl: "https://chat.whatsapp.com/KmliZHsBO2PHIxgd48iT1n",
+        redirecionarAutomaticamenteParaGrupo: true
+      },
+      localizacao: {
+        centroMapa: { lat: -22.9315, lng: -43.1805, zoom: 13 },
+        pontos: [
+          {
+            tipo: "aulas",
+            nome: { pt: "Espaço Improviso II - Local das Aulas — Botafogo", en: "Espaço Improviso II - Workshops Venue — Botafogo", es: "Espaço Improviso II - Lugar de Clases — Botafogo" },
+            endereco: "Rua Arnaldo Quintela, 44 — Botafogo, Rio de Janeiro - RJ, 22280-070",
+            distanciaInfo: { pt: "~5 min a pé do Metrô Botafogo • Fácil acesso na Zona Sul", en: "~5 min walk from Botafogo Metro • Easy South Zone access", es: "~5 min a pie del Metro Botafogo • Fácil acceso en Zona Sur" },
+            lat: -22.9504,
+            lng: -43.1818,
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Arnaldo+Quintela+44+Botafogo+Rio+de+Janeiro+22280-070"
+          },
+          {
+            tipo: "festas",
+            nome: { pt: "Experience Music - Local das Festas — Centro / Lapa", en: "Experience Music - Parties Venue — Centro / Lapa", es: "Experience Music - Lugar de Fiestas — Centro / Lapa" },
+            endereco: "Rua Riachuelo, 20 — Centro / Lapa, Rio de Janeiro - RJ, 20230-014",
+            distanciaInfo: { pt: "~8 min a pé do Metrô Cinelândia • ~15 min de carro/Uber das Aulas", en: "~8 min walk from Cinelândia Metro • ~15 min by car/Uber from Workshops", es: "~8 min a pie del Metro Cinelândia • ~15 min en auto/Uber de las Clases" },
+            lat: -22.9126,
+            lng: -43.1795,
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Riachuelo+20+Centro+Rio+de+Janeiro+20230-014"
+          },
+          {
+            tipo: "metro",
+            nome: { pt: "Metrô Botafogo (Linhas 1 e 2)", en: "Botafogo Metro Station (Lines 1 & 2)", es: "Metro Botafogo (Líneas 1 y 2)" },
+            endereco: "Rua Muniz Barreto / Voluntários da Pátria — Botafogo, Rio de Janeiro",
+            distanciaInfo: { pt: "Estação de referência para o Local das Aulas (~5 min a pé)", en: "Reference station for the Workshops Venue (~5 min walk)", es: "Estación de referencia para el Lugar de Clases (~5 min a pie)" },
+            lat: -22.9511,
+            lng: -43.1838,
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Metro+Botafogo+Rio+de+Janeiro"
+          },
+          {
+            tipo: "metro",
+            nome: { pt: "Metrô Cinelândia (Linhas 1 e 2)", en: "Cinelândia Metro Station (Lines 1 & 2)", es: "Metro Cinelândia (Líneas 1 y 2)" },
+            endereco: "Praça Floriano — Centro, Rio de Janeiro",
+            distanciaInfo: { pt: "Estação de referência para o Local das Festas (~8 min a pé)", en: "Reference station for the Parties Venue (~8 min walk)", es: "Estación de referencia para el Lugar de Fiestas (~8 min a pie)" },
+            lat: -22.9114,
+            lng: -43.1753,
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Metro+Cinel%C3%A2ndia+Rio+de+Janeiro"
+          }
+        ]
+      },
+      faq: [
+        {
+          pergunta: {
+            pt: "Preciso ter um par para participar das aulas ou comprar o passe?",
+            en: "Do I need a partner to join the workshops or buy a pass?",
+            es: "¿Necesito pareja para asistir a las clases o comprar un pase?"
+          },
+          resposta: {
+            pt: "Não! Você pode adquirir seu Full Pass ou Day Pass individualmente. Durante todas as aulas fazemos rodízio de pares para que todos pratiquem e se conectem.",
+            en: "No! You can purchase your Full Pass or Day Pass individually. We rotate partners throughout all classes so everyone can practice and connect.",
+            es: "¡No! Puedes comprar tu Full Pass o Day Pass de forma individual. Rotamos parejas durante todas las clases para que todos practiquen y conecten."
+          }
+        },
+        {
+          pergunta: {
+            pt: "Qual é o nível indicado das aulas do AZR?",
+            en: "What dance level is recommended for AZR workshops?",
+            es: "¿Cuál es el nivel recomendado para las clases del AZR?"
+          },
+          resposta: {
+            pt: "Não há nível recomendado. As aulas serão ministradas tanto nos níveis iniciante quanto iniciado, passando desde a base, até movimentos exclusivos.",
+            en: "There’s no recommended level. The classes will be taught for both beginners and those who have started, covering everything from the basics to exclusive moves.",
+            es: "No hay un nivel recomendado. Las clases se impartirán tanto en nivel principiante como en nivel iniciado, pasando desde la base hasta movimientos exclusivos."
+          }
+        },
+        {
+          pergunta: {
+            pt: "Posso transferir meu passe para outra pessoa se não puder comparecer?",
+            en: "Can I transfer my pass to someone else if I can't attend?",
+            es: "¿Puedo transferir mi pase a otra persona si no puedo asistir?"
+          },
+          resposta: {
+            pt: "Não. O passe é pessoal e intransferível, ficando registrado no nome da pessoa inscrita no formulário do site.",
+            en: "No. The pass is personal and non-transferable, and it will be registered under the name of the person who filled out the form on the website.",
+            es: "No. El pase es personal e intransferible, quedando registrado a nombre de la persona inscrita en el formulario del sitio."
+          }
+        },
+        {
+          pergunta: {
+            pt: "Quais formas de pagamento estão disponíveis para estrangeiros?",
+            en: "What payment methods are available for international attendees?",
+            es: "¿Qué métodos de pago están disponibles para extranjeros?"
+          },
+          resposta: {
+            pt: "Participantes internacionais podem pagar diretamente com Cartão Internacional no checkout ou via link global Wise, conforme as opções habilitadas em cada passe.",
+            en: "International attendees can pay directly with an International Credit Card at checkout or via Wise global link, according to the options enabled for each pass.",
+            es: "Los asistentes internacionales pueden pagar con Tarjeta Internacional en el checkout o mediante enlace global Wise, según las opciones habilitadas en cada pase."
+          }
+        },
+        {
+          pergunta: {
+            pt: "Qual traje e calçado devo usar nas aulas e festas?",
+            en: "What dress code and footwear should I wear for classes and parties?",
+            es: "¿Qué vestimenta y calzado debo usar en las clases y fiestas?"
+          },
+          resposta: {
+            pt: "Para os workshops, priorize roupas urbanas confortáveis e tênis leves ou sapatilhas. Para as festas, a temática da Na Pista é streetwear e casual elegante. Já para a Gold & Fire, o estilo Golden, Red & Black se encaixa perfeitamente no tema.",
+            en: "For workshops, go for comfortable urban clothes and light sneakers or dance shoes. For parties, Na Pista's theme is streetwear and smart casual, while Gold & Fire fits Golden, Red & Black best.",
+            es: "Para los workshops, prioriza ropa urbana cómoda y zapatillas ligeras o calzado de baile. Para las fiestas, la temática de Na Pista es streetwear y casual elegante, mientras que para Gold & Fire el estilo Golden, Red & Black encaja perfecto."
+          }
+        }
+      ],
+      ui: {
+        pt: {
+          "nav.conceito": "O Conceito", "nav.Artistas": "Artistas", "nav.djs": "DJs", "nav.programacao": "Programação",
+          "nav.passes": "Passes", "nav.localizacao": "Localização", "nav.faq": "FAQ", "nav.cta": "Garantir Passe",
+          "hero.scroll": "Explorar", "conceito.eyebrow": "O CONCEITO AZR",
+          "Artistas.eyebrow": "LINE-UP OFICIAL", "Artistas.title": "Artistas Confirmados",
+          "Artistas.subtitle": "Artistas referência em criatividade, técnicas únicas, estilos alternativos e o melhor do contato e conexão.",
+          "Artistas.verDemo": "Ver Vídeo Demo",
+          "djs.eyebrow": "CURADORIA MUSICAL", "djs.title": "DJs CONFIRMADOS",
+          "djs.subtitle": "Zouk, R&B, Reggaeton, Chillout, Transcendental e batidas hipnóticas selecionadas para festas únicas e inesquecíveis.",
+          "programacao.eyebrow": "CRONOGRAMA", "programacao.title": "Programação",
+          "programacao.subtitle": "Acompanhe os blocos principais de aulas e festas e baixe o cronograma oficial completo.",
+          "programacao.arteTitulo": "Arte Oficial do Cronograma", "programacao.cliqueAmpliar": "Clique para ampliar",
+          "programacao.ampliarBtn": "Ampliar Imagem", "programacao.verTelaCheia": "Ver em Tela Cheia",
+          "programacao.baixarBtn": "Baixar Cronograma",
+          "passes.eyebrow": "GARANTA SEU LUGAR", "passes.title": "Passes & Lotes",
+          "passes.subtitle": "Escolha sua modalidade, confira o lote vigente e finalize com o método de pagamento ideal para você.",
+          "passes.historicoLotes": "Histórico e Virada de Lotes", "passes.loteAtivoPrefix": "Lote Vigente:",
+          "passes.statusEncerrado": "Encerrado", "passes.statusAtivo": "ATIVO AGORA", "passes.statusBreve": "Em Breve",
+          "passes.comprarBtn": "Garantir Passe", "passes.semLoteAtivo": "Vendas Pausadas",
+          "checkout.step1Label": "Ficha de Inscrição do Participante",
+          "checkout.regNome": "Nome Completo",
+          "checkout.regNomePlaceholder": "Ex: Marina Silva",
+          "checkout.regInstagram": "Instagram (@usuario)",
+          "checkout.regInstagramPlaceholder": "@seuuser",
+          "checkout.regTelefone": "Telefone / WhatsApp",
+          "checkout.regTelefonePlaceholder": "+55 21 99999-9999",
+          "checkout.regEmail": "E-mail",
+          "checkout.regEmailPlaceholder": "voce@email.com",
+          "checkout.regIdade": "Idade",
+          "checkout.regRole": "Papel na Dança",
+          "checkout.regRolePlaceholder": "Selecione...",
+          "checkout.regRoleLeader": "Condutor (Leader)",
+          "checkout.regRoleFollower": "Conduzido (Follower)",
+          "checkout.regRoleSwitch": "Ambos (Switch)",
+          "checkout.regNivel": "Nível no Zouk",
+          "checkout.regNivelPlaceholder": "Selecione...",
+          "checkout.regNivelBeg": "Iniciante / Básico",
+          "checkout.regNivelInt": "Intermediário",
+          "checkout.regNivelAdv": "Avançado",
+          "checkout.regPais": "Cidade / País de Origem",
+          "checkout.regPaisPlaceholder": "Ex: Rio de Janeiro, Brasil",
+          "checkout.continuarPagamento": "Continuar para o Pagamento",
+          "checkout.editarFicha": "Editar Ficha",
+          "checkout.cupomLabel": "Cupom / Código do Promoter ou Artista (Opcional)",
+          "checkout.cupomPlaceholder": "EX: AZR10",
+          "checkout.cupomAplicar": "Aplicar",
+          "checkout.cupomValidoPrefix": "Cupom aplicado:", "checkout.cupomDescontoInfo": "Desconto de 10% aplicado!",
+          "checkout.cupomEspecialInfo": "Condição especial aplicada!",
+          "checkout.cupomSemDescontoPasse": "Cupom válido apenas para Full Pass e Couple Pass.",
+          "checkout.cupomInvalido": "Cupom não encontrado. Confira o código do promoter ou artista.",
+          "checkout.instrucao": "Clique abaixo para prosseguir para o checkout seguro:",
+          "checkout.asaasUnico": "Pagar com Pix ou Cartão (Asaas)",
+          "checkout.asaasUnicoSub": "Pix instantâneo ou Cartão de Crédito nacional/internacional",
+          "checkout.pagamentoGlobal": "Pagamento Internacional (Wise)",
+          "checkout.pagamentoGlobalSub": "Transferência global em USD / EUR / outras moedas",
+          "checkout.nenhumMetodo": "Nenhum método de pagamento habilitado no momento. Fale conosco pelo WhatsApp.",
+          "vip.badge": "LISTA VIP AZR", "vip.title": "Não perca a próxima virada de lote",
+          "vip.subtitle": "Receba em primeira mão os avisos de troca de lote, liberação de aulas extras, cupons exclusivos e acesso direto ao Grupo VIP oficial no WhatsApp.",
+          "vip.labelNome": "Nome Completo", "vip.placeholderNome": "Ex: Marina Silva",
+          "vip.labelWhatsapp": "WhatsApp (com DDI)", "vip.placeholderWhatsapp": "+55 21 99999-9999",
+          "vip.labelEmail": "E-mail", "vip.placeholderEmail": "voce@email.com",
+          "vip.btnEnviar": "ENTRAR NA LISTA VIP E IR PARA O GRUPO", "vip.sucessoTitulo": "Cadastro confirmado!",
+          "vip.sucessoDesc": "Seus dados foram registrados. Clique abaixo caso o Grupo VIP não tenha aberto automaticamente:",
+          "vip.btnGrupo": "Abrir Grupo VIP no WhatsApp",
+          "localizacao.eyebrow": "LOGÍSTICA NO RIO", "localizacao.title": "Localização & Acesso",
+          "localizacao.subtitle": "Locais estratégicos com fácil mobilidade por metrô, táxi ou aplicativo no Rio de Janeiro.",
+          "localizacao.legendaAulas": "Aulas", "localizacao.legendaFestas": "Festas", "localizacao.legendaMetro": "Estações de Metrô",
+          "localizacao.abrirMaps": "Abrir no Google Maps", "localizacao.focarMapa": "Ver no Mapa",
+          "localizacao.fallbackAviso": "Camada visual de ruas indisponível neste ambiente. Use os links diretos do Google Maps nos cards.",
+          "localizacao.fallbackBtn": "Abrir Mapa",
+          "faq.eyebrow": "DÚVIDAS FREQUENTES", "faq.title": "Perguntas Frequentes",
+          "footer.producao": "Realização: Estilo de Pista / AZR", "footer.politica": "Política de Privacidade e Reembolso",
+          "whatsapp.label": "Dúvidas?", "modal.fechar": "Fechar",
+          "policy.texto": [
+            "Seus dados enviados na Lista VIP são utilizados exclusivamente para comunicações oficiais do AZR — Alternative Zouk Rio, alertas de virada de lote e acesso à comunidade do evento.",
+            "Solicitações de cancelamento seguem o Código de Defesa do Consumidor (até 7 dias após a compra, desde que antes de 48h do início do evento). Transferências de titularidade entre participantes podem ser feitas gratuitamente até 7 dias antes do festival."
+          ]
+        },
+        en: {
+          "nav.conceito": "The Concept", "nav.Artistas": "Teachers", "nav.djs": "DJs", "nav.programacao": "Schedule",
+          "nav.passes": "Passes", "nav.localizacao": "Location", "nav.faq": "FAQ", "nav.cta": "Get Pass",
+          "hero.scroll": "Explore", "conceito.eyebrow": "THE AZR CONCEPT",
+          "Artistas.eyebrow": "OFFICIAL LINE-UP", "Artistas.title": "Confirmed Artists",
+          "Artistas.subtitle": "Leading artists in musicality, creative connection, and contemporary technique.",
+          "Artistas.verDemo": "Watch Demo Video",
+          "djs.eyebrow": "SOUND CURATION", "djs.title": "CONFIRMED DJs",
+          "djs.subtitle": "Zouk, R&B, Reggaeton, Chillout, Transcendental and hypnotic beats curated for unforgettable nights.",
+          "programacao.eyebrow": "TIMETABLE", "programacao.title": "Schedule",
+          "programacao.subtitle": "Check the main workshop and party blocks and download the full official schedule.",
+          "programacao.arteTitulo": "Official Schedule Poster", "programacao.cliqueAmpliar": "Click to zoom",
+          "programacao.ampliarBtn": "Zoom Image", "programacao.verTelaCheia": "Full Screen",
+          "programacao.baixarBtn": "Download Schedule",
+          "passes.eyebrow": "SECURE YOUR SPOT", "passes.title": "Passes & Batches",
+          "passes.subtitle": "Choose your pass type, check the active batch, and complete checkout with your preferred method.",
+          "passes.historicoLotes": "Batch Timeline & Pricing Log", "passes.loteAtivoPrefix": "Active Batch:",
+          "passes.statusEncerrado": "Sold Out", "passes.statusAtivo": "ACTIVE NOW", "passes.statusBreve": "Coming Soon",
+          "passes.comprarBtn": "Get This Pass", "passes.semLoteAtivo": "Sales Paused",
+          "checkout.step1Label": "Attendee Registration Form",
+          "checkout.regNome": "Full Name",
+          "checkout.regNomePlaceholder": "Ex: Marina Silva",
+          "checkout.regInstagram": "Instagram (@handle)",
+          "checkout.regInstagramPlaceholder": "@yourhandle",
+          "checkout.regTelefone": "Phone / WhatsApp",
+          "checkout.regTelefonePlaceholder": "+55 21 99999-9999",
+          "checkout.regEmail": "Email",
+          "checkout.regEmailPlaceholder": "you@email.com",
+          "checkout.regIdade": "Age",
+          "checkout.regRole": "Dance Role",
+          "checkout.regRolePlaceholder": "Select...",
+          "checkout.regRoleLeader": "Leader",
+          "checkout.regRoleFollower": "Follower",
+          "checkout.regRoleSwitch": "Switch / Both",
+          "checkout.regNivel": "Zouk Level",
+          "checkout.regNivelPlaceholder": "Select...",
+          "checkout.regNivelBeg": "Beginner / Basic",
+          "checkout.regNivelInt": "Intermediate",
+          "checkout.regNivelAdv": "Advanced",
+          "checkout.regPais": "City / Country of Origin",
+          "checkout.regPaisPlaceholder": "Ex: Rio de Janeiro, Brazil",
+          "checkout.continuarPagamento": "Continue to Payment",
+          "checkout.editarFicha": "Edit Details",
+          "checkout.cupomLabel": "Promoter or Artist Coupon Code (Optional)",
+          "checkout.cupomPlaceholder": "EX: AZR10",
+          "checkout.cupomAplicar": "Apply",
+          "checkout.cupomValidoPrefix": "Coupon applied:", "checkout.cupomDescontoInfo": "10% discount applied!",
+          "checkout.cupomEspecialInfo": "Special pricing unlocked!",
+          "checkout.cupomSemDescontoPasse": "Coupon valid only for Full Pass and Couple Pass.",
+          "checkout.cupomInvalido": "Coupon not found. Check the promoter or artist code.",
+          "checkout.instrucao": "Click below to proceed to secure checkout:",
+          "checkout.asaasUnico": "Pay with Pix or Card (Asaas)",
+          "checkout.asaasUnicoSub": "Instant Pix or Brazilian / International Credit Card",
+          "checkout.pagamentoGlobal": "International Payment (Wise)",
+          "checkout.pagamentoGlobalSub": "Global transfer in USD / EUR / other currencies",
+          "checkout.nenhumMetodo": "No payment method enabled right now. Please contact us on WhatsApp.",
+          "vip.badge": "AZR VIP LIST", "vip.title": "Don't miss the next price tier",
+          "vip.subtitle": "Get early alerts for batch changes, extra workshops, exclusive discounts, and direct access to the official WhatsApp VIP Group.",
+          "vip.labelNome": "Full Name", "vip.placeholderNome": "Ex: Marina Silva",
+          "vip.labelWhatsapp": "WhatsApp (with Country Code)", "vip.placeholderWhatsapp": "+55 21 99999-9999",
+          "vip.labelEmail": "Email", "vip.placeholderEmail": "you@email.com",
+          "vip.btnEnviar": "JOIN VIP LIST & ENTER GROUP", "vip.sucessoTitulo": "You're on the list!",
+          "vip.sucessoDesc": "Your details have been saved. Click below if the VIP Group didn't open automatically:",
+          "vip.btnGrupo": "Open WhatsApp VIP Group",
+          "localizacao.eyebrow": "RIO LOGISTICS", "localizacao.title": "Location & Access",
+          "localizacao.subtitle": "Strategic venues with easy access via Metro, taxi, or rideshare in Rio de Janeiro.",
+          "localizacao.legendaAulas": "Workshops", "localizacao.legendaFestas": "Parties", "localizacao.legendaMetro": "Metro Stations",
+          "localizacao.abrirMaps": "Open in Google Maps", "localizacao.focarMapa": "Focus on Map",
+          "localizacao.fallbackAviso": "Street map layer unavailable in this environment. Use the direct Google Maps links on the cards.",
+          "localizacao.fallbackBtn": "Open Map",
+          "faq.eyebrow": "COMMON QUESTIONS", "faq.title": "Frequently Asked Questions",
+          "footer.producao": "Produced by: Estilo de Pista / AZR", "footer.politica": "Privacy & Refund Policy",
+          "whatsapp.label": "Questions?", "modal.fechar": "Close",
+          "policy.texto": [
+            "Your VIP List data is used strictly for official AZR — Alternative Zouk Rio communications, batch change alerts, and event community access.",
+            "Refund requests follow local consumer law (within 7 days of purchase, up to 48 hours prior to the event start). Free name transfers between attendees are allowed up to 7 days before the festival."
+          ]
+        },
+        es: {
+          "nav.conceito": "El Concepto", "nav.Artistas": "Profesores", "nav.djs": "DJs", "nav.programacao": "Programación",
+          "nav.passes": "Pases", "nav.localizacao": "Ubicación", "nav.faq": "FAQ", "nav.cta": "Comprar Pase",
+          "hero.scroll": "Explorar", "conceito.eyebrow": "EL CONCEPTO AZR",
+          "Artistas.eyebrow": "LINE-UP OFICIAL", "Artistas.title": "Profesores Confirmados",
+          "Artistas.subtitle": "Artistas referentes en musicalidad, conexión creativa y técnica contemporánea.",
+          "Artistas.verDemo": "Ver Video Demo",
+          "djs.eyebrow": "CURADURÍA MUSICAL", "djs.title": "DJs CONFIRMADOS",
+          "djs.subtitle": "Zouk, R&B, Reggaeton, Chillout, Transcendental y ritmos hipnóticos seleccionados para noches memorables.",
+          "programacao.eyebrow": "CRONOGRAMA", "programacao.title": "Programación",
+          "programacao.subtitle": "Consulta los bloques principales de clases y fiestas y descarga el cronograma oficial completo.",
+          "programacao.arteTitulo": "Arte Oficial del Cronograma", "programacao.cliqueAmpliar": "Haz clic para ampliar",
+          "programacao.ampliarBtn": "Ampliar Imagen", "programacao.verTelaCheia": "Pantalla Completa",
+          "programacao.baixarBtn": "Descargar Cronograma",
+          "passes.eyebrow": "ASEGURA TU LUGAR", "passes.title": "Pases & Lotes",
+          "passes.subtitle": "Elige tu modalidad, revisa el lote vigente y finaliza con tu método de pago preferido.",
+          "passes.historicoLotes": "Historial y Cambio de Lotes", "passes.loteAtivoPrefix": "Lote Vigente:",
+          "passes.statusEncerrado": "Agotado", "passes.statusAtivo": "ACTIVO AHORA", "passes.statusBreve": "Próximamente",
+          "passes.comprarBtn": "Comprar Pase", "passes.semLoteAtivo": "Ventas Pausadas",
+          "checkout.step1Label": "Ficha de Inscripción del Participante",
+          "checkout.regNome": "Nombre Completo",
+          "checkout.regNomePlaceholder": "Ej: Marina Silva",
+          "checkout.regInstagram": "Instagram (@usuario)",
+          "checkout.regInstagramPlaceholder": "@tuusuario",
+          "checkout.regTelefone": "Teléfono / WhatsApp",
+          "checkout.regTelefonePlaceholder": "+55 21 99999-9999",
+          "checkout.regEmail": "Correo Electrónico",
+          "checkout.regEmailPlaceholder": "tu@email.com",
+          "checkout.regIdade": "Edad",
+          "checkout.regRole": "Rol en el Baile",
+          "checkout.regRolePlaceholder": "Selecciona...",
+          "checkout.regRoleLeader": "Conductor (Leader)",
+          "checkout.regRoleFollower": "Conducido (Follower)",
+          "checkout.regRoleSwitch": "Ambos (Switch)",
+          "checkout.regNivel": "Nivel en Zouk",
+          "checkout.regNivelPlaceholder": "Selecciona...",
+          "checkout.regNivelBeg": "Inicial / Básico",
+          "checkout.regNivelInt": "Intermedio",
+          "checkout.regNivelAdv": "Avanzado",
+          "checkout.regPais": "Ciudad / País de Origen",
+          "checkout.regPaisPlaceholder": "Ej: Río de Janeiro, Brasil",
+          "checkout.continuarPagamento": "Continuar al Pago",
+          "checkout.editarFicha": "Editar Ficha",
+          "checkout.cupomLabel": "Cupón / Código del Promoter o Artista (Opcional)",
+          "checkout.cupomPlaceholder": "EJ: AZR10",
+          "checkout.cupomAplicar": "Aplicar",
+          "checkout.cupomValidoPrefix": "Cupón aplicado:", "checkout.cupomDescontoInfo": "¡10% de descuento aplicado!",
+          "checkout.cupomEspecialInfo": "¡Condición especial aplicada!",
+          "checkout.cupomSemDescontoPasse": "Cupón válido solo para Full Pass y Couple Pass.",
+          "checkout.cupomInvalido": "Cupón no encontrado. Revisa el código del promoter o artista.",
+          "checkout.instrucao": "Haz clic abajo para continuar al checkout seguro:",
+          "checkout.asaasUnico": "Pagar con Pix o Tarjeta (Asaas)",
+          "checkout.asaasUnicoSub": "Pix instantáneo o Tarjeta de Crédito nacional/internacional",
+          "checkout.pagamentoGlobal": "Pago Internacional (Wise)",
+          "checkout.pagamentoGlobalSub": "Transferencia global en USD / EUR / other currencies",
+          "checkout.nenhumMetodo": "No hay métodos de pago habilitados en este momento. Contáctanos por WhatsApp.",
+          "vip.badge": "LISTA VIP AZR", "vip.title": "No te pierdas el próximo cambio de lote",
+          "vip.subtitle": "Recibe antes que nadie avisos de cambio de lote, clases extra, descuentos exclusivos y acceso directo al Grupo VIP oficial en WhatsApp.",
+          "vip.labelNome": "Nombre Completo", "vip.placeholderNome": "Ej: Marina Silva",
+          "vip.labelWhatsapp": "WhatsApp (con código de país)", "vip.placeholderWhatsapp": "+55 21 99999-9999",
+          "vip.labelEmail": "Correo Electrónico", "vip.placeholderEmail": "tu@email.com",
+          "vip.btnEnviar": "UNIRME A LA LISTA VIP E IR AL GRUPO", "vip.sucessoTitulo": "¡Registro confirmado!",
+          "vip.sucessoDesc": "Tus datos han sido guardados. Haz clic abajo si el Grupo VIP no se abrió automáticamente:",
+          "vip.btnGrupo": "Abrir Grupo VIP en WhatsApp",
+          "localizacao.eyebrow": "LOGÍSTICA EN RÍO", "localizacao.title": "Ubicación & Acceso",
+          "localizacao.subtitle": "Espacios estratégicos con fácil acceso en metro, taxi o aplicaciones en Río de Janeiro.",
+          "localizacao.legendaAulas": "Clases", "localizacao.legendaFestas": "Fiestas", "localizacao.legendaMetro": "Estaciones de Metro",
+          "localizacao.abrirMaps": "Abrir en Google Maps", "localizacao.focarMapa": "Ver en el Mapa",
+          "localizacao.fallbackAviso": "Capa visual de calles no disponible en este entorno. Usa los enlaces directos de Google Maps en las tarjetas.",
+          "localizacao.fallbackBtn": "Abrir Mapa",
+          "faq.eyebrow": "PREGUNTAS FRECUENTES", "faq.title": "Preguntas Frecuentes",
+          "footer.producao": "Producción: Estilo de Pista / AZR", "footer.politica": "Política de Privacidad y Reembolso",
+          "whatsapp.label": "¿Dudas?", "modal.fechar": "Cerrar",
+          "policy.texto": [
+            "Los datos enviados en la Lista VIP se utilizan únicamente para comunicaciones oficiales del AZR — Alternative Zouk Rio, alertas de lotes y acceso a la comunidad del evento.",
+            "Las solicitudes de reembolso siguen la normativa vigente (hasta 7 días tras la compra, siempre antes de las 48h previas al evento). Las transferencias de pase a otro participante son gratuitas hasta 7 días antes del festival."
+          ]
+        }
+      }
+    };
+
+    let currentLang = SITE_CONFIG.idiomaPadrao || "pt";
+    let mapInstance = null;
+    let mapMarkers = [];
+    let currentCheckoutPassId = null;
+    let checkoutStep = "registration";
+    let participantData = null;
+    let appliedPromoterCode = "";
+
+    const t = (obj) => (!obj ? "" : typeof obj === "string" ? obj : obj[currentLang] || obj.pt || "");
+    const uiText = (key) => (SITE_CONFIG.ui[currentLang] && SITE_CONFIG.ui[currentLang][key]) || SITE_CONFIG.ui.pt[key] || key;
+
+    const isTeaserEnabled = () => Boolean(SITE_CONFIG.hero.teaserVideoAtivo && SITE_CONFIG.hero.teaserVideoUrl?.trim());
+    const isConceptVideoEnabled = () => Boolean(SITE_CONFIG.conceito.videoApresentacaoAtivo && SITE_CONFIG.conceito.videoApresentacaoUrl?.trim());
+    const isTeacherVideoEnabled = (prof) => Boolean(prof?.videoDemoAtivo && prof?.videoDemoUrl?.trim());
+
+    function syncCheckoutSelectOptions() {
+      const setOptText = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = uiText(key);
+      };
+      setOptText("reg-role-placeholder", "checkout.regRolePlaceholder");
+      setOptText("reg-role-leader", "checkout.regRoleLeader");
+      setOptText("reg-role-follower", "checkout.regRoleFollower");
+      setOptText("reg-role-switch", "checkout.regRoleSwitch");
+
+      setOptText("reg-nivel-placeholder", "checkout.regNivelPlaceholder");
+      setOptText("reg-nivel-beg", "checkout.regNivelBeg");
+      setOptText("reg-nivel-int", "checkout.regNivelInt");
+      setOptText("reg-nivel-adv", "checkout.regNivelAdv");
+    }
+
+    function normalizeCoupon(code) {
+      return (code || "").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function getCouponType(code) {
+      const cfg = SITE_CONFIG.cuponsPromoters;
+      if (!cfg || !cfg.ativo) return null;
+      const norm = normalizeCoupon(code);
+      if (!norm) return null;
+
+      const specialKey = cfg.especiais && Object.keys(cfg.especiais).find(k => normalizeCoupon(k) === norm);
+      if (specialKey) return { type: "special", code: specialKey };
+
+      const isStandard = (cfg.codigosValidos || []).some(c => normalizeCoupon(c) === norm);
+      return isStandard ? { type: "percent", code: norm } : null;
+    }
+
+    function formatCurrencyByLang(amount, lang) {
+      if (lang === "pt") {
+        return "R$ " + amount.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      const hasDecimals = Math.round(amount * 100) % 100 !== 0;
+      const formatted = amount.toLocaleString("en-US", { minimumFractionDigits: hasDecimals ? 2 : 0, maximumFractionDigits: 2 });
+      return `$${formatted} USD`;
+    }
+
+    function computePassPricing(pass) {
+      const baseText = t(pass.precoAtual);
+      const baseNum = pass.precoNumerico?.[currentLang];
+      const couponInfo = getCouponType(appliedPromoterCode);
+      if (!couponInfo) {
+        return { hasDiscount: false, baseText, finalText: baseText, finalNumeric: baseNum, isSpecial: false };
+      }
+
+      const cfg = SITE_CONFIG.cuponsPromoters;
+      if (couponInfo.type === "special") {
+        const specialCfg = cfg.especiais[couponInfo.code];
+        if (specialCfg?.precos?.[pass.id]) {
+          return {
+            hasDiscount: true,
+            baseText,
+            finalText: t(specialCfg.precos[pass.id]),
+            finalNumeric: specialCfg.precosNumericos?.[pass.id]?.[currentLang] ?? baseNum,
+            isSpecial: true,
+            notApplicableToPass: false
+          };
+        }
+        return { hasDiscount: false, baseText, finalText: baseText, finalNumeric: baseNum, isSpecial: true, notApplicableToPass: true };
+      }
+
+      const pct = Number(cfg.percentualDesconto || 10);
+      if (typeof baseNum === "number") {
+        const discounted = Math.round(baseNum * (1 - pct / 100) * 100) / 100;
+        return { hasDiscount: true, baseText, finalText: formatCurrencyByLang(discounted, currentLang), finalNumeric: discounted, isSpecial: false, notApplicableToPass: false };
+      }
+
+      return { hasDiscount: false, baseText, finalText: baseText, finalNumeric: baseNum, isSpecial: false };
+    }
+
+    function detectPromoterFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get("ref") || params.get("cupom") || params.get("promoter");
+        const info = ref && getCouponType(ref);
+        if (info) appliedPromoterCode = info.code;
+      } catch (_) {}
+    }
+
+    function sendToSheetsDatabase(payload) {
+      const url = (SITE_CONFIG.leads.googleSheetsWebhookUrl || "").trim();
+      if (!url) return;
+      const body = JSON.stringify(payload);
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+        } else {
+          fetch(url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body });
+        }
+      } catch (err) {
+        console.warn("Webhook envio silencioso:", err);
+      }
+    }
+
+    const META_STANDARD_EVENTS = new Set([
+      "PageView", "ViewContent", "Search", "AddToCart", "AddToWishlist", "InitiateCheckout",
+      "AddPaymentInfo", "Purchase", "Lead", "CompleteRegistration", "Contact", "CustomizeProduct",
+      "Donate", "FindLocation", "Schedule", "StartTrial", "SubmitApplication", "Subscribe"
+    ]);
+
+    function initTracking() {
+      const { metaPixelId, googleAnalyticsId } = SITE_CONFIG.rastreamento;
+      if (metaPixelId?.trim()) {
+        !(function(f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        window.fbq("init", metaPixelId.trim());
+        window.fbq("track", "PageView");
+      }
+
+      if (googleAnalyticsId?.trim()) {
+        const gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAnalyticsId.trim())}`;
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", googleAnalyticsId.trim());
+      }
+    }
+
+    function trackEvent(eventName, params = {}) {
+      const enriched = { language: currentLang, ...params };
+      if (typeof window.fbq === "function") {
+        window.fbq(META_STANDARD_EVENTS.has(eventName) ? "track" : "trackCustom", eventName, enriched);
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase(), enriched);
+      }
+    }
+
+    function getInstagramHandle(url, fallback = "Instagram") {
+      if (!url) return fallback;
+      try {
+        const seg = new URL(url).pathname.replace(/^\/+|\/+$/g, "").split("/")[0]?.replace(/^@+/, "");
+        return seg ? `@${seg}` : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function toEmbedUrl(url) {
+      if (!url) return "";
+      try {
+        if (url.includes("youtube.com/watch")) {
+          return `https://www.youtube.com/embed/${new URL(url).searchParams.get("v")}?autoplay=1&rel=0`;
+        }
+        if (url.includes("youtu.be/")) {
+          return `https://www.youtube.com/embed/${url.split("youtu.be/")[1].split("?")[0]}?autoplay=1&rel=0`;
+        }
+        if (url.includes("youtube.com/shorts/")) {
+          return `https://www.youtube.com/embed/${url.split("shorts/")[1].split("?")[0]}?autoplay=1&rel=0`;
+        }
+        if (url.includes("vimeo.com/") && !url.includes("player.vimeo.com")) {
+          return `https://player.vimeo.com/video/${url.split("vimeo.com/")[1].split("?")[0]}?autoplay=1`;
+        }
+      } catch (_) {}
+      return url;
+    }
+
+    function getIconSvg(name) {
+      const map = {
+        flame: `<svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>`,
+        music: `<svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>`,
+        compass: `<svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2 5-5 2 2-5 5-2z"/></svg>`
+      };
+      return map[name] || map.flame;
+    }
+
+    const IG_ICON = `<svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.8A3.95 3.95 0 003.8 7.75v8.5a3.95 3.95 0 003.95 3.95h8.5a3.95 3.95 0 003.95-3.95v-8.5a3.95 3.95 0 00-3.95-3.95h-8.5zm8.9 1.65a1.15 1.15 0 110 2.3 1.15 1.15 0 010-2.3zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4z"/></svg>`;
+
+    function renderNavLinks() {
+      document.getElementById("desktop-nav").innerHTML = NAV_ITEMS.map(item => `
+        <a href="${item.href}" data-i18n="${item.key}" class="hover:text-gold-400 transition-colors">${uiText(item.key) || item.label}</a>
+      `).join("");
+
+      document.getElementById("mobile-menu").innerHTML = `
+        ${NAV_ITEMS.map(item => `
+          <a href="${item.href}" onclick="toggleMobileMenu()" data-i18n="${item.key}" class="block py-2 text-sm font-semibold uppercase tracking-wider text-zinc-300 hover:text-gold-400">${uiText(item.key) || item.label}</a>
+        `).join("")}
+        <a href="#passes" onclick="toggleMobileMenu()" data-i18n="nav.cta" class="block text-center py-3 rounded-xl gold-gradient-bg text-black font-display font-extrabold text-xs uppercase tracking-wider">${uiText("nav.cta")}</a>
+      `;
+    }
+
+    function bindLogoTarget(imgEl, fallbackEl, url) {
+      if (!url) {
+        imgEl.classList.add("hidden");
+        fallbackEl.classList.remove("hidden");
+        return;
+      }
+      imgEl.src = url;
+      imgEl.onload = () => { imgEl.classList.remove("hidden"); fallbackEl.classList.add("hidden"); };
+      imgEl.onerror = () => { imgEl.classList.add("hidden"); fallbackEl.classList.remove("hidden"); };
+    }
+
+    function applyBrandLogo() {
+      const url = (SITE_CONFIG.contato.logoUrl || "").trim();
+      bindLogoTarget(document.getElementById("navbar-logo-img"), document.getElementById("navbar-logo-fallback"), url);
+      bindLogoTarget(document.getElementById("footer-logo-img"), document.getElementById("footer-logo-fallback"), url);
+      bindLogoTarget(document.getElementById("hero-main-logo-img"), document.getElementById("hero-title-fallback"), url);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        const active = btn.getAttribute("data-lang-btn") === lang;
+        btn.className = active
+          ? "px-2.5 py-1 text-xs font-bold rounded-md transition-all gold-gradient-bg text-black"
+          : "px-2.5 py-1 text-xs font-bold rounded-md transition-all text-zinc-400 hover:text-white";
+      });
+
+      renderNavLinks();
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = uiText(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = uiText(el.getAttribute("data-i18n-placeholder"));
+      });
+      syncCheckoutSelectOptions();
+
+      applyBrandLogo();
+      renderHero();
+      renderConceito();
+      renderArtistas();
+      renderDjs();
+      renderProgramacao();
+      renderLotesAndPasses();
+      renderLocalizacao();
+      renderFaq();
+      renderFooterAndWhatsapp();
+
+      if (currentCheckoutPassId && !document.getElementById("checkout-modal").classList.contains("hidden")) {
+        renderCheckoutContent();
+      }
+    }
+
+    function renderHero() {
+      const h = SITE_CONFIG.hero;
+      const bgImg = document.getElementById("hero-bg-img");
+      const bgVid = document.getElementById("hero-bg-video");
+
+      bgImg.src = h.imagemFundoUrl;
+      if (h.videoFundoUrl?.trim()) {
+        bgVid.src = h.videoFundoUrl;
+        bgVid.classList.remove("hidden");
+        bgImg.classList.add("hidden");
+      } else {
+        bgVid.classList.add("hidden");
+        bgImg.classList.remove("hidden");
+      }
+
+      document.getElementById("hero-badge").textContent = t(h.badgeDataLocal);
+      document.getElementById("hero-subtitle").textContent = t(h.subtitulo);
+      document.querySelector("#hero-btn-primary span").textContent = t(h.btnPrimario);
+
+      const secBtn = document.getElementById("hero-btn-secondary");
+      if (isTeaserEnabled()) {
+        secBtn.classList.remove("hidden");
+        secBtn.classList.add("inline-flex");
+        document.getElementById("hero-btn-secondary-text").textContent = t(h.btnSecundario);
+      } else {
+        secBtn.classList.add("hidden");
+        secBtn.classList.remove("inline-flex");
+      }
+    }
+
+    function renderConceito() {
+      const c = SITE_CONFIG.conceito;
+      document.getElementById("conceito-title").textContent = t(c.titulo);
+      document.getElementById("conceito-text").textContent = t(c.descricao);
+      document.getElementById("conceito-banner-img").src = c.bannerImagemUrl;
+
+      const mediaCard = document.getElementById("conceito-media-card");
+      const playOverlay = document.getElementById("conceito-play-overlay");
+      if (isConceptVideoEnabled()) {
+        mediaCard.classList.add("cursor-pointer");
+        mediaCard.onclick = openConceptVideo;
+        playOverlay.classList.remove("hidden");
+        playOverlay.classList.add("flex");
+        document.getElementById("conceito-video-label").textContent = t(c.labelVideo);
+      } else {
+        mediaCard.classList.remove("cursor-pointer");
+        mediaCard.onclick = null;
+        playOverlay.classList.add("hidden");
+        playOverlay.classList.remove("flex");
+      }
+
+      document.getElementById("conceito-pillars").innerHTML = c.pilares.map(p => `
+        <div class="bg-card rounded-2xl p-4 border border-white/10 hover:border-gold-400/40 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-gold-400/10 border border-gold-400/25 flex items-center justify-center mb-3">${getIconSvg(p.icone)}</div>
+          <h3 class="font-display font-bold text-sm text-white mb-1.5">${t(p.titulo)}</h3>
+          <p class="text-xs text-[#A1A1AA] leading-relaxed">${t(p.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function buildIgLinks(person, extraClasses) {
+      const list = person.instagrams?.length ? person.instagrams : [{ label: "Instagram", url: person.instagramUrl }];
+      return list.map(ig => `
+        <a href="${ig.url}" target="_blank" rel="noopener" title="${ig.label || "Instagram"}" class="${extraClasses}">
+          ${IG_ICON}
+          <span class="truncate">${getInstagramHandle(ig.url, ig.label || "Instagram")}</span>
+        </a>
+      `).join("");
+    }
+
+    function renderArtistas() {
+      const ativos = SITE_CONFIG.Artistas.filter(p => p.ativo);
+      document.getElementById("Artistas-grid").innerHTML = ativos.map((prof, idx) => {
+        const showDemo = isTeacherVideoEnabled(prof);
+        return `
+          <article class="h-full bg-card rounded-2xl overflow-hidden border border-white/10 hover:border-gold-400/50 transition-all duration-300 flex flex-col group">
+            <div class="relative aspect-[4/5] w-full shrink-0 bg-surface overflow-hidden">
+              <img src="${prof.fotoUrl || FALLBACK_AVATAR_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';" alt="${prof.nome}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 border border-gold-400/35 text-[10px] font-bold uppercase tracking-wider text-gold-200 backdrop-blur-sm">${prof.cidadePais}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-display font-extrabold text-xl text-white mb-1">${prof.nome}</h3>
+                <p class="text-xs text-[#A1A1AA] leading-relaxed">${t(prof.bio)}</p>
+              </div>
+              <div class="mt-auto flex flex-col gap-2 pt-3 border-t border-white/10">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${buildIgLinks(prof, "flex-1 min-w-0 py-2.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-gold-400 transition-colors flex items-center justify-center gap-1.5 text-xs font-semibold")}
+                </div>
+                ${showDemo ? `
+                  <button onclick="openTeacherVideo(${idx})" class="w-full py-2.5 px-3 rounded-xl bg-gold-400/15 hover:bg-gold-400 border border-gold-400/40 text-gold-200 hover:text-black font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span>${uiText("Artistas.verDemo")}</span>
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderDjs() {
+      const ativos = SITE_CONFIG.djs.filter(d => d.ativo);
+      document.getElementById("djs-grid").innerHTML = ativos.map(dj => `
+        <article class="h-full bg-card rounded-2xl overflow-hidden border border-white/10 hover:border-gold-400/50 transition-all duration-300 flex flex-col group">
+          <div class="relative aspect-[4/5] w-full shrink-0 bg-surface overflow-hidden">
+            <img src="${dj.fotoUrl || FALLBACK_AVATAR_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';" alt="${dj.nome}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 border border-gold-400/35 text-[10px] font-bold uppercase tracking-wider text-gold-200 backdrop-blur-sm">${dj.cidadePais}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-display font-extrabold text-xl text-white mb-1">${dj.nome}</h3>
+              <p class="text-xs text-[#A1A1AA] leading-relaxed">${t(dj.bio)}</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+              ${buildIgLinks(dj, "flex-1 min-w-0 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-gold-400 border border-white/10 hover:border-gold-400 text-zinc-200 hover:text-black transition-all flex items-center justify-center gap-2 text-xs font-display font-bold tracking-wider")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderProgramacao() {
+      const prog = SITE_CONFIG.programacao;
+      document.getElementById("programacao-slots").innerHTML = prog.slots.filter(s => s.ativo).map((slot, i) => {
+        const isParty = slot.tipo === "festa";
+        return `
+          <div class="bg-card rounded-2xl p-6 border ${isParty ? "border-gold-400/35" : "border-white/10"} hover:border-gold-400/60 transition-all flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${isParty ? "gold-gradient-bg text-black" : "bg-white/10 text-gold-200"}">0${i + 1}</span>
+                <span class="text-xs font-semibold text-gold-400">${t(slot.dataHorario)}</span>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-white mb-2">${t(slot.titulo)}</h3>
+              <p class="text-xs text-[#A1A1AA] leading-relaxed">${t(slot.descricao)}</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-xs text-zinc-300">
+              <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>${slot.local}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const posterUrl = prog.imagemCronogramaUrl;
+      document.getElementById("schedule-poster-img").src = posterUrl;
+      document.getElementById("schedule-modal-img").src = posterUrl;
+
+      const downloadBtn = document.getElementById("schedule-download-btn");
+      downloadBtn.href = posterUrl;
+      const cleanUrl = posterUrl.split("?")[0].toLowerCase();
+      const ext = cleanUrl.endsWith(".png") ? "png" : (cleanUrl.endsWith(".jpg") || cleanUrl.endsWith(".jpeg")) ? "jpg" : "svg";
+      downloadBtn.setAttribute("download", `AZR-Cronograma-Oficial.${ext}`);
+    }
+
+    function renderLotesAndPasses() {
+      const lotes = SITE_CONFIG.lotes;
+      const loteAtivo = lotes.find(l => l.status === "ativo");
+      const ultimoLote = lotes[lotes.length - 1];
+      const isUltimoLoteAtivo = Boolean(loteAtivo && ultimoLote && loteAtivo.id === ultimoLote.id);
+
+      document.getElementById("lote-ativo-pill").textContent = loteAtivo
+        ? `${uiText("passes.loteAtivoPrefix")} ${t(loteAtivo.nome)}`
+        : uiText("passes.semLoteAtivo");
+
+      document.getElementById("lotes-timeline").innerHTML = lotes.map(lote => {
+        const isEncerrado = lote.status === "encerrado";
+        const isAtivo = lote.status === "ativo";
+        const statusLabel = isEncerrado ? uiText("passes.statusEncerrado") : isAtivo ? uiText("passes.statusAtivo") : uiText("passes.statusBreve");
+        return `
+          <div class="rounded-2xl p-4 border transition-all ${
+            isAtivo ? "bg-gold-400/10 border-gold-400 shadow-gold-soft" : isEncerrado ? "bg-card/50 border-white/5 opacity-60" : "bg-card border-white/10"
+          }">
+            <div class="flex items-center justify-between gap-2 ${isAtivo ? "mb-2" : ""}">
+              <span class="font-display font-bold text-sm ${isEncerrado ? "line-through text-zinc-500" : "text-white"}">${t(lote.nome)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+                isAtivo ? "gold-gradient-bg text-black" : isEncerrado ? "bg-zinc-800 text-zinc-400" : "bg-white/10 text-zinc-300"
+              }">${statusLabel}</span>
+            </div>
+            ${isAtivo ? `<p class="text-xs font-semibold text-gold-200">${lote.precoReferencia}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const passesVisiveis = SITE_CONFIG.passes.filter(p => p.ativo && !(p.id === "party-pass" && !isUltimoLoteAtivo));
+      const grid = document.getElementById("passes-grid");
+      grid.className = passesVisiveis.length >= 4
+        ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
+        : passesVisiveis.length === 1
+          ? "grid grid-cols-1 max-w-md mx-auto"
+          : "grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto";
+
+      grid.innerHTML = passesVisiveis.map(pass => {
+        const canBuy = Boolean(loteAtivo);
+        const loteNome = loteAtivo ? t(loteAtivo.nome) : uiText("passes.semLoteAtivo");
+        const beneficios = t(pass.beneficios) || [];
+        const btnLabel = !loteAtivo ? uiText("passes.semLoteAtivo") : uiText("passes.comprarBtn");
+
+        return `
+          <div class="relative bg-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 ${
+            pass.destaque ? "border-2 border-gold-400 shadow-gold-glow" : "border border-white/10 hover:border-gold-400/45"
+          }">
+            ${pass.destaque ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full gold-gradient-bg text-black font-display font-black text-[10px] uppercase tracking-widest shadow-md whitespace-nowrap">${t(pass.badgeDestaque)}</div>` : ""}
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">${loteNome}</span>
+              </div>
+              <h3 class="font-display font-black text-2xl text-white uppercase">${t(pass.nome)}</h3>
+              <p class="text-xs text-[#A1A1AA] mt-1 mb-5">${t(pass.subtitulo)}</p>
+              <div class="pb-5 mb-5 border-b border-white/10">
+                <span class="font-display font-black text-3xl gold-gradient-text">${t(pass.precoAtual)}</span>
+              </div>
+              <ul class="space-y-3 mb-8">
+                ${beneficios.map(item => `
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-300 leading-relaxed">
+                    <svg class="w-4 h-4 text-gold-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                    <span>${item}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+            <button
+              onclick="openCheckoutModal('${pass.id}')"
+              ${canBuy ? "" : "disabled"}
+              class="w-full py-3.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider transition-all ${
+                !canBuy ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
+                  : pass.destaque ? "gold-gradient-bg text-black shadow-gold-glow hover:brightness-110"
+                  : "bg-white/10 hover:bg-gold-400 text-white hover:text-black border border-white/15 hover:border-gold-400"
+              }">${btnLabel}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLocalizacao() {
+      const pontos = SITE_CONFIG.localizacao.pontos;
+      document.getElementById("location-cards").innerHTML = pontos.map((p, idx) => {
+        const badgeStyles = p.tipo === "aulas"
+          ? "bg-gold-300/20 text-gold-200 border-gold-300/40"
+          : p.tipo === "festas"
+            ? "bg-gold-600/25 text-gold-300 border-gold-500/45"
+            : "bg-sky-400/15 text-sky-300 border-sky-400/40";
+        const badgeLabel = p.tipo === "aulas"
+          ? uiText("localizacao.legendaAulas")
+          : p.tipo === "festas"
+            ? uiText("localizacao.legendaFestas")
+            : uiText("localizacao.legendaMetro");
+
+        return `
+          <div class="bg-card rounded-2xl p-4 border border-white/10 hover:border-gold-400/40 transition-colors">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${badgeStyles}">${badgeLabel}</span>
+              <button onclick="focusMapPoint(${idx})" class="text-[11px] font-semibold text-gold-400 hover:underline">${uiText("localizacao.focarMapa")}</button>
+            </div>
+            <h3 class="font-display font-bold text-sm text-white mb-1">${t(p.nome)}</h3>
+            <p class="text-xs text-zinc-400 mb-1">${p.endereco}</p>
+            <p class="text-xs text-gold-200/90 mb-3">${t(p.distanciaInfo)}</p>
+            <a href="${p.googleMapsUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-gold-400 transition-colors">
+              <span>${uiText("localizacao.abrirMaps")}</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        `;
+      }).join("");
+
+      initOrUpdateMap();
+    }
+
+    function focusMapPoint(index) {
+      if (!mapInstance || !mapMarkers[index]) return;
+      const p = SITE_CONFIG.localizacao.pontos[index];
+      mapInstance.flyTo([p.lat, p.lng], 16, { duration: 0.8 });
+      mapMarkers[index].openPopup();
+    }
+
+    function initOrUpdateMap() {
+      if (typeof L === "undefined") return;
+      const loc = SITE_CONFIG.localizacao;
+      const mapEl = document.getElementById("azr-map");
+
+      if (!mapInstance) {
+        mapInstance = L.map("azr-map", {
+          center: [loc.centroMapa.lat, loc.centroMapa.lng],
+          zoom: loc.centroMapa.zoom,
+          scrollWheelZoom: false
+        });
+
+        const tileProviders = [
+          { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", options: { attribution: "Tiles &copy; Esri", maxZoom: 19 } },
+          { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", options: { attribution: "&copy; OpenStreetMap contributors", maxZoom: 19 } }
+        ];
+
+        let providerIndex = 0;
+        const attachTileLayer = (idx) => {
+          const prov = tileProviders[idx];
+          if (!prov) return;
+          const layer = L.tileLayer(prov.url, prov.options);
+          let errored = false;
+          layer.on("tileerror", () => {
+            if (errored) return;
+            errored = true;
+            mapInstance.removeLayer(layer);
+            providerIndex += 1;
+            if (providerIndex < tileProviders.length) {
+              attachTileLayer(providerIndex);
+            } else if (mapEl && !mapEl.querySelector(".map-fallback-notice")) {
+              const notice = document.createElement("div");
+              notice.className = "map-fallback-notice absolute inset-x-3 bottom-3 z-[500] rounded-xl bg-black/85 border border-gold-400/40 p-3 text-xs text-zinc-200 flex items-center justify-between gap-3";
+              notice.innerHTML = `
+                <span data-map-fallback-text>${uiText("localizacao.fallbackAviso")}</span>
+                <a href="${loc.pontos[0].googleMapsUrl}" target="_blank" rel="noopener" data-map-fallback-btn class="shrink-0 px-3 py-1.5 rounded-lg gold-gradient-bg text-black font-bold uppercase text-[10px]">${uiText("localizacao.fallbackBtn")}</a>
+              `;
+              mapEl.appendChild(notice);
+            }
+          });
+          layer.addTo(mapInstance);
+        };
+        attachTileLayer(0);
+      } else {
+        const noticeText = mapEl?.querySelector("[data-map-fallback-text]");
+        const noticeBtn = mapEl?.querySelector("[data-map-fallback-btn]");
+        if (noticeText) noticeText.textContent = uiText("localizacao.fallbackAviso");
+        if (noticeBtn) noticeBtn.textContent = uiText("localizacao.fallbackBtn");
+      }
+
+      mapMarkers.forEach(m => mapInstance.removeLayer(m));
+      mapMarkers = [];
+      const bounds = [];
+
+      loc.pontos.forEach(p => {
+        const bgColor = p.tipo === "aulas" ? "#FDE047" : p.tipo === "festas" ? "#CA8A04" : "#38BDF8";
+        const labelChar = p.tipo === "aulas" ? "A" : p.tipo === "festas" ? "F" : "M";
+        const textColor = p.tipo === "festas" ? "#FFFFFF" : "#050507";
+
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="custom-pin" style="width:32px;height:32px;background:${bgColor};color:${textColor};font-size:13px;">${labelChar}</div>`,
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+          popupAnchor: [0, -16]
+        });
+
+        const marker = L.marker([p.lat, p.lng], { icon }).addTo(mapInstance);
+        marker.bindPopup(`
+          <div style="min-width:200px">
+            <strong style="color:#FACC15;font-size:13px;display:block;margin-bottom:4px;">${t(p.nome)}</strong>
+            <span style="font-size:12px;color:#D4D4D8;display:block;margin-bottom:4px;">${p.endereco}</span>
+            <span style="font-size:11px;color:#A1A1AA;display:block;margin-bottom:8px;">${t(p.distanciaInfo)}</span>
+            <a href="${p.googleMapsUrl}" target="_blank" rel="noopener" style="color:#FACC15;font-weight:700;font-size:11px;text-decoration:underline;">${uiText("localizacao.abrirMaps")} →</a>
+          </div>
+        `);
+        mapMarkers.push(marker);
+        bounds.push([p.lat, p.lng]);
+      });
+
+      if (bounds.length > 1) mapInstance.fitBounds(bounds, { padding: [45, 45] });
+    }
+
+    function renderFaq() {
+      document.getElementById("faq-accordion").innerHTML = SITE_CONFIG.faq.map((item, idx) => `
+        <div class="bg-card rounded-2xl border border-white/10 overflow-hidden">
+          <button onclick="toggleFaq(${idx})" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+            <span class="font-display font-bold text-sm sm:text-base text-white">${t(item.pergunta)}</span>
+            <svg id="faq-icon-${idx}" class="w-5 h-5 text-gold-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-6 pb-5 text-sm text-[#A1A1AA] leading-relaxed border-t border-white/5 pt-4">${t(item.resposta)}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isHidden);
+      icon.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    function renderFooterAndWhatsapp() {
+      const c = SITE_CONFIG.contato;
+      document.getElementById("floating-whatsapp").href = `https://wa.me/${c.whatsappNumero}?text=${encodeURIComponent(t(c.whatsappMensagemInicial))}`;
+      document.getElementById("footer-socials").innerHTML = `
+        <a href="${c.instagramOficial}" target="_blank" rel="noopener" class="hover:text-gold-400 transition-colors">Instagram</a>
+        <span>•</span>
+        <a href="${c.youtubeOficial}" target="_blank" rel="noopener" class="hover:text-gold-400 transition-colors">YouTube</a>
+        <span>•</span>
+        <a href="mailto:${c.emailContato}" class="hover:text-gold-400 transition-colors">Email</a>
+      `;
+      const paragraphs = SITE_CONFIG.ui[currentLang]["policy.texto"] || SITE_CONFIG.ui.pt["policy.texto"];
+      document.getElementById("policy-content").innerHTML = paragraphs.map(p => `<p>${p}</p>`).join("");
+    }
+
+    function setModalVisible(id, open) {
+      const el = document.getElementById(id);
+      el.classList.toggle("hidden", !open);
+      el.classList.toggle("flex", open);
+    }
+
+    const toggleMobileMenu = () => document.getElementById("mobile-menu").classList.toggle("hidden");
+    const openTeaserModal = () => { if (isTeaserEnabled()) openVideoModal("AZR — Teaser Oficial", SITE_CONFIG.hero.teaserVideoUrl, "teaser"); };
+    const openConceptVideo = () => { if (isConceptVideoEnabled()) openVideoModal(t(SITE_CONFIG.conceito.labelVideo), SITE_CONFIG.conceito.videoApresentacaoUrl, "manifesto"); };
+    const openScheduleLightbox = () => { setModalVisible("schedule-modal", true); trackEvent("ViewContent", { content_name: "Cronograma Oficial AZR", content_category: "schedule" }); };
+    const closeScheduleLightbox = (e) => { if (!e || e.target.id === "schedule-modal") setModalVisible("schedule-modal", false); };
+    const openPolicyModal = () => setModalVisible("policy-modal", true);
+    const closePolicyModal = () => setModalVisible("policy-modal", false);
+    const closeCheckoutModal = () => setModalVisible("checkout-modal", false);
+
+    function openVideoModal(title, url, contentType = "video") {
+      if (!url?.trim()) return;
+      document.getElementById("video-modal-title").textContent = title;
+      document.getElementById("video-modal-iframe").src = toEmbedUrl(url);
+      setModalVisible("video-modal", true);
+      trackEvent("VideoPlay", { content_name: title, content_type: contentType });
+    }
+
+    function closeVideoModal() {
+      document.getElementById("video-modal-iframe").src = "";
+      setModalVisible("video-modal", false);
+    }
+
+    function openTeacherVideo(activeIndex) {
+      const prof = SITE_CONFIG.Artistas.filter(p => p.ativo)[activeIndex];
+      if (isTeacherVideoEnabled(prof)) openVideoModal(`${prof.nome} — Demo`, prof.videoDemoUrl, "teacher_demo");
+    }
+
+    function handleWhatsappClick() {
+      trackEvent("Contact", { content_name: "WhatsApp Flutuante AZR", promoter: appliedPromoterCode || "SEM_CUPOM" });
+    }
+
+    function populateRegistrationForm() {
+      if (!participantData) return;
+      document.getElementById("reg-nome").value = participantData.nomeCompleto || "";
+      document.getElementById("reg-instagram").value = participantData.instagram || "";
+      document.getElementById("reg-telefone").value = participantData.telefone || "";
+      document.getElementById("reg-email").value = participantData.email || "";
+      document.getElementById("reg-idade").value = participantData.idade || "";
+      document.getElementById("reg-role").value = participantData.role || "";
+      document.getElementById("reg-nivel").value = participantData.nivel || "";
+      document.getElementById("reg-pais").value = participantData.paisOrigem || "";
+    }
+
+    function handleRegistrationSubmit(event) {
+      event.preventDefault();
+      const pass = SITE_CONFIG.passes.find(p => p.id === currentCheckoutPassId);
+      const loteAtivo = SITE_CONFIG.lotes.find(l => l.status === "ativo");
+      const pricing = pass ? computePassPricing(pass) : null;
+
+      let ig = document.getElementById("reg-instagram").value.trim();
+      if (ig && !ig.startsWith("@")) ig = `@${ig}`;
+
+      participantData = {
+        nomeCompleto: document.getElementById("reg-nome").value.trim(),
+        instagram: ig,
+        telefone: document.getElementById("reg-telefone").value.trim(),
+        email: document.getElementById("reg-email").value.trim(),
+        idade: document.getElementById("reg-idade").value.trim(),
+        role: document.getElementById("reg-role").value,
+        nivel: document.getElementById("reg-nivel").value,
+        paisOrigem: document.getElementById("reg-pais").value.trim()
+      };
+
+      trackEvent("CompleteRegistration", {
+        content_name: pass ? t(pass.nome) : currentCheckoutPassId,
+        role: participantData.role,
+        level: participantData.nivel,
+        country: participantData.paisOrigem,
+        promoter: appliedPromoterCode || "SEM_CUPOM"
+      });
+
+      sendToSheetsDatabase({
+        tipoRegistro: "INSCRICAO_PARTICIPANTE",
+        data: new Date().toISOString(),
+        ...participantData,
+        passeId: currentCheckoutPassId,
+        passeNome: pass ? t(pass.nome) : currentCheckoutPassId,
+        lote: loteAtivo ? t(loteAtivo.nome) : "",
+        cupomPromoter: appliedPromoterCode || "SEM_CUPOM",
+        precoExibido: pricing?.finalText || "",
+        idioma: currentLang
+      });
+
+      checkoutStep = "payment";
+      renderCheckoutContent();
+    }
+
+    function backToRegistrationStep() {
+      checkoutStep = "registration";
+      renderCheckoutContent();
+    }
+
+    function applyPromoterCoupon() {
+      const input = document.getElementById("checkout-coupon-input");
+      const feedback = document.getElementById("checkout-coupon-feedback");
+      const clearBtn = document.getElementById("checkout-coupon-clear");
+      if (!input.value.trim()) return clearPromoterCoupon();
+
+      const info = getCouponType(input.value);
+      if (info) {
+        appliedPromoterCode = info.code;
+        input.value = info.code;
+        clearBtn.classList.remove("hidden");
+        renderCheckoutContent();
+        trackEvent("SelectPromotion", { promotion_name: appliedPromoterCode, content_name: currentCheckoutPassId || "" });
+      } else {
+        appliedPromoterCode = "";
+        clearBtn.classList.add("hidden");
+        feedback.className = "text-xs mt-2 font-medium text-amber-400";
+        feedback.textContent = uiText("checkout.cupomInvalido");
+        feedback.classList.remove("hidden");
+        renderCheckoutContent();
+      }
+    }
+
+    function clearPromoterCoupon() {
+      appliedPromoterCode = "";
+      document.getElementById("checkout-coupon-input").value = "";
+      document.getElementById("checkout-coupon-clear").classList.add("hidden");
+      document.getElementById("checkout-coupon-feedback").classList.add("hidden");
+      renderCheckoutContent();
+    }
+
+    function renderCheckoutContent() {
+      const pass = SITE_CONFIG.passes.find(p => p.id === currentCheckoutPassId);
+      const loteAtivo = SITE_CONFIG.lotes.find(l => l.status === "ativo");
+      if (!pass || !loteAtivo) return;
+
+      const cfg = SITE_CONFIG.cuponsPromoters;
+      const couponInfo = getCouponType(appliedPromoterCode);
+      const pricing = computePassPricing(pass);
+
+      document.getElementById("checkout-lote-badge").textContent = t(loteAtivo.nome);
+      document.getElementById("checkout-pass-name").textContent = t(pass.nome);
+
+      const origEl = document.getElementById("checkout-pass-original-price");
+      const finalEl = document.getElementById("checkout-pass-price");
+      origEl.classList.toggle("hidden", !pricing.hasDiscount);
+      if (pricing.hasDiscount) origEl.textContent = pricing.baseText;
+      finalEl.textContent = pricing.hasDiscount ? pricing.finalText : pricing.baseText;
+
+      const regForm = document.getElementById("checkout-registration-form");
+      const payStep = document.getElementById("checkout-payment-step");
+
+      if (checkoutStep === "registration" || !participantData) {
+        regForm.classList.remove("hidden");
+        payStep.classList.add("hidden");
+        populateRegistrationForm();
+        return;
+      }
+
+      regForm.classList.add("hidden");
+      payStep.classList.remove("hidden");
+
+      document.getElementById("checkout-participant-summary").innerHTML = `
+        <span class="truncate">✓ <strong>${participantData.nomeCompleto}</strong> (${participantData.instagram || participantData.email})</span>
+        <span class="shrink-0 font-bold text-gold-300">${participantData.role}</span>
+      `;
+
+      const couponBox = document.getElementById("checkout-coupon-box");
+      couponBox.classList.toggle("hidden", !(cfg && cfg.ativo));
+      if (cfg && cfg.ativo && couponInfo) {
+        document.getElementById("checkout-coupon-input").value = appliedPromoterCode;
+        document.getElementById("checkout-coupon-clear").classList.remove("hidden");
+        const fb = document.getElementById("checkout-coupon-feedback");
+        fb.className = `text-xs mt-2 ${pricing.notApplicableToPass ? "font-medium text-amber-400" : "font-semibold text-emerald-400"}`;
+        fb.textContent = pricing.notApplicableToPass
+          ? `ℹ ${uiText("checkout.cupomValidoPrefix")} ${appliedPromoterCode} — ${uiText("checkout.cupomSemDescontoPasse")}`
+          : `✓ ${uiText("checkout.cupomValidoPrefix")} ${appliedPromoterCode} — ${uiText(pricing.isSpecial ? "checkout.cupomEspecialInfo" : "checkout.cupomDescontoInfo")}`;
+        fb.classList.remove("hidden");
+      }
+
+      const methods = [
+        { key: "asaas", label: uiText("checkout.asaasUnico"), sublabel: uiText("checkout.asaasUnicoSub"), icon: "⚡", primary: true },
+        { key: "pagamentoGlobal", label: uiText("checkout.pagamentoGlobal"), sublabel: uiText("checkout.pagamentoGlobalSub"), icon: "🌎", primary: false }
+      ].filter(m => pass.pagamentos[m.key]?.ativo);
+
+      const listEl = document.getElementById("checkout-methods-list");
+      if (!methods.length) {
+        listEl.innerHTML = `<p class="text-sm text-gold-200 bg-gold-400/10 border border-gold-400/30 rounded-xl p-4">${uiText("checkout.nenhumMetodo")}</p>`;
+        return;
+      }
+
+      const discountLinks = pricing.hasDiscount && couponInfo
+        ? (couponInfo.type === "special" ? cfg.especiais[couponInfo.code]?.links?.[pass.id] : cfg.linksComDesconto?.[pass.id])
+        : null;
+
+      listEl.innerHTML = methods.map(m => {
+        const customLink = discountLinks?.[m.key]?.trim();
+        const link = customLink && !customLink.startsWith("COLE_AQUI_") ? customLink : pass.pagamentos[m.key].link;
+        const cardClass = m.primary
+          ? "flex items-center justify-between p-4 rounded-xl gold-gradient-bg text-black shadow-gold-glow hover:brightness-110 transition-all group"
+          : "flex items-center justify-between p-4 rounded-xl bg-obsidian border border-sky-500/40 hover:border-sky-400 transition-all group";
+        const subClass = m.primary ? "block text-[11px] font-medium text-black/80" : "block text-[11px] text-zinc-400";
+        const titleClass = m.primary ? "block font-display font-black text-sm uppercase tracking-wide" : "block font-display font-bold text-sm text-white group-hover:text-sky-300 transition-colors";
+
+        return `
+          <a href="${link}" target="_blank" rel="noopener" onclick="handleCheckoutClick('${pass.id}', '${m.key}')" class="${cardClass}">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">${m.icon}</span>
+              <div>
+                <span class="${titleClass}">${m.label}</span>
+                <span class="${subClass}">${m.sublabel}</span>
+              </div>
+            </div>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function openCheckoutModal(passId) {
+      const pass = SITE_CONFIG.passes.find(p => p.id === passId);
+      const lotes = SITE_CONFIG.lotes;
+      const loteAtivo = lotes.find(l => l.status === "ativo");
+      const isUltimoLoteAtivo = Boolean(loteAtivo && loteAtivo.id === lotes[lotes.length - 1]?.id);
+      if (!pass || !loteAtivo || (pass.id === "party-pass" && !isUltimoLoteAtivo)) return;
+
+      currentCheckoutPassId = passId;
+      checkoutStep = "registration";
+      renderCheckoutContent();
+      setModalVisible("checkout-modal", true);
+
+      trackEvent("ViewContent", {
+        content_name: t(pass.nome),
+        content_ids: [pass.id],
+        content_type: "pass",
+        value: computePassPricing(pass).finalNumeric,
+        currency: currentLang === "pt" ? "BRL" : "USD",
+        promoter: appliedPromoterCode || "SEM_CUPOM"
+      });
+    }
+
+    function handleCheckoutClick(passId, methodKey) {
+      const pass = SITE_CONFIG.passes.find(p => p.id === passId);
+      const loteAtivo = SITE_CONFIG.lotes.find(l => l.status === "ativo");
+      const promoter = appliedPromoterCode || "SEM_CUPOM";
+      const pricing = pass ? computePassPricing(pass) : null;
+
+      trackEvent("InitiateCheckout", {
+        content_name: pass ? t(pass.nome) : passId,
+        content_ids: [passId],
+        payment_method: methodKey,
+        promoter,
+        coupon: promoter !== "SEM_CUPOM" ? promoter : undefined,
+        value: pricing?.finalNumeric,
+        currency: currentLang === "pt" ? "BRL" : "USD"
+      });
+
+      sendToSheetsDatabase({
+        tipoRegistro: "INTENT_CHECKOUT",
+        data: new Date().toISOString(),
+        ...(participantData || {}),
+        passeId: passId,
+        passeNome: pass ? t(pass.nome) : passId,
+        lote: loteAtivo ? t(loteAtivo.nome) : "",
+        cupomPromoter: promoter,
+        precoExibido: pricing?.finalText || "",
+        metodoPagamento: methodKey,
+        idioma: currentLang
+      });
+    }
+
+    function handleVipSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById("vip-form");
+      const btn = document.getElementById("vip-submit-btn");
+      const payload = {
+        tipoRegistro: "LEAD_VIP",
+        nome: document.getElementById("vip-nome").value.trim(),
+        whatsapp: document.getElementById("vip-whatsapp").value.trim(),
+        email: document.getElementById("vip-email").value.trim(),
+        cupomPromoter: appliedPromoterCode || "SEM_CUPOM",
+        idioma: currentLang,
+        data: new Date().toISOString()
+      };
+
+      btn.disabled = true;
+      btn.classList.add("opacity-70");
+      sendToSheetsDatabase(payload);
+      trackEvent("Lead", { content_name: "Lista VIP AZR", promoter: payload.cupomPromoter });
+
+      const vipUrl = SITE_CONFIG.leads.grupoVipWhatsappUrl;
+      document.getElementById("vip-group-link").href = vipUrl;
+      form.classList.add("hidden");
+      document.getElementById("vip-success").classList.remove("hidden");
+
+      if (SITE_CONFIG.leads.redirecionarAutomaticamenteParaGrupo && vipUrl) {
+        setTimeout(() => window.open(vipUrl, "_blank", "noopener"), 700);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      detectPromoterFromUrl();
+      initTracking();
+      setLanguage(currentLang);
+    });
+  </script>
 </body>
 </html>
