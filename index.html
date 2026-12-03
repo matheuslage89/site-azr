@@ -15,7 +15,7 @@
   <meta name="twitter:description" content="Congresso internacional de Zouk Alternativo no Rio de Janeiro (2 e 3 de jan/2027). 2 pistas, workshops e bailes até o amanhecer." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/matheuslage89/azr-assets/0295d3fdb83b6a14a945edc5e99aecc362162af7/AZR%20logo%20Brilho%20Tratada.jpg" />
 
-  <<script type="application/ld+json">
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -149,7 +149,7 @@
       }
     ]
   }
-</script>
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -269,7 +269,7 @@
           <img
             id="navbar-logo-img"
             src=""
-            alt="AZR Logo"
+            alt="Alternative Zouk Rio — Logo Oficial"
             class="hidden h-[86px] md:h-[96px] max-w-[190px] md:max-w-[240px] w-auto object-contain hero-logo-radial-fade select-none group-hover:scale-105 transition-transform"
           />
           <div id="navbar-logo-fallback" class="flex items-center gap-3">
@@ -315,7 +315,8 @@
         <img
           id="hero-bg-img"
           src="https://raw.githubusercontent.com/matheuslage89/azr-assets/c7339e21e11cbefd34a939fe8a9ea52f4007ae21/Fundo%20Couro%20Preto.png"
-          alt="Fundo Couro Preto — Alternative Zouk Rio"
+          alt="Textura de couro preto para o congresso Alternative Zouk Rio 2027"
+          fetchpriority="high"
           class="w-full h-full object-cover opacity-85"
         />
         <video id="hero-bg-video" class="hidden w-full h-full object-cover opacity-85" autoplay muted loop playsinline></video>
@@ -326,7 +327,9 @@
         <img
           id="hero-main-logo-img"
           src="https://raw.githubusercontent.com/matheuslage89/azr-assets/0295d3fdb83b6a14a945edc5e99aecc362162af7/AZR%20logo%20Brilho%20Tratada.jpg"
-          alt="Logo Oficial — Alternative Zouk Rio"
+          alt=""
+          aria-hidden="true"
+          fetchpriority="high"
           class="w-[440px] h-[440px] sm:w-[580px] sm:h-[580px] md:w-[680px] md:h-[680px] object-contain hero-logo-radial-fade select-none pointer-events-none"
         />
 
@@ -337,6 +340,10 @@
       </div>
 
       <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 -mt-20 sm:-mt-32 md:-mt-40 text-center flex flex-col items-center">
+        <h1 id="hero-main-heading" class="font-display font-black text-xl sm:text-3xl md:text-4xl uppercase tracking-tight text-white mb-2">
+          Alternative Zouk Rio <span class="gold-gradient-text">— 2 e 3 de Janeiro no Rio de Janeiro</span>
+        </h1>
+
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/55 border border-gold-400/35 backdrop-blur-md mb-2 shadow-gold-soft">
           <span class="w-2 h-2 rounded-full bg-gold-300 animate-ping"></span>
           <span id="hero-badge" class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-gold-200"></span>
@@ -388,7 +395,7 @@
           <div class="lg:col-span-6">
             <div id="conceito-media-card" class="relative rounded-2xl overflow-hidden bg-card gold-border-glow group">
               <div class="aspect-video relative">
-                <img id="conceito-banner-img" src="" alt="AZR Concept Showcase" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
+                <img id="conceito-banner-img" src="" alt="Banner oficial do Alternative Zouk Rio — 2 e 3 de janeiro de 2027 no Rio de Janeiro" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/30 to-transparent"></div>
                 <div id="conceito-play-overlay" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center">
                   <div class="relative w-16 h-16 rounded-full gold-gradient-bg flex items-center justify-center text-black shadow-gold-glow pulse-ring group-hover:scale-110 transition-transform">
@@ -446,7 +453,7 @@
             </div>
 
             <div onclick="openScheduleLightbox()" class="relative rounded-xl overflow-hidden border border-white/10 cursor-zoom-in group bg-obsidian">
-              <img id="schedule-poster-img" src="" alt="Cronograma Oficial AZR" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+              <img id="schedule-poster-img" src="" alt="Cronograma Oficial do Alternative Zouk Rio 2027" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500" />
               <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-black/80 border border-gold-400/40 text-xs font-bold uppercase tracking-wider text-gold-200 flex items-center gap-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
@@ -604,7 +611,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-3">
-          <img id="footer-logo-img" src="" alt="AZR Logo" class="hidden h-8 max-w-[120px] w-auto object-contain rounded-md" />
+          <img id="footer-logo-img" src="" alt="Alternative Zouk Rio — Rodapé Logo" class="hidden h-8 max-w-[120px] w-auto object-contain rounded-md" />
           <div id="footer-logo-fallback" class="w-9 h-9 rounded-lg gold-gradient-bg flex items-center justify-center text-black font-display font-black text-sm">AZR</div>
           <div>
             <p class="font-display font-extrabold text-sm tracking-wider text-white">ALTERNATIVE ZOUK RIO</p>
@@ -778,7 +785,7 @@
         <span data-i18n="modal.fechar"></span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-      <img id="schedule-modal-img" src="" alt="Cronograma Ampliado" class="max-h-[82vh] w-auto rounded-2xl border border-gold-400/30 shadow-2xl" />
+      <img id="schedule-modal-img" src="" alt="Cronograma Oficial Ampliado — Alternative Zouk Rio 2027" class="max-h-[82vh] w-auto rounded-2xl border border-gold-400/30 shadow-2xl" />
     </div>
   </div>
 
@@ -877,6 +884,16 @@
         imagemFundoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/c7339e21e11cbefd34a939fe8a9ea52f4007ae21/Fundo%20Couro%20Preto.png",
         teaserVideoAtivo: false,
         teaserVideoUrl: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+        headlinePrefix: {
+          pt: "Alternative Zouk Rio",
+          en: "Alternative Zouk Rio",
+          es: "Alternative Zouk Rio"
+        },
+        headlineHighlight: {
+          pt: "— 2 e 3 de Janeiro no Rio de Janeiro",
+          en: "— January 2–3 in Rio de Janeiro",
+          es: "— 2 y 3 de Enero en Río de Janeiro"
+        },
         badgeDataLocal: {
           pt: "2 a 3 de Janeiro • RIO DE JANEIRO, BRASIL",
           en: "January 2–3 • RIO DE JANEIRO, BRAZIL",
@@ -1101,7 +1118,7 @@
           fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Mafie%20DJ%20Com%20Background.png",
           instagramUrl: "https://instagram.com/mafiezouker",
           bio: {
-            pt: "Criador do estilo Neozouk, DJ Mafie Zouker traz uma identidade musical inovadora, explorando novas possibilidades sonoras na cena do Zouk. Influenciado pela música eletrônica e com remixes autorais, constrói sets que surpreendem pela criatividade, diversidade de sonoridades e atmosferas envolventes. Sua pesquisa musical transforma a pista em uma verdadeira viagem sonora, conectando ritmos, texturas e sensações em experiências únicas, onde a inovação e a libertad criativa conduzem cada momento.",
+            pt: "Criador do estilo Neozouk, DJ Mafie Zouker traz uma identidade musical inovadora, explorando novas possibilidades sonoras na cena do Zouk. Influenciado pela música eletrônica e com remixes autorais, constrói sets que surpreendem pela criatividade, diversidade de sonoridades e atmosferas envolventes. Sua pesquisa musical transforma a pista em uma verdadeira viagem sonora, conectando ritmos, texturas e sensações em experiências únicas, onde a inovação e a liberdade criativa conduzem cada momento.",
             en: "Creator of the Neozouk style, DJ Mafie Zouker brings an innovative musical identity, exploring new sound possibilities in the Zouk scene. Influenced by electronic music and with original remixes, he builds sets that surprise with their creativity, diversity of sounds, and engaging atmospheres. His musical research turns the dance floor into a true sound journey, connecting rhythms, textures, and sensations into unique experiences, where innovation and creative freedom drive every moment.",
             es: "Creador del estilo Neozouk, DJ Mafie Zouker trae una identidad musical innovadora, explorando nuevas posibilidades sonoras en la escena del Zouk. Influenciado por la música electrónica y con remixes propios, construye sets que sorprenden por su creatividad, diversidad de sonidos y atmósferas envolventes. Su investigación musical transforma la pista en un verdadero viaje sonoro, conectando ritmos, texturas y sensaciones en experiencias únicas, donde la innovación y la libertad creativa guían cada momento."
           }
@@ -1113,7 +1130,7 @@
           fotoUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/d6403166c241cdc2fa355f51746da6241952be69/Arknjo%20DJ%20Com%20Background.png",
           instagramUrl: "https://instagram.com/arknjodoflow",
           bio: {
-            pt: "DJ Arknjo apresenta uma identidade musical marcada pela fusão de sonoridades transcendentais e músicas intensas, criando sets que vão além da pista e despertam diferentes emoções. Com uma abordagem criativa e uma curadoria musical ousada, explora atmosferas, ritmos e sensações que convidam o público a mergulhar em uma verdadeira jornada sonora. Sua proposta une intensidade, conexão e inovação, siempre buscando surpreender, provocar novas experiências e lançar tendências na cena musical.",
+            pt: "DJ Arknjo apresenta uma identidade musical marcada pela fusão de sonoridades transcendentais e músicas intensas, criando sets que vão além da pista e despertam diferentes emoções. Com uma abordagem criativa e uma curadoria musical ousada, explora atmosferas, ritmos e sensações que convidam o público a mergulhar em uma verdadeira jornada sonora. Sua proposta une intensidade, conexão e inovação, sempre buscando surpreender, provocar novas experiências e lançar tendências na cena musical.",
             en: "International curator of Trap-Soul, Chillstep, and cinematic soundscapes for Zouk.",
             es: "Curador internacional de Trap-Soul, Chillstep y atmósferas cinematográficas para Zouk."
           }
@@ -1679,7 +1696,7 @@
           "checkout.asaasUnico": "Pagar con Pix o Tarjeta (Asaas)",
           "checkout.asaasUnicoSub": "Pix instantáneo o Tarjeta de Crédito nacional/internacional",
           "checkout.pagamentoGlobal": "Pago Internacional (Wise)",
-          "checkout.pagamentoGlobalSub": "Transferencia global en USD / EUR / other currencies",
+          "checkout.pagamentoGlobalSub": "Transferencia global en USD / EUR / otras monedas",
           "checkout.nenhumMetodo": "No hay métodos de pago habilitados en este momento. Contáctanos por WhatsApp.",
           "vip.badge": "LISTA VIP AZR", "vip.title": "No te pierdas el próximo cambio de lote",
           "vip.subtitle": "Recibe antes que nadie avisos de cambio de lote, clases extra, descuentos exclusivos y acceso directo al Grupo VIP oficial en WhatsApp.",
@@ -1974,6 +1991,7 @@
       const h = SITE_CONFIG.hero;
       const bgImg = document.getElementById("hero-bg-img");
       const bgVid = document.getElementById("hero-bg-video");
+      const mainHeading = document.getElementById("hero-main-heading");
 
       bgImg.src = h.imagemFundoUrl;
       if (h.videoFundoUrl?.trim()) {
@@ -1983,6 +2001,10 @@
       } else {
         bgVid.classList.add("hidden");
         bgImg.classList.remove("hidden");
+      }
+
+      if (mainHeading) {
+        mainHeading.innerHTML = `${t(h.headlinePrefix)} <span class="gold-gradient-text">${t(h.headlineHighlight)}</span>`;
       }
 
       document.getElementById("hero-badge").textContent = t(h.badgeDataLocal);
@@ -2047,7 +2069,7 @@
         return `
           <article class="h-full bg-card rounded-2xl overflow-hidden border border-white/10 hover:border-gold-400/50 transition-all duration-300 flex flex-col group">
             <div class="relative aspect-[4/5] w-full shrink-0 bg-surface overflow-hidden">
-              <img src="${prof.fotoUrl || FALLBACK_AVATAR_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';" alt="${prof.nome}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <img src="${prof.fotoUrl || FALLBACK_AVATAR_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';" alt="${prof.nome} — Artista AZR" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 border border-gold-400/35 text-[10px] font-bold uppercase tracking-wider text-gold-200 backdrop-blur-sm">${prof.cidadePais}</span>
             </div>
@@ -2078,7 +2100,7 @@
       document.getElementById("djs-grid").innerHTML = ativos.map(dj => `
         <article class="h-full bg-card rounded-2xl overflow-hidden border border-white/10 hover:border-gold-400/50 transition-all duration-300 flex flex-col group">
           <div class="relative aspect-[4/5] w-full shrink-0 bg-surface overflow-hidden">
-            <img src="${dj.fotoUrl || FALLBACK_AVATAR_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';" alt="${dj.nome}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <img src="${dj.fotoUrl || FALLBACK_AVATAR_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_SVG}';" alt="${dj.nome} — DJ AZR" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 border border-gold-400/35 text-[10px] font-bold uppercase tracking-wider text-gold-200 backdrop-blur-sm">${dj.cidadePais}</span>
           </div>
@@ -2496,6 +2518,10 @@
       renderCheckoutContent();
     }
 
+    function isValidCheckoutLink(url) {
+      return Boolean(url && url.trim() && !url.trim().startsWith("COLE_AQUI_"));
+    }
+
     function renderCheckoutContent() {
       const pass = SITE_CONFIG.passes.find(p => p.id === currentCheckoutPassId);
       const loteAtivo = SITE_CONFIG.lotes.find(l => l.status === "ativo");
@@ -2545,10 +2571,20 @@
         fb.classList.remove("hidden");
       }
 
+      const discountLinks = pricing.hasDiscount && couponInfo
+        ? (couponInfo.type === "special" ? cfg.especiais[couponInfo.code]?.links?.[pass.id] : cfg.linksComDesconto?.[pass.id])
+        : null;
+
       const methods = [
         { key: "asaas", label: uiText("checkout.asaasUnico"), sublabel: uiText("checkout.asaasUnicoSub"), icon: "⚡", primary: true },
         { key: "pagamentoGlobal", label: uiText("checkout.pagamentoGlobal"), sublabel: uiText("checkout.pagamentoGlobalSub"), icon: "🌎", primary: false }
-      ].filter(m => pass.pagamentos[m.key]?.ativo);
+      ].map(m => {
+        if (!pass.pagamentos[m.key]?.ativo) return null;
+        const customLink = discountLinks?.[m.key]?.trim();
+        const link = isValidCheckoutLink(customLink) ? customLink : pass.pagamentos[m.key].link;
+        if (!isValidCheckoutLink(link)) return null;
+        return { ...m, link };
+      }).filter(Boolean);
 
       const listEl = document.getElementById("checkout-methods-list");
       if (!methods.length) {
@@ -2556,13 +2592,7 @@
         return;
       }
 
-      const discountLinks = pricing.hasDiscount && couponInfo
-        ? (couponInfo.type === "special" ? cfg.especiais[couponInfo.code]?.links?.[pass.id] : cfg.linksComDesconto?.[pass.id])
-        : null;
-
       listEl.innerHTML = methods.map(m => {
-        const customLink = discountLinks?.[m.key]?.trim();
-        const link = customLink && !customLink.startsWith("COLE_AQUI_") ? customLink : pass.pagamentos[m.key].link;
         const cardClass = m.primary
           ? "flex items-center justify-between p-4 rounded-xl gold-gradient-bg text-black shadow-gold-glow hover:brightness-110 transition-all group"
           : "flex items-center justify-between p-4 rounded-xl bg-obsidian border border-sky-500/40 hover:border-sky-400 transition-all group";
@@ -2570,7 +2600,7 @@
         const titleClass = m.primary ? "block font-display font-black text-sm uppercase tracking-wide" : "block font-display font-bold text-sm text-white group-hover:text-sky-300 transition-colors";
 
         return `
-          <a href="${link}" target="_blank" rel="noopener" onclick="handleCheckoutClick('${pass.id}', '${m.key}')" class="${cardClass}">
+          <a href="${m.link}" target="_blank" rel="noopener" onclick="handleCheckoutClick('${pass.id}', '${m.key}')" class="${cardClass}">
             <div class="flex items-center gap-3">
               <span class="text-xl">${m.icon}</span>
               <div>
