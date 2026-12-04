@@ -500,64 +500,8 @@
       </div>
     </section>
 
-    <!-- 7. LISTA VIP -->
-    <section id="vip" class="py-20 sm:py-24 bg-[#08080B] border-t border-white/5">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#14141A] via-[#0E0E12] to-[#08080B] p-8 sm:p-12 gold-border-glow">
-          <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold-400/15 blur-3xl pointer-events-none"></div>
-
-          <div class="relative grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-6 space-y-4">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-[11px] font-bold uppercase tracking-widest text-gold-300">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold-300"></span>
-                <span data-i18n="vip.badge"></span>
-              </span>
-              <h2 class="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-white" data-i18n="vip.title"></h2>
-              <p class="text-[#A1A1AA] text-sm sm:text-base leading-relaxed" data-i18n="vip.subtitle"></p>
-            </div>
-
-            <div class="lg:col-span-6">
-              <form id="vip-form" onsubmit="handleVipSubmit(event)" class="space-y-4">
-                <div>
-                  <label for="vip-nome" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="vip.labelNome"></label>
-                  <input id="vip-nome" name="nome" type="text" required data-i18n-placeholder="vip.placeholderNome" placeholder="Ex: Marina Silva" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm transition-colors" />
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="vip-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="vip.labelWhatsapp"></label>
-                    <input id="vip-whatsapp" name="whatsapp" type="tel" required data-i18n-placeholder="vip.placeholderWhatsapp" placeholder="+55 21 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm transition-colors" />
-                  </div>
-                  <div>
-                    <label for="vip-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="vip.labelEmail"></label>
-                    <input id="vip-email" name="email" type="email" required data-i18n-placeholder="vip.placeholderEmail" placeholder="voce@email.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold-400 focus:outline-none text-white placeholder-zinc-600 text-sm transition-colors" />
-                  </div>
-                </div>
-
-                <button id="vip-submit-btn" type="submit" class="w-full py-4 rounded-xl gold-gradient-bg text-black font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-gold-glow hover:brightness-110 transition-all flex items-center justify-center gap-2">
-                  <span data-i18n="vip.btnEnviar"></span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                </button>
-              </form>
-
-              <div id="vip-success" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-6 text-center space-y-4">
-                <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                </div>
-                <h3 class="font-display font-bold text-lg text-white" data-i18n="vip.sucessoTitulo"></h3>
-                <p class="text-sm text-zinc-300" data-i18n="vip.sucessoDesc"></p>
-                <a id="vip-group-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-extrabold text-xs uppercase tracking-wider transition-colors">
-                  <span data-i18n="vip.btnGrupo"></span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. LOCALIZAÇÃO -->
-    <section id="localizacao" class="py-20 sm:py-28 border-t border-white/5">
+    <!-- 7. LOCALIZAÇÃO -->
+    <section id="localizacao" class="py-20 sm:py-28 bg-[#08080B] border-t border-white/5">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="localizacao.eyebrow"></span>
@@ -594,8 +538,8 @@
       </div>
     </section>
 
-    <!-- 9. FAQ -->
-    <section id="faq" class="py-20 sm:py-28 bg-[#08080B] border-t border-white/5">
+    <!-- 8. FAQ -->
+    <section id="faq" class="py-20 sm:py-28 border-t border-white/5">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
           <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="faq.eyebrow"></span>
@@ -607,7 +551,7 @@
   </main>
 
   <!-- RODAPÉ -->
-  <footer class="border-t border-white/10 bg-[#050507] py-12 pb-24">
+  <footer class="border-t border-white/10 bg-[#08080B] py-12 pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-3">
@@ -1290,9 +1234,9 @@
           precoAtual: { pt: "R$ 300,00", en: "$70 USD", es: "$70 USD" },
           precoNumerico: { pt: 300, en: 70, es: 70 },
           beneficios: {
-            pt: ["Todos os Workshops (Sábado e Domingo)", "Na Pista (Festa de Abertura) + Gold & Fire (Festa de Encerramento)", "Grupo exclusivo de whatsapp", "Comunidade com descontos exclusivos em eventos futuros", "Pulseira oficial AZR", "Prioridade no check-in"],
-            en: ["All Workshops (Saturday & Sunday)", "Na Pista (Opening Party) + Gold & Fire (Closing Party)", "Exclusive WhatsApp group", "Community with exclusive discounts for future events", "Official AZR wristband", "Priority check-in"],
-            es: ["Todos los Workshops (Sábado y Domingo)", "Na Pista (Fiesta de Apertura) + Gold & Fire (Fiesta de Cierre)", "Grupo exclusivo de WhatsApp", "Comunidad con descuentos exclusivos en futuros eventos", "Pulsera oficial AZR", "Prioridad en el check-in"]
+            pt: ["Todos os Workshops (Sábado e Domingo)", "Na Pista (Festa de Abertura) + Gold & Fire (Festa de Encerramento)", "Comunidade com descontos exclusivos em eventos futuros", "Pulseira oficial AZR", "Prioridade no check-in"],
+            en: ["All Workshops (Saturday & Sunday)", "Na Pista (Opening Party) + Gold & Fire (Closing Party)", "Community with exclusive discounts for future events", "Official AZR wristband", "Priority check-in"],
+            es: ["Todos los Workshops (Sábado y Domingo)", "Na Pista (Fiesta de Apertura) + Gold & Fire (Fiesta de Cierre)", "Comunidad con descuentos exclusivos en futuros eventos", "Pulsera oficial AZR", "Prioridad en el check-in"]
           },
           pagamentos: {
             asaas: { ativo: true, link: "https://www.asaas.com/000/c/g3n4awi8sy4jucmv" },
@@ -1378,9 +1322,7 @@
         }
       },
       leads: {
-        googleSheetsWebhookUrl: "https://script.google.com/macros/s/AKfycbyaiY3TfDzhxxUEb2MtACa3WvYnMiLBfeOlltzh2p5hkZOBMQFbpuAK2r91U0fTSlof/exec",
-        grupoVipWhatsappUrl: "https://chat.whatsapp.com/KmliZHsBO2PHIxgd48iT1n",
-        redirecionarAutomaticamenteParaGrupo: true
+        googleSheetsWebhookUrl: "https://script.google.com/macros/s/AKfycbyaiY3TfDzhxxUEb2MtACa3WvYnMiLBfeOlltzh2p5hkZOBMQFbpuAK2r91U0fTSlof/exec"
       },
       localizacao: {
         centroMapa: { lat: -22.9315, lng: -43.1805, zoom: 13 },
@@ -1542,14 +1484,6 @@
           "checkout.pagamentoGlobal": "Pagamento Internacional (Wise)",
           "checkout.pagamentoGlobalSub": "Transferência global em USD / EUR / outras moedas",
           "checkout.nenhumMetodo": "Nenhum método de pagamento habilitado no momento. Fale conosco pelo WhatsApp.",
-          "vip.badge": "LISTA VIP AZR", "vip.title": "Não perca a próxima virada de lote",
-          "vip.subtitle": "Receba em primeira mão os avisos de troca de lote, liberação de aulas extras, cupons exclusivos e acesso direto ao Grupo VIP oficial no WhatsApp.",
-          "vip.labelNome": "Nome Completo", "vip.placeholderNome": "Ex: Marina Silva",
-          "vip.labelWhatsapp": "WhatsApp (com DDI)", "vip.placeholderWhatsapp": "+55 21 99999-9999",
-          "vip.labelEmail": "E-mail", "vip.placeholderEmail": "voce@email.com",
-          "vip.btnEnviar": "ENTRAR NA LISTA VIP E IR PARA O GRUPO", "vip.sucessoTitulo": "Cadastro confirmado!",
-          "vip.sucessoDesc": "Seus dados foram registrados. Clique abaixo caso o Grupo VIP não tenha aberto automaticamente:",
-          "vip.btnGrupo": "Abrir Grupo VIP no WhatsApp",
           "localizacao.eyebrow": "LOGÍSTICA NO RIO", "localizacao.title": "Localização & Acesso",
           "localizacao.subtitle": "Locais estratégicos com fácil mobilidade por metrô, táxi ou aplicativo no Rio de Janeiro.",
           "localizacao.legendaAulas": "Aulas", "localizacao.legendaFestas": "Festas", "localizacao.legendaMetro": "Estações de Metrô",
@@ -1560,7 +1494,7 @@
           "footer.producao": "Realização: Estilo de Pista / AZR", "footer.politica": "Política de Privacidade e Reembolso",
           "whatsapp.label": "Dúvidas?", "modal.fechar": "Fechar",
           "policy.texto": [
-            "Seus dados enviados na Lista VIP são utilizados exclusivamente para comunicações oficiais do AZR — Alternative Zouk Rio, alertas de virada de lote e acesso à comunidade do evento.",
+            "Seus dados enviados na ficha de inscrição são utilizados exclusivamente para comunicações oficiais do AZR — Alternative Zouk Rio, alertas de virada de lote e informações do evento.",
             "Solicitações de cancelamento seguem o Código de Defesa do Consumidor (até 7 dias após a compra, desde que antes de 48h do início do evento). Transferências de titularidade entre participantes podem ser feitas gratuitamente até 7 dias antes do festival."
           ]
         },
@@ -1620,14 +1554,6 @@
           "checkout.pagamentoGlobal": "International Payment (Wise)",
           "checkout.pagamentoGlobalSub": "Global transfer in USD / EUR / other currencies",
           "checkout.nenhumMetodo": "No payment method enabled right now. Please contact us on WhatsApp.",
-          "vip.badge": "AZR VIP LIST", "vip.title": "Don't miss the next price tier",
-          "vip.subtitle": "Get early alerts for batch changes, extra workshops, exclusive discounts, and direct access to the official WhatsApp VIP Group.",
-          "vip.labelNome": "Full Name", "vip.placeholderNome": "Ex: Marina Silva",
-          "vip.labelWhatsapp": "WhatsApp (with Country Code)", "vip.placeholderWhatsapp": "+55 21 99999-9999",
-          "vip.labelEmail": "Email", "vip.placeholderEmail": "you@email.com",
-          "vip.btnEnviar": "JOIN VIP LIST & ENTER GROUP", "vip.sucessoTitulo": "You're on the list!",
-          "vip.sucessoDesc": "Your details have been saved. Click below if the VIP Group didn't open automatically:",
-          "vip.btnGrupo": "Open WhatsApp VIP Group",
           "localizacao.eyebrow": "RIO LOGISTICS", "localizacao.title": "Location & Access",
           "localizacao.subtitle": "Strategic venues with easy access via Metro, taxi, or rideshare in Rio de Janeiro.",
           "localizacao.legendaAulas": "Workshops", "localizacao.legendaFestas": "Parties", "localizacao.legendaMetro": "Metro Stations",
@@ -1638,7 +1564,7 @@
           "footer.producao": "Produced by: Estilo de Pista / AZR", "footer.politica": "Privacy & Refund Policy",
           "whatsapp.label": "Questions?", "modal.fechar": "Close",
           "policy.texto": [
-            "Your VIP List data is used strictly for official AZR — Alternative Zouk Rio communications, batch change alerts, and event community access.",
+            "Your registration details are used strictly for official AZR — Alternative Zouk Rio communications, batch change alerts, and event updates.",
             "Refund requests follow local consumer law (within 7 days of purchase, up to 48 hours prior to the event start). Free name transfers between attendees are allowed up to 7 days before the festival."
           ]
         },
@@ -1698,14 +1624,6 @@
           "checkout.pagamentoGlobal": "Pago Internacional (Wise)",
           "checkout.pagamentoGlobalSub": "Transferencia global en USD / EUR / otras monedas",
           "checkout.nenhumMetodo": "No hay métodos de pago habilitados en este momento. Contáctanos por WhatsApp.",
-          "vip.badge": "LISTA VIP AZR", "vip.title": "No te pierdas el próximo cambio de lote",
-          "vip.subtitle": "Recibe antes que nadie avisos de cambio de lote, clases extra, descuentos exclusivos y acceso directo al Grupo VIP oficial en WhatsApp.",
-          "vip.labelNome": "Nombre Completo", "vip.placeholderNome": "Ej: Marina Silva",
-          "vip.labelWhatsapp": "WhatsApp (con código de país)", "vip.placeholderWhatsapp": "+55 21 99999-9999",
-          "vip.labelEmail": "Correo Electrónico", "vip.placeholderEmail": "tu@email.com",
-          "vip.btnEnviar": "UNIRME A LA LISTA VIP E IR AL GRUPO", "vip.sucessoTitulo": "¡Registro confirmado!",
-          "vip.sucessoDesc": "Tus datos han sido guardados. Haz clic abajo si el Grupo VIP no se abrió automáticamente:",
-          "vip.btnGrupo": "Abrir Grupo VIP en WhatsApp",
           "localizacao.eyebrow": "LOGÍSTICA EN RÍO", "localizacao.title": "Ubicación & Acceso",
           "localizacao.subtitle": "Espacios estratégicos con fácil acceso en metro, taxi o aplicaciones en Río de Janeiro.",
           "localizacao.legendaAulas": "Clases", "localizacao.legendaFestas": "Fiestas", "localizacao.legendaMetro": "Estaciones de Metro",
@@ -1716,7 +1634,7 @@
           "footer.producao": "Producción: Estilo de Pista / AZR", "footer.politica": "Política de Privacidad y Reembolso",
           "whatsapp.label": "¿Dudas?", "modal.fechar": "Cerrar",
           "policy.texto": [
-            "Los datos enviados en la Lista VIP se utilizan únicamente para comunicaciones oficiales del AZR — Alternative Zouk Rio, alertas de lotes y acceso a la comunidad del evento.",
+            "Los datos enviados en la ficha de inscripción se utilizan únicamente para comunicaciones oficiales del AZR — Alternative Zouk Rio, alertas de lotes y novedades del evento.",
             "Las solicitudes de reembolso siguen la normativa vigente (hasta 7 días tras la compra, siempre antes de las 48h previas al evento). Las transferencias de pase a otro participante son gratuitas hasta 7 días antes del festival."
           ]
         }
@@ -2664,35 +2582,6 @@
         metodoPagamento: methodKey,
         idioma: currentLang
       });
-    }
-
-    function handleVipSubmit(event) {
-      event.preventDefault();
-      const form = document.getElementById("vip-form");
-      const btn = document.getElementById("vip-submit-btn");
-      const payload = {
-        tipoRegistro: "LEAD_VIP",
-        nome: document.getElementById("vip-nome").value.trim(),
-        whatsapp: document.getElementById("vip-whatsapp").value.trim(),
-        email: document.getElementById("vip-email").value.trim(),
-        cupomPromoter: appliedPromoterCode || "SEM_CUPOM",
-        idioma: currentLang,
-        data: new Date().toISOString()
-      };
-
-      btn.disabled = true;
-      btn.classList.add("opacity-70");
-      sendToSheetsDatabase(payload);
-      trackEvent("Lead", { content_name: "Lista VIP AZR", promoter: payload.cupomPromoter });
-
-      const vipUrl = SITE_CONFIG.leads.grupoVipWhatsappUrl;
-      document.getElementById("vip-group-link").href = vipUrl;
-      form.classList.add("hidden");
-      document.getElementById("vip-success").classList.remove("hidden");
-
-      if (SITE_CONFIG.leads.redirecionarAutomaticamenteParaGrupo && vipUrl) {
-        setTimeout(() => window.open(vipUrl, "_blank", "noopener"), 700);
-      }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
