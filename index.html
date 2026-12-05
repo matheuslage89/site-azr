@@ -457,6 +457,21 @@
       </div>
     </section>
 
+    <!-- 4B. SPOTIFY -->
+    <section id="spotify-player" class="hidden py-20 sm:py-28 bg-[#08080B] border-t border-white/5 relative">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span id="spotify-eyebrow" class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3"></span>
+          <h2 id="spotify-titulo" class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4"></h2>
+          <p id="spotify-subtitulo" class="text-[#A1A1AA] text-sm sm:text-base"></p>
+        </div>
+
+        <div class="bg-card rounded-2xl p-4 sm:p-6 gold-border-glow">
+          <div id="spotify-embed-container" class="w-full rounded-xl overflow-hidden bg-obsidian"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. PROGRAMAÇÃO -->
     <section id="programacao" class="py-20 sm:py-28 bg-[#08080B] border-t border-white/5">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -845,6 +860,27 @@
         instagramOficial: "https://instagram.com/alternativezoukrio",
         youtubeOficial: "https://youtube.com/@alternativezoukrio",
         emailContato: "alternativezoukrio@gmail.com"
+      },
+      spotify: {
+        ativo: true,
+        playlistUrl: "https://open.spotify.com/playlist/3AiX0Hh5L0VFSi0t19inBA?si=ad4027d48238402d",
+        temaEscuro: true,
+        alturaCompacta: false,
+        eyebrow: {
+          pt: "TRILHA OFICIAL",
+          en: "OFFICIAL SOUNDTRACK",
+          es: "BANDA SONORA OFICIAL"
+        },
+        titulo: {
+          pt: "Playlist AZR no Spotify",
+          en: "AZR Playlist on Spotify",
+          es: "Playlist AZR en Spotify"
+        },
+        subtitulo: {
+          pt: "Ouça as faixas e atmosferas que conectam as pistas de Neozouk, Flow e Zouk Alternativo.",
+          en: "Listen to the tracks and vibes connecting the Neozouk, Flow, and Alternative Zouk floors.",
+          es: "Escucha los temas y atmósferas que conectan las pistas de Neozouk, Flow y Zouk Alternativo."
+        }
       },
       hero: {
         videoFundoUrl: "",
@@ -1505,7 +1541,7 @@
           "checkout.asaasUnico": "Pagar com Pix ou Cartão (Asaas)",
           "checkout.asaasUnicoSub": "Pix instantâneo ou Cartão de Crédito nacional/internacional",
           "checkout.pagamentoGlobal": "Pagamento Internacional (Wise)",
-          "checkout.pagamentoGlobalSub": "Transferência global em USD / EUR / otras moedas",
+          "checkout.pagamentoGlobalSub": "Transferência global em USD / EUR / outras moedas",
           "checkout.nenhumMetodo": "Nenhum método de pagamento habilitado no momento. Fale conosco pelo WhatsApp.",
           "localizacao.eyebrow": "LOGÍSTICA NO RIO", "localizacao.title": "Localização & Acesso",
           "localizacao.subtitle": "Locais estratégicos com fácil mobilidade por metrô, táxi ou aplicativo no Rio de Janeiro.",
@@ -1681,6 +1717,61 @@
     const isTeaserEnabled = () => Boolean(SITE_CONFIG.hero.teaserVideoAtivo && SITE_CONFIG.hero.teaserVideoUrl?.trim());
     const isConceptVideoEnabled = () => Boolean(SITE_CONFIG.conceito.videoApresentacaoAtivo && SITE_CONFIG.conceito.videoApresentacaoUrl?.trim());
     const isTeacherVideoEnabled = (prof) => Boolean(prof?.videoDemoAtivo && prof?.videoDemoUrl?.trim());
+
+    function toSpotifyEmbedUrl(rawUrl, options = {}) {
+      if (!rawUrl || !rawUrl.trim()) return "";
+      try {
+        const parsed = new URL(rawUrl.trim());
+        if (!parsed.hostname.includes("spotify.com")) return "";
+
+        const cleanPath = parsed.pathname.replace(/^\/intl-[a-z]{2}(-[a-z]{2})?\//i, "/");
+        const parts = cleanPath.split("/").filter(Boolean);
+        const normalizedParts = parts[0] === "embed" ? parts.slice(1) : parts;
+        if (normalizedParts.length < 2) return "";
+
+        const [type, id] = normalizedParts;
+        const allowedTypes = new Set(["playlist", "track", "album", "episode", "show", "artist"]);
+        if (!allowedTypes.has(type) || !id) return "";
+
+        const embedUrl = new URL(`https://open.spotify.com/embed/${type}/${id}`);
+        if (options.theme !== undefined) embedUrl.searchParams.set("theme", options.theme ? "0" : "1");
+        return embedUrl.toString();
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function renderSpotifyPlayer() {
+      const cfg = SITE_CONFIG.spotify;
+      const section = document.getElementById("spotify-player");
+      const container = document.getElementById("spotify-embed-container");
+      if (!section || !container || !cfg) return;
+
+      const embedSrc = toSpotifyEmbedUrl(cfg.playlistUrl, { theme: cfg.temaEscuro !== false });
+      if (!cfg.ativo || !embedSrc) {
+        section.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+
+      section.classList.remove("hidden");
+      document.getElementById("spotify-eyebrow").textContent = t(cfg.eyebrow);
+      document.getElementById("spotify-titulo").textContent = t(cfg.titulo);
+      document.getElementById("spotify-subtitulo").textContent = t(cfg.subtitulo);
+
+      const height = cfg.alturaCompacta ? 152 : 352;
+      container.innerHTML = `
+        <iframe
+          src="${embedSrc}"
+          width="100%"
+          height="${height}"
+          style="border:0; border-radius:12px; display:block;"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Spotify Player — Alternative Zouk Rio"
+        ></iframe>
+      `;
+    }
 
     function syncCheckoutSelectOptions() {
       const setOptText = (id, key) => {
@@ -1920,6 +2011,7 @@
       renderConceito();
       renderArtistas();
       renderDjs();
+      renderSpotifyPlayer();
       renderProgramacao();
       renderLotesAndPasses();
       renderLocalizacao();
