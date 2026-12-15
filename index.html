@@ -1370,6 +1370,28 @@
       cuponsPromoters: {
         ativo: true,
         percentualDesconto: 10,
+        // Mapeamento explícito de a quem cada cupom pertence (ajuste nomes/categorias conforme necessário)
+        beneficiariosCupons: {
+          "TARSI10": { responsavel: "Tarsi", categoria: "Promoter / Artista" },
+          "EMERSON10": { responsavel: "Emerson", categoria: "Promoter / Artista" },
+          "JULIANA10": { responsavel: "Juliana", categoria: "Promoter / Artista" },
+          "CLILTON10": { responsavel: "Clilton", categoria: "Promoter / Artista" },
+          "TCHECO&MICHELE10": { responsavel: "Tcheco & Michele", categoria: "Promoter / Artista" },
+          "IMPROVISO10": { responsavel: "Espaço Improviso II", categoria: "Local / Parceiro" },
+          "MAFIE10": { responsavel: "Mafie Zouker", categoria: "Artista / DJ" },
+          "ARKNJO10": { responsavel: "Arknjo", categoria: "Artista / DJ" },
+          "ANDRESSA10": { responsavel: "Andressa Siqueira", categoria: "Artista" },
+          "GABRIEL10": { responsavel: "Gabriel Leandro", categoria: "Artista / DJ" },
+          "JAVI&THAY10": { responsavel: "Javi & Thay", categoria: "Artista" },
+          "LORD10": { responsavel: "DJ Lord", categoria: "DJ" },
+          "PAULOMAC10": { responsavel: "Paulo Mac", categoria: "DJ" },
+          "ZOUKA10": { responsavel: "DJ Alex Zouka", categoria: "DJ" },
+          "ZENEYER10": { responsavel: "Zen Eyer", categoria: "DJ" },
+          "QUEILA10": { responsavel: "Queila", categoria: "Promoter / Parceiro" },
+          "JOTTA10": { responsavel: "Jotta", categoria: "Promoter / Parceiro" },
+          "BOLICHE10": { responsavel: "Boliche", categoria: "Promoter / Parceiro" },
+          "M@lu&M@theus": { responsavel: "Malu & Matheus", categoria: "Host / Organização" }
+        },
         codigosValidos: [
           "TARSI10",
           "EMERSON10",
@@ -1846,6 +1868,73 @@
 
       const isStandard = (cfg.codigosValidos || []).some(c => normalizeCoupon(c) === norm);
       return isStandard ? { type: "percent", code: norm } : null;
+    }
+
+    function getCouponBeneficiaryInfo(code) {
+      const cfg = SITE_CONFIG.cuponsPromoters;
+      const norm = normalizeCoupon(code);
+      if (!norm) return { responsavel: "SEM_CUPOM", categoria: "Nenhum" };
+
+      const map = cfg?.beneficiariosCupons || {};
+      const matchedKey = Object.keys(map).find(k => normalizeCoupon(k) === norm);
+      if (matchedKey && map[matchedKey]) {
+        return {
+          responsavel: map[matchedKey].responsavel || matchedKey,
+          categoria: map[matchedKey].categoria || "Promoter"
+        };
+      }
+
+      return { responsavel: norm, categoria: "Não mapeado" };
+    }
+
+    function resolveCouponPayload(code, passId) {
+      const norm = normalizeCoupon(code);
+      if (!norm) {
+        return {
+          cupomPromoter: "SEM_CUPOM",
+          cupomCodigo: "SEM_CUPOM",
+          cupomResponsavel: "SEM_CUPOM",
+          cupomCategoria: "Nenhum",
+          cupomTipoCondicao: "sem_cupom",
+          cupomValidoParaPasse: false
+        };
+      }
+
+      const info = getCouponType(norm);
+      const ben = getCouponBeneficiaryInfo(norm);
+      const cfg = SITE_CONFIG.cuponsPromoters;
+
+      if (!info) {
+        return {
+          cupomPromoter: norm,
+          cupomCodigo: norm,
+          cupomResponsavel: ben.responsavel,
+          cupomCategoria: ben.categoria,
+          cupomTipoCondicao: "invalido",
+          cupomValidoParaPasse: false
+        };
+      }
+
+      if (info.type === "special") {
+        const hasSpecialForPass = Boolean(cfg?.especiais?.[info.code]?.precos?.[passId]);
+        return {
+          cupomPromoter: info.code,
+          cupomCodigo: info.code,
+          cupomResponsavel: ben.responsavel,
+          cupomCategoria: ben.categoria,
+          cupomTipoCondicao: hasSpecialForPass ? "condicao_especial" : "nao_aplicavel_ao_passe",
+          cupomValidoParaPasse: hasSpecialForPass
+        };
+      }
+
+      return {
+        cupomPromoter: info.code,
+        cupomCodigo: info.code,
+        cupomResponsavel: ben.responsavel,
+        cupomCategoria: ben.categoria,
+        cupomTipoCondicao: "desconto_percentual",
+        cupomValidoParaPasse: true
+      };
     }
 
     function formatCurrencyByLang(amount, lang) {
@@ -2501,7 +2590,12 @@
     }
 
     function handleWhatsappClick() {
-      trackEvent("Contact", { content_name: "WhatsApp Flutuante AZR", promoter: appliedPromoterCode || "SEM_CUPOM" });
+      const couponMeta = resolveCouponPayload(appliedPromoterCode, currentCheckoutPassId || "");
+      trackEvent("Contact", {
+        content_name: "WhatsApp Flutuante AZR",
+        promoter: couponMeta.cupomPromoter,
+        coupon_owner: couponMeta.cupomResponsavel
+      });
     }
 
     function populateRegistrationForm() {
@@ -2521,6 +2615,7 @@
       const pass = SITE_CONFIG.passes.find(p => p.id === currentCheckoutPassId);
       const loteAtivo = SITE_CONFIG.lotes.find(l => l.status === "ativo");
       const pricing = pass ? computePassPricing(pass) : null;
+      const couponMeta = resolveCouponPayload(appliedPromoterCode, currentCheckoutPassId);
 
       let ig = document.getElementById("reg-instagram").value.trim();
       if (ig && !ig.startsWith("@")) ig = `@${ig}`;
@@ -2541,7 +2636,8 @@
         role: participantData.role,
         level: participantData.nivel,
         country: participantData.paisOrigem,
-        promoter: appliedPromoterCode || "SEM_CUPOM"
+        promoter: couponMeta.cupomPromoter,
+        coupon_owner: couponMeta.cupomResponsavel
       });
 
       sendToSheetsDatabase({
@@ -2551,7 +2647,7 @@
         passeId: currentCheckoutPassId,
         passeNome: pass ? t(pass.nome) : currentCheckoutPassId,
         lote: loteAtivo ? t(loteAtivo.nome) : "",
-        cupomPromoter: appliedPromoterCode || "SEM_CUPOM",
+        ...couponMeta,
         precoExibido: pricing?.finalText || "",
         idioma: currentLang
       });
@@ -2577,7 +2673,12 @@
         input.value = info.code;
         clearBtn.classList.remove("hidden");
         renderCheckoutContent();
-        trackEvent("SelectPromotion", { promotion_name: appliedPromoterCode, content_name: currentCheckoutPassId || "" });
+        const ben = getCouponBeneficiaryInfo(info.code);
+        trackEvent("SelectPromotion", {
+          promotion_name: appliedPromoterCode,
+          coupon_owner: ben.responsavel,
+          content_name: currentCheckoutPassId || ""
+        });
       } else {
         appliedPromoterCode = "";
         clearBtn.classList.add("hidden");
@@ -2706,28 +2807,31 @@
       renderCheckoutContent();
       setModalVisible("checkout-modal", true);
 
+      const couponMeta = resolveCouponPayload(appliedPromoterCode, passId);
       trackEvent("ViewContent", {
         content_name: t(pass.nome),
         content_ids: [pass.id],
         content_type: "pass",
         value: computePassPricing(pass).finalNumeric,
         currency: currentLang === "pt" ? "BRL" : "USD",
-        promoter: appliedPromoterCode || "SEM_CUPOM"
+        promoter: couponMeta.cupomPromoter,
+        coupon_owner: couponMeta.cupomResponsavel
       });
     }
 
     function handleCheckoutClick(passId, methodKey) {
       const pass = SITE_CONFIG.passes.find(p => p.id === passId);
       const loteAtivo = SITE_CONFIG.lotes.find(l => l.status === "ativo");
-      const promoter = appliedPromoterCode || "SEM_CUPOM";
+      const couponMeta = resolveCouponPayload(appliedPromoterCode, passId);
       const pricing = pass ? computePassPricing(pass) : null;
 
       trackEvent("InitiateCheckout", {
         content_name: pass ? t(pass.nome) : passId,
         content_ids: [passId],
         payment_method: methodKey,
-        promoter,
-        coupon: promoter !== "SEM_CUPOM" ? promoter : undefined,
+        promoter: couponMeta.cupomPromoter,
+        coupon_owner: couponMeta.cupomResponsavel,
+        coupon: couponMeta.cupomPromoter !== "SEM_CUPOM" ? couponMeta.cupomPromoter : undefined,
         value: pricing?.finalNumeric,
         currency: currentLang === "pt" ? "BRL" : "USD"
       });
@@ -2739,7 +2843,7 @@
         passeId: passId,
         passeNome: pass ? t(pass.nome) : passId,
         lote: loteAtivo ? t(loteAtivo.nome) : "",
-        cupomPromoter: promoter,
+        ...couponMeta,
         precoExibido: pricing?.finalText || "",
         metodoPagamento: methodKey,
         idioma: currentLang
