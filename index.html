@@ -65,7 +65,7 @@
         "name": "Espaço Improviso II",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Rua Arnaldo Quintela, 44",
+          "streetAddress": "Rua da Passagem, 172",
           "addressLocality": "Rio de Janeiro",
           "addressRegion": "RJ",
           "postalCode": "22280-070",
@@ -538,7 +538,20 @@
       </div>
     </section>
 
-    <!-- 7. LOCALIZAÇÃO -->
+    <!-- 7. LOCAIS DE AULAS E FESTAS (2 FOTOS + RESUMO POR LOCAL) -->
+    <section id="locais" class="py-20 sm:py-28 bg-[#050507] border-t border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold-400 mb-3" data-i18n="locais.eyebrow"></span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4" data-i18n="locais.title"></h2>
+          <p class="text-[#A1A1AA] text-base sm:text-lg" data-i18n="locais.subtitle"></p>
+        </div>
+
+        <div id="venue-showcases-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- 8. LOCALIZAÇÃO & MAPA -->
     <section id="localizacao" class="py-20 sm:py-28 bg-[#08080B] border-t border-white/5">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14">
@@ -576,7 +589,7 @@
       </div>
     </section>
 
-    <!-- 8. FAQ -->
+    <!-- 9. FAQ -->
     <section id="faq" class="py-20 sm:py-28 border-t border-white/5">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
@@ -771,6 +784,19 @@
     </div>
   </div>
 
+  <div id="venue-photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-md p-4" onclick="closeVenuePhotoLightbox(event)">
+    <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center">
+      <div class="w-full flex items-center justify-between gap-4 mb-3">
+        <span id="venue-photo-modal-caption" class="text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-gold-300 truncate"></span>
+        <button onclick="closeVenuePhotoLightbox()" class="shrink-0 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+          <span data-i18n="modal.fechar"></span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="venue-photo-modal-img" src="" alt="" class="max-h-[80vh] w-auto rounded-2xl border border-gold-400/35 shadow-2xl object-contain" />
+    </div>
+  </div>
+
   <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
     <div class="relative w-full max-w-xl bg-card rounded-2xl gold-border-glow p-6 sm:p-8 space-y-4">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -806,7 +832,7 @@
           <rect x="75" y="250" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="295" fill="#FACC15" font-size="15" font-weight="800">Dia 1 • Workshops + LAB</text>
           <text x="110" y="330" fill="#FAFAFA" font-size="22" font-weight="700">14h00 às 18h30 — Técnicas Iniciais &amp; Conexão</text>
-          <text x="110" y="362" fill="#A1A1AA" font-size="15">Rua Arnaldo Quintela, 44 • Botafogo</text>
+          <text x="110" y="362" fill="#A1A1AA" font-size="15">Rua da Passagem, 172, • Botafogo</text>
 
           <rect x="75" y="420" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="465" fill="#FACC15" font-size="15" font-weight="800">Na Pista • OPENING NIGHT - Na Pista</text>
@@ -816,7 +842,7 @@
           <rect x="75" y="590" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="635" fill="#FACC15" font-size="15" font-weight="800">Dia 2 • Workshops + Encerramento</text>
           <text x="110" y="670" fill="#FAFAFA" font-size="22" font-weight="700">14h00 às 18h30 — Estudo Criativo &amp; Encerramento</text>
-          <text x="110" y="702" fill="#A1A1AA" font-size="15">Rua Arnaldo Quintela, 44 • Botafogo</text>
+          <text x="110" y="702" fill="#A1A1AA" font-size="15">Rua da Passagem, 172 • Botafogo</text>
 
           <rect x="75" y="760" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="805" fill="#FACC15" font-size="15" font-weight="800">Gold &amp; Fire • CLOSING PARTY - Gold And Fire</text>
@@ -836,6 +862,22 @@
       </svg>
     `);
 
+    const makeVenueFallbackSvg = (tagLabel, venueName) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B0B10"/>
+            <stop offset="100%" stop-color="#171720"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <rect x="24" y="24" width="752" height="452" rx="20" fill="none" stroke="#FACC15" stroke-width="2" stroke-opacity="0.35"/>
+        <text x="400" y="210" text-anchor="middle" fill="#FACC15" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="5">${tagLabel}</text>
+        <text x="400" y="262" text-anchor="middle" fill="#FAFAFA" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="900">${venueName}</text>
+        <text x="400" y="305" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="16">Adicione a URL da foto em SITE_CONFIG.locaisEventos</text>
+      </svg>
+    `);
+
     const NAV_ITEMS = [
       { href: "#conceito", key: "nav.conceito", label: "O Conceito" },
       { href: "#Artistas", key: "nav.Artistas", label: "Artistas" },
@@ -843,6 +885,7 @@
       { href: "#spotify-player", key: "nav.spotify", label: "Playlist Oficial" },
       { href: "#programacao", key: "nav.programacao", label: "Programação" },
       { href: "#passes", key: "nav.passes", label: "Passes" },
+      { href: "#locais", key: "nav.locais", label: "Espaços" },
       { href: "#localizacao", key: "nav.localizacao", label: "Localização" },
       { href: "#faq", key: "nav.faq", label: "FAQ" }
     ];
@@ -861,6 +904,52 @@
         instagramOficial: "https://instagram.com/alternativezoukrio",
         youtubeOficial: "https://youtube.com/@alternativezoukrio",
         emailContato: "alternativezoukrio@gmail.com"
+      },
+      locaisEventos: {
+        aulas: {
+          badge: { pt: "LOCAL DAS AULAS", en: "WORKSHOPS VENUE", es: "LUGAR DE CLASES" },
+          nome: "Espaço Improviso II",
+          bairro: { pt: "Botafogo • Rio de Janeiro", en: "Botafogo • Rio de Janeiro", es: "Botafogo • Río de Janeiro" },
+          endereco: "Rua da Passagem, 172 — Botafogo, Rio de Janeiro - RJ",
+          fotos: [
+            {
+              url: "https://raw.githubusercontent.com/matheuslage89/azr-assets/e021197579498d2f95aa32d03dba96d4ee3438fb/Casa%20do%20Tango%202%20Tratada.jpeg",
+              legenda: { pt: "Salão de Workshops • Foto 1", en: "Workshop Studio • Photo 1", es: "Sala de Workshops • Foto 1" }
+            },
+            {
+              url: "https://raw.githubusercontent.com/matheuslage89/azr-assets/e021197579498d2f95aa32d03dba96d4ee3438fb/Casa%20do%20Tango%20tratada.jpeg",
+              legenda: { pt: "Espaço & Circulação • Foto 2", en: "Studio & Lounge • Photo 2", es: "Espacio & Circulación • Foto 2" }
+            }
+          ],
+          resumo: {
+            pt: "Espaço intimista e climatizado em Botafogo, a poucos minutos do metrô, preparado para os blocos vespertinos de workshops, rodízio de pares e o Alternative LAB RIO nos dias 2 e 3 de janeiro.",
+            en: "An intimate, air-conditioned studio in Botafogo just minutes from the metro, set up for afternoon workshop blocks, partner rotations, and Alternative LAB RIO on January 2–3.",
+            es: "Espacio íntimo y climatizado en Botafogo, a pocos minutos del metro, preparado para los bloques vespertinos de workshops, rotación de parejas y Alternative LAB RIO los días 2 y 3 de enero."
+          },
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Arnaldo+Quintela+44+Botafogo+Rio+de+Janeiro+22280-070"
+        },
+        festas: {
+          badge: { pt: "LOCAL DAS FESTAS", en: "PARTIES VENUE", es: "LUGAR DE FIESTAS" },
+          nome: "Experience Music",
+          bairro: { pt: "Centro / Lapa • Rio de Janeiro", en: "Centro / Lapa • Rio de Janeiro", es: "Centro / Lapa • Río de Janeiro" },
+          endereco: "Rua Riachuelo, 20 — Centro / Lapa, Rio de Janeiro - RJ",
+          fotos: [
+            {
+              url: "https://raw.githubusercontent.com/matheuslage89/azr-assets/e021197579498d2f95aa32d03dba96d4ee3438fb/Palco%20Experience%20tratada.jpeg",
+              legenda: { pt: "Pista Principal • Foto 1", en: "Main Dance Floor • Photo 1", es: "Pista Principal • Foto 1" }
+            },
+            {
+              url: "https://raw.githubusercontent.com/matheuslage89/azr-assets/e021197579498d2f95aa32d03dba96d4ee3438fb/Pista%20B%20experience%20tratada.jpeg",
+              legenda: { pt: "Som, Luz & Ambiente • Foto 2", en: "Sound, Lighting & Vibe • Photo 2", es: "Sonido, Luces & Ambiente • Foto 2" }
+            }
+          ],
+          resumo: {
+            pt: "Palco das noites oficiais Na Pista (Opening Night) e Gold & Fire (Closing Party), unindo pista ampla, som de alta definição e atmosfera noturna no eixo Centro / Lapa.",
+            en: "Home to the official nights Na Pista (Opening Night) and Gold & Fire (Closing Party), combining a spacious dance floor, high-impact sound, and vibrant nightlife in Centro / Lapa.",
+            es: "Escenario de las noches oficiales Na Pista (Opening Night) y Gold & Fire (Closing Party), con amplia pista de baile, sonido potente y ambiente nocturno en Centro / Lapa."
+          },
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Riachuelo+20+Centro+Rio+de+Janeiro+20230-014"
+        }
       },
       spotify: {
         ativo: true,
@@ -1236,7 +1325,7 @@
             tipo: "aula",
             titulo: { pt: "Workshops 2-JAN", en: "Workshops JAN 2", es: "Workshops 2-ENE" },
             dataHorario: { pt: "Sábado • 14h00 às 18h30", en: "Saturday • 2:00 PM – 6:30 PM", es: "Sábado • 14:00 a 18:30" },
-            local: "Espaço Improviso II - Rua Arnaldo Quintela, 44 — Botafogo",
+            local: "Espaço Improviso II - Rua da Passagem, 172 — Botafogo",
             descricao: {
               pt: "4 horas de aula + Alternative LAB RIO",
               en: "4 hours of classes + Alternative LAB RIO",
@@ -1260,7 +1349,7 @@
             tipo: "aula",
             titulo: { pt: "Workshops 3-JAN", en: "Workshops JAN 3", es: "Workshops 3-ENE" },
             dataHorario: { pt: "Domingo • 14h00 às 18h30", en: "Sunday • 2:00 PM – 6:30 PM", es: "Domingo • 14:00 a 18:30" },
-            local: "Espaço Improviso II - Rua Arnaldo Quintela, 44 — Botafogo",
+            local: "Espaço Improviso II - Rua da Passagem, 172 — Botafogo",
             descricao: {
               pt: "4 horas de aula + Encerramento",
               en: "4 hours of classes + Closing Gathering",
@@ -1370,7 +1459,6 @@
       cuponsPromoters: {
         ativo: true,
         percentualDesconto: 10,
-        // Mapeamento explícito de a quem cada cupom pertence (ajuste nomes/categorias conforme necessário)
         beneficiariosCupons: {
           "TARSI10": { responsavel: "Tarsi", categoria: "Promoter / Artista" },
           "EMERSON10": { responsavel: "Emerson", categoria: "Promoter / Artista" },
@@ -1446,7 +1534,7 @@
           {
             tipo: "aulas",
             nome: { pt: "Espaço Improviso II - Local das Aulas — Botafogo", en: "Espaço Improviso II - Workshops Venue — Botafogo", es: "Espaço Improviso II - Lugar de Clases — Botafogo" },
-            endereco: "Rua Arnaldo Quintela, 44 — Botafogo, Rio de Janeiro - RJ, 22280-070",
+            endereco: "Rua da Passagem, 172 — Botafogo, Rio de Janeiro - RJ, 22280-070",
             distanciaInfo: { pt: "~5 min a pé do Metrô Botafogo • Fácil acesso na Zona Sul", en: "~5 min walk from Botafogo Metro • Easy South Zone access", es: "~5 min a pie del Metro Botafogo • Fácil acceso en Zona Sur" },
             lat: -22.9504,
             lng: -43.1818,
@@ -1546,7 +1634,7 @@
       ui: {
         pt: {
           "nav.conceito": "O Conceito", "nav.Artistas": "Artistas", "nav.djs": "DJs", "nav.spotify": "Playlist Oficial", "nav.programacao": "Programação",
-          "nav.passes": "Passes", "nav.localizacao": "Localização", "nav.faq": "FAQ", "nav.cta": "Garantir Passe",
+          "nav.passes": "Passes", "nav.locais": "Espaços", "nav.localizacao": "Localização", "nav.faq": "FAQ", "nav.cta": "Garantir Passe",
           "hero.scroll": "Explorar", "conceito.eyebrow": "O CONCEITO AZR",
           "Artistas.eyebrow": "LINE-UP OFICIAL", "Artistas.title": "Artistas Confirmados",
           "Artistas.subtitle": "Artistas referência em criatividade, técnicas únicas, estilos alternativos e o melhor do contato e conexão.",
@@ -1563,6 +1651,10 @@
           "passes.historicoLotes": "Histórico e Virada de Lotes", "passes.loteAtivoPrefix": "Lote Vigente:",
           "passes.statusEncerrado": "Encerrado", "passes.statusAtivo": "ATIVO AGORA", "passes.statusBreve": "Em Breve",
           "passes.comprarBtn": "Garantir Passe", "passes.semLoteAtivo": "Vendas Pausadas",
+          "locais.eyebrow": "OS ESPAÇOS DO EVENTO",
+          "locais.title": "Local das Aulas & Local da Festa",
+          "locais.subtitle": "Conheça os dois ambientes que recebem os workshops durante o dia e os bailes oficiais à noite.",
+          "locais.verMapa": "Ver no Mapa",
           "checkout.step1Label": "Ficha de Inscrição do Participante",
           "checkout.regNome": "Nome Completo",
           "checkout.regNomePlaceholder": "Ex: Marina Silva",
@@ -1619,7 +1711,7 @@
         },
         en: {
           "nav.conceito": "The Concept", "nav.Artistas": "Teachers", "nav.djs": "DJs", "nav.spotify": "Official Playlist", "nav.programacao": "Schedule",
-          "nav.passes": "Passes", "nav.localizacao": "Location", "nav.faq": "FAQ", "nav.cta": "Get Pass",
+          "nav.passes": "Passes", "nav.locais": "Venues", "nav.localizacao": "Location", "nav.faq": "FAQ", "nav.cta": "Get Pass",
           "hero.scroll": "Explore", "conceito.eyebrow": "THE AZR CONCEPT",
           "Artistas.eyebrow": "OFFICIAL LINE-UP", "Artistas.title": "Confirmed Artists",
           "Artistas.subtitle": "Leading artists in musicality, creative connection, and contemporary technique.",
@@ -1636,6 +1728,10 @@
           "passes.historicoLotes": "Batch Timeline & Pricing Log", "passes.loteAtivoPrefix": "Active Batch:",
           "passes.statusEncerrado": "Sold Out", "passes.statusAtivo": "ACTIVE NOW", "passes.statusBreve": "Coming Soon",
           "passes.comprarBtn": "Get This Pass", "passes.semLoteAtivo": "Sales Paused",
+          "locais.eyebrow": "EVENT VENUES",
+          "locais.title": "Workshops Venue & Party Venue",
+          "locais.subtitle": "Explore the two spaces hosting daytime workshops and nighttime official parties.",
+          "locais.verMapa": "View on Map",
           "checkout.step1Label": "Attendee Registration Form",
           "checkout.regNome": "Full Name",
           "checkout.regNomePlaceholder": "Ex: Marina Silva",
@@ -1692,7 +1788,7 @@
         },
         es: {
           "nav.conceito": "El Concepto", "nav.Artistas": "Profesores", "nav.djs": "DJs", "nav.spotify": "Playlist Oficial", "nav.programacao": "Programación",
-          "nav.passes": "Pases", "nav.localizacao": "Ubicación", "nav.faq": "FAQ", "nav.cta": "Comprar Pase",
+          "nav.passes": "Pases", "nav.locais": "Espacios", "nav.localizacao": "Ubicación", "nav.faq": "FAQ", "nav.cta": "Comprar Pase",
           "hero.scroll": "Explorar", "conceito.eyebrow": "EL CONCEPTO AZR",
           "Artistas.eyebrow": "LINE-UP OFICIAL", "Artistas.title": "Profesores Confirmados",
           "Artistas.subtitle": "Artistas referentes en musicalidad, conexión creativa y técnica contemporánea.",
@@ -1709,6 +1805,10 @@
           "passes.historicoLotes": "Historial y Cambio de Lotes", "passes.loteAtivoPrefix": "Lote Vigente:",
           "passes.statusEncerrado": "Agotado", "passes.statusAtivo": "ACTIVO AHORA", "passes.statusBreve": "Próximamente",
           "passes.comprarBtn": "Comprar Pase", "passes.semLoteAtivo": "Ventas Pausadas",
+          "locais.eyebrow": "ESPACIOS DEL EVENTO",
+          "locais.title": "Lugar de Clases & Lugar de Fiestas",
+          "locais.subtitle": "Conoce los dos espacios que reciben los workshops de día y las fiestas oficiales de noche.",
+          "locais.verMapa": "Ver en el Mapa",
           "checkout.step1Label": "Ficha de Inscripción del Participante",
           "checkout.regNome": "Nombre Completo",
           "checkout.regNomePlaceholder": "Ej: Marina Silva",
@@ -1738,7 +1838,7 @@
           "checkout.cupomAplicar": "Aplicar",
           "checkout.cupomValidoPrefix": "Cupón aplicado:", "checkout.cupomDescontoInfo": "¡10% de descuento aplicado!",
           "checkout.cupomEspecialInfo": "¡Condición especial aplicada!",
-          "checkout.cupomSemDescontoPasse": "Cupón válido solo para Full Pass y Couple Pass.",
+          "checkout.cupomSemDescontoPasse": "Cupom válido solo para Full Pass y Couple Pass.",
           "checkout.cupomInvalido": "Cupom no encontrado. Revisa el código del promoter o artista.",
           "checkout.instrucao": "Haz clic abajo para continuar al checkout seguro:",
           "checkout.asaasUnico": "Pagar con Pix o Tarjeta (Asaas)",
@@ -1780,6 +1880,107 @@
     const isTeaserEnabled = () => Boolean(SITE_CONFIG.hero.teaserVideoAtivo && SITE_CONFIG.hero.teaserVideoUrl?.trim());
     const isConceptVideoEnabled = () => Boolean(SITE_CONFIG.conceito.videoApresentacaoAtivo && SITE_CONFIG.conceito.videoApresentacaoUrl?.trim());
     const isTeacherVideoEnabled = (prof) => Boolean(prof?.videoDemoAtivo && prof?.videoDemoUrl?.trim());
+
+    function renderVenueShowcases() {
+      const container = document.getElementById("venue-showcases-grid");
+      const venuesCfg = SITE_CONFIG.locaisEventos;
+      if (!container || !venuesCfg) return;
+
+      const list = [
+        { key: "aulas", mapIndex: 0, tagLabel: uiText("localizacao.legendaAulas").toUpperCase(), data: venuesCfg.aulas },
+        { key: "festas", mapIndex: 1, tagLabel: uiText("localizacao.legendaFestas").toUpperCase(), data: venuesCfg.festas }
+      ].filter(item => item.data);
+
+      container.innerHTML = list.map((item, vIdx) => {
+        const v = item.data;
+        const fotos = [0, 1].map((pIdx) => {
+          const f = (v.fotos && v.fotos[pIdx]) || {};
+          const fallbackSrc = makeVenueFallbackSvg(item.tagLabel, v.nome);
+          const src = (f.url && f.url.trim()) ? f.url.trim() : fallbackSrc;
+          const caption = t(f.legenda) || `${v.nome} — ${pIdx + 1}`;
+          return { src, fallbackSrc, caption, pIdx };
+        });
+
+        return `
+          <article class="bg-card rounded-2xl p-5 sm:p-6 gold-border-glow flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${
+                  item.key === "festas" ? "gold-gradient-bg text-black" : "bg-gold-400/15 text-gold-200 border border-gold-400/35"
+                }">${t(v.badge)}</span>
+                <span class="text-xs font-semibold text-zinc-400">${t(v.bairro)}</span>
+              </div>
+
+              <div>
+                <h3 class="font-display font-black text-2xl text-white uppercase">${v.nome}</h3>
+                <p class="text-xs text-zinc-400 mt-1">${v.endereco}</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${fotos.map((foto) => `
+                  <button
+                    type="button"
+                    onclick="openVenuePhotoLightbox(${vIdx}, ${foto.pIdx})"
+                    class="group relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-obsidian border border-white/10 hover:border-gold-400/60 transition-all text-left cursor-zoom-in"
+                  >
+                    <img
+                      src="${foto.src}"
+                      data-fallback="${foto.fallbackSrc}"
+                      onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }"
+                      alt="${foto.caption} — ${v.nome}"
+                      loading="lazy"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5 flex items-end justify-between gap-2">
+                      <span class="text-[11px] font-semibold text-zinc-200 truncate">${foto.caption}</span>
+                      <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider text-gold-300 opacity-85 group-hover:opacity-100">${uiText("programacao.ampliarBtn")}</span>
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+
+              <p class="text-sm text-[#A1A1AA] leading-relaxed pt-1">${t(v.resumo)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <a href="${v.googleMapsUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-gold-400 transition-colors">
+                <span>${uiText("localizacao.abrirMaps")}</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+              <a href="#localizacao" onclick="focusMapPoint(${item.mapIndex})" class="text-xs font-bold uppercase tracking-wider text-gold-400 hover:underline">
+                ${uiText("locais.verMapa")} →
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openVenuePhotoLightbox(venueIdx, photoIdx) {
+      const venuesCfg = SITE_CONFIG.locaisEventos;
+      const list = [venuesCfg?.aulas, venuesCfg?.festas].filter(Boolean);
+      const v = list[venueIdx];
+      const f = v?.fotos?.[photoIdx];
+      if (!v) return;
+
+      const tagLabel = venueIdx === 1 ? uiText("localizacao.legendaFestas").toUpperCase() : uiText("localizacao.legendaAulas").toUpperCase();
+      const fallbackSrc = makeVenueFallbackSvg(tagLabel, v.nome);
+      const src = (f?.url && f.url.trim()) ? f.url.trim() : fallbackSrc;
+      const caption = `${v.nome} • ${t(f?.legenda) || `${photoIdx + 1}`}`;
+
+      const imgEl = document.getElementById("venue-photo-modal-img");
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackSrc; };
+      imgEl.src = src;
+      imgEl.alt = caption;
+      document.getElementById("venue-photo-modal-caption").textContent = caption;
+      setModalVisible("venue-photo-modal", true);
+    }
+
+    function closeVenuePhotoLightbox(e) {
+      if (!e || e.target.id === "venue-photo-modal") {
+        setModalVisible("venue-photo-modal", false);
+      }
+    }
 
     function toSpotifyEmbedUrl(rawUrl, options = {}) {
       if (!rawUrl || !rawUrl.trim()) return "";
@@ -2145,6 +2346,7 @@
       renderSpotifyPlayer();
       renderProgramacao();
       renderLotesAndPasses();
+      renderVenueShowcases();
       renderLocalizacao();
       renderFaq();
       renderFooterAndWhatsapp();
