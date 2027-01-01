@@ -94,7 +94,7 @@
         "@id": "https://www.alternativezoukrio.com.br/#event",
         "name": "Alternative Zouk Rio 2027",
         "description": "Congresso e festival de Zouk Alternativo no Rio de Janeiro nos dias 2 e 3 de janeiro de 2027, criado e idealizado por Matheus Lage, com organização e hosts de Matheus Lage e Malu, reunindo workshops de Neozouk e Flow, DJs e festas oficiais.",
-        "startDate": "2027-01-02T13:00:00-03:00",
+        "startDate": "2027-01-02T14:00:00-03:00",
         "endDate": "2027-01-04T04:00:00-03:00",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -190,7 +190,7 @@
             "name": "Qual traje e calçado devo usar nas aulas e festas?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Para os workshops, priorize roupas urbanas confortáveis e tênis leves ou sapatilhas. Para as festas, a temática da Na Pista é streetwear e casual elegante. Já para a Gold & Fire, o estilo Golden, Red & Black se encaixa perfeitamente no tema."
+              "text": "Para os workshops, priorize roupas urbanas confortáveis e tênis leves ou sapatilhas. Para as festas, a abertura Gold & Fire combina com Golden, Red & Black, e o encerramento Na Pista pede streetwear e casual elegante."
             }
           }
         ]
@@ -507,7 +507,17 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <div id="programacao-slots" class="lg:col-span-7 grid sm:grid-cols-2 gap-5"></div>
+          <div class="lg:col-span-7 space-y-6">
+            <div id="programacao-slots" class="grid sm:grid-cols-2 gap-5"></div>
+
+            <div class="bg-card/80 rounded-2xl p-5 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400" data-i18n="programacao.artesFestasTitulo"></span>
+                <span class="text-[11px] text-[#A1A1AA]" data-i18n="programacao.cliqueAmpliar"></span>
+              </div>
+              <div id="programacao-party-arts" class="grid sm:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
 
           <div class="lg:col-span-5 bg-card rounded-2xl p-5 gold-border-glow">
             <div class="flex items-center justify-between mb-4">
@@ -808,10 +818,13 @@
 
   <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-md p-4" onclick="closeScheduleLightbox(event)">
     <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center">
-      <button type="button" onclick="closeScheduleLightbox()" class="self-end mb-3 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-        <span data-i18n="modal.fechar"></span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
+      <div class="w-full flex items-center justify-between gap-4 mb-3">
+        <span id="schedule-modal-caption" class="text-xs sm:text-sm font-display font-bold uppercase tracking-wider text-gold-300 truncate"></span>
+        <button type="button" onclick="closeScheduleLightbox()" class="shrink-0 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+          <span data-i18n="modal.fechar"></span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
       <img id="schedule-modal-img" src="" alt="Cronograma Oficial Ampliado — Alternative Zouk Rio 2027" class="max-h-[82vh] w-auto rounded-2xl border border-gold-400/30 shadow-2xl" />
     </div>
   </div>
@@ -884,25 +897,42 @@
         <g font-family="Inter, Arial, sans-serif">
           <rect x="75" y="250" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="295" fill="#FACC15" font-size="15" font-weight="800">Dia 1 • Workshops + LAB</text>
-          <text x="110" y="330" fill="#FAFAFA" font-size="22" font-weight="700">13h00 — Técnicas Iniciais &amp; Conexão</text>
+          <text x="110" y="330" fill="#FAFAFA" font-size="22" font-weight="700">14h00 — Técnicas Iniciais &amp; Conexão</text>
           <text x="110" y="362" fill="#A1A1AA" font-size="15">Rua da Passagem, 172 • Botafogo</text>
 
           <rect x="75" y="420" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
-          <text x="110" y="465" fill="#FACC15" font-size="15" font-weight="800">Na Pista • OPENING NIGHT - Na Pista</text>
-          <text x="110" y="500" fill="#FAFAFA" font-size="22" font-weight="700">às 22:00 — Na Pista - Festa Oficial de Abertura</text>
+          <text x="110" y="465" fill="#FACC15" font-size="15" font-weight="800">Gold &amp; Fire • OPENING NIGHT - Gold And Fire</text>
+          <text x="110" y="500" fill="#FAFAFA" font-size="22" font-weight="700">às 23:00 — Gold &amp; Fire - Festa Oficial de Abertura</text>
           <text x="110" y="532" fill="#A1A1AA" font-size="15">Rua Riachuelo, 20 • Centro / Lapa</text>
 
           <rect x="75" y="590" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="635" fill="#FACC15" font-size="15" font-weight="800">Dia 2 • Workshops + Encerramento</text>
-          <text x="110" y="670" fill="#FAFAFA" font-size="22" font-weight="700">13h00 — Estudo Criativo &amp; Encerramento</text>
+          <text x="110" y="670" fill="#FAFAFA" font-size="22" font-weight="700">14h00 — Estudo Criativo &amp; Encerramento</text>
           <text x="110" y="702" fill="#A1A1AA" font-size="15">Rua da Passagem, 172 • Botafogo</text>
 
           <rect x="75" y="760" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
-          <text x="110" y="805" fill="#FACC15" font-size="15" font-weight="800">Gold &amp; Fire • CLOSING PARTY - Gold And Fire</text>
-          <text x="110" y="840" fill="#FAFAFA" font-size="22" font-weight="700">às 22:00 — Gold &amp; Fire - Festa Oficial de Encerramento</text>
+          <text x="110" y="805" fill="#FACC15" font-size="15" font-weight="800">Na Pista • CLOSING PARTY - Na Pista</text>
+          <text x="110" y="840" fill="#FAFAFA" font-size="22" font-weight="700">às 22:00 — Na Pista - Festa Oficial de Encerramento</text>
           <text x="110" y="872" fill="#A1A1AA" font-size="15">Rua Riachuelo, 20 • Centro / Lapa</text>
         </g>
         <text x="400" y="948" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="14"></text>
+      </svg>
+    `);
+
+    const makePartyArtFallbackSvg = (title, subtitle, accentColor = "#FACC15") => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+        <defs>
+          <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#050507"/>
+            <stop offset="100%" stop-color="#171214"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="1000" fill="url(#pbg)"/>
+        <rect x="28" y="28" width="744" height="944" rx="24" fill="none" stroke="${accentColor}" stroke-width="2" stroke-dasharray="10 8" stroke-opacity="0.65"/>
+        <text x="400" y="340" text-anchor="middle" fill="${accentColor}" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="5">ARTE VERTICAL • FESTA</text>
+        <text x="400" y="455" text-anchor="middle" fill="#FAFAFA" font-family="Montserrat, Arial, sans-serif" font-size="46" font-weight="900">${escapeHtml(title)}</text>
+        <text x="400" y="520" text-anchor="middle" fill="#D4D4D8" font-family="Inter, Arial, sans-serif" font-size="22">${escapeHtml(subtitle)}</text>
+        <text x="400" y="610" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="16">Formato 4:5 sem cortes</text>
       </svg>
     `);
 
@@ -997,9 +1027,9 @@
             }
           ],
           resumo: {
-            pt: "Palco das noites oficiais Na Pista (Opening Night) e Gold & Fire (Closing Party), unindo pista ampla, som de alta definição e atmosfera noturna no eixo Centro / Lapa.",
-            en: "Home to the official nights Na Pista (Opening Night) and Gold & Fire (Closing Party), combining a spacious dance floor, high-impact sound, and vibrant nightlife in Centro / Lapa.",
-            es: "Escenario de las noches oficiales Na Pista (Opening Night) y Gold & Fire (Closing Party), con amplia pista de baile, sonido potente y ambiente nocturno en Centro / Lapa."
+            pt: "Palco das noites oficiais Gold & Fire (Opening Night) e Na Pista (Closing Party), unindo pista ampla, som de alta definição e atmosfera noturna no eixo Centro / Lapa.",
+            en: "Home to the official nights Gold & Fire (Opening Night) and Na Pista (Closing Party), combining a spacious dance floor, high-impact sound, and vibrant nightlife in Centro / Lapa.",
+            es: "Escenario de las noches oficiales Gold & Fire (Opening Night) y Na Pista (Closing Party), con amplia pista de baile, sonido potente y ambiente nocturno en Centro / Lapa."
           },
           googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Riachuelo+20+Centro+Rio+de+Janeiro+20230-014"
         }
@@ -1260,41 +1290,63 @@
       ],
       programacao: {
         imagemCronogramaUrl: DEFAULT_SCHEDULE_SVG,
+        artesFestas: [
+          {
+            id: "gold-and-fire",
+            tag: { pt: "OPENING NIGHT • 02/01", en: "OPENING NIGHT • JAN 2", es: "OPENING NIGHT • 2 ENE" },
+            titulo: "Gold & Fire",
+            subtitulo: { pt: "Festa Oficial de Abertura", en: "Official Opening Party", es: "Fiesta Oficial de Apertura" },
+            arteUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/67e2ce1ff151c94d913209868b1405f098bb075a/Gold%20%26Fire%2002.01.27.png",
+            accentColor: "#FACC15"
+          },
+          {
+            id: "na-pista",
+            tag: { pt: "CLOSING PARTY • 03/01", en: "CLOSING PARTY • JAN 3", es: "CLOSING PARTY • 3 ENE" },
+            titulo: "Na Pista",
+            subtitulo: { pt: "Festa Oficial de Encerramento", en: "Official Closing Party", es: "Fiesta Oficial de Cierre" },
+            arteUrl: "https://raw.githubusercontent.com/matheuslage89/azr-assets/67e2ce1ff151c94d913209868b1405f098bb075a/Na%20Pista%2003.01.27.png",
+            accentColor: "#F59E0B"
+          }
+        ],
         slots: [
           {
             ativo: true,
             tipo: "aula",
             titulo: { pt: "Workshops 2-JAN", en: "Workshops JAN 2", es: "Workshops 2-ENE" },
-            dataHorario: { pt: "Sábado • 13h00", en: "Saturday • 1:00 PM", es: "Sábado • 13:00" },
+            dataHorario: { pt: "Sábado • 14h00", en: "Saturday • 2:00 PM", es: "Sábado • 14:00" },
             local: "Espaço Improviso II — Rua da Passagem, 172 — Botafogo",
-            descricao: { pt: "Aulas a partir de 13h + Alternative LAB RIO", en: "Classes starting at 1 PM + Alternative LAB RIO", es: "Clases desde las 13:00 + Alternative LAB RIO" }
+            descricao: { pt: "Aulas a partir de 14h + Alternative LAB RIO", en: "Classes starting at 2 PM + Alternative LAB RIO", es: "Clases desde las 14:00 + Alternative LAB RIO" }
           },
           {
             ativo: true,
             tipo: "festa",
-            titulo: { pt: "Na Pista • Opening Night", en: "Na Pista • Opening Night", es: "Na Pista • Opening Night" },
-            dataHorario: { pt: "Sábado • 22h00", en: "Saturday • 10:00 PM", es: "Sábado • 22:00" },
+            titulo: { pt: "Gold And Fire • Opening Night", en: "Gold And Fire • Opening Night", es: "Gold And Fire • Opening Night" },
+            dataHorario: { pt: "Sábado • 23h00", en: "Saturday • 11:00 PM", es: "Sábado • 23:00" },
             local: "Experience Music — Rua Riachuelo, 20 — Centro / Lapa",
-            descricao: { pt: "Festa oficial de abertura", en: "Official opening party", es: "Fiesta oficial de apertura" }
+            descricao: {
+              pt: "Festa oficial de abertura em clima Golden, Red & Black para inaugurar o fim de semana no Rio.",
+              en: "Official opening party in a Golden, Red & Black vibe to kick off the weekend in Rio.",
+              es: "Fiesta oficial de apertura con temática Golden, Red & Black para inaugurar el fin de semana en Río."
+            }
           },
           {
             ativo: true,
             tipo: "aula",
             titulo: { pt: "Workshops 3-JAN", en: "Workshops JAN 3", es: "Workshops 3-ENE" },
-            dataHorario: { pt: "Domingo • 13h00", en: "Sunday • 1:00 PM", es: "Domingo • 13:00" },
+            dataHorario: { pt: "Domingo • 14h00", en: "Sunday • 2:00 PM", es: "Domingo • 14:00" },
             local: "Espaço Improviso II — Rua da Passagem, 172 — Botafogo",
-            descricao: { pt: "Aulas a partir de 13h + Encerramento", en: "Classes starting at 1 PM + Closing Gathering", es: "Clases desde las 13:00 + Cierre" }
+            descricao: { pt: "Aulas a partir de 14h + Encerramento", en: "Classes starting at 2 PM + Closing Gathering", es: "Clases desde las 14:00 + Cierre" }
           },
           {
             ativo: true,
             tipo: "festa",
-            titulo: { pt: "Gold And Fire • Closing Party", en: "Gold And Fire • Closing Party", es: "Gold And Fire • Closing Party" },
+            titulo: { pt: "Na Pista • Closing Party", en: "Na Pista • Closing Party", es: "Na Pista • Closing Party" },
             dataHorario: { pt: "Domingo • 22h00", en: "Sunday • 10:00 PM", es: "Domingo • 22:00" },
             local: "Experience Music — Rua Riachuelo, 20 — Centro / Lapa",
             descricao: {
-              pt: "Grande encerramento em clima Golden, Red & Black para celebrar cada conexão vivida no Rio.",
-              en: "Grand closing party in a Golden, Red & Black vibe celebrating every connection made in Rio.",
-              es: "Gran cierre con temática Golden, Red & Black para celebrar cada conexión vivida en Río."
+              pt: "Grande festa oficial de encerramento",
+              en: "Grand official closing party",
+              es: "Gran fiesta oficial de cierre"
             }
           }
         ]
@@ -1316,9 +1368,9 @@
           precoAtual: { pt: "R$ 350,00", en: "$70 USD", es: "$70 USD" },
           precoNumerico: { pt: 350, en: 70, es: 70 },
           beneficios: {
-            pt: ["Todos os Workshops (Sábado e Domingo)", "Na Pista (Festa de Abertura) + Gold & Fire (Festa de Encerramento)", "Comunidade com descontos exclusivos em eventos futuros", "Pulseira oficial AZR", "Prioridade no check-in"],
-            en: ["All Workshops (Saturday & Sunday)", "Na Pista (Opening Party) + Gold & Fire (Closing Party)", "Community with exclusive discounts for future events", "Official AZR wristband", "Priority check-in"],
-            es: ["Todos los Workshops (Sábado y Domingo)", "Na Pista (Fiesta de Apertura) + Gold & Fire (Fiesta de Cierre)", "Comunidad con descuentos exclusivos en futuros eventos", "Pulsera oficial AZR", "Prioridad en el check-in"]
+            pt: ["Todos os Workshops (Sábado e Domingo)", "Gold & Fire (Festa de Abertura) + Na Pista (Festa de Encerramento)", "Comunidade com descontos exclusivos em eventos futuros", "Pulseira oficial AZR", "Prioridade no check-in"],
+            en: ["All Workshops (Saturday & Sunday)", "Gold & Fire (Opening Party) + Na Pista (Closing Party)", "Community with exclusive discounts for future events", "Official AZR wristband", "Priority check-in"],
+            es: ["Todos los Workshops (Sábado y Domingo)", "Gold & Fire (Fiesta de Apertura) + Na Pista (Fiesta de Cierre)", "Comunidad con descuentos exclusivos en futuros eventos", "Pulsera oficial AZR", "Prioridad en el check-in"]
           },
           pagamentos: {
             asaas: { ativo: true, link: "https://www.asaas.com/000/c/zk91dn2gaeb9m86c" },
@@ -1355,9 +1407,9 @@
           precoAtual: { pt: "R$ 80,00", en: "$18 USD", es: "$18 USD" },
           precoNumerico: { pt: 80, en: 18, es: 18 },
           beneficios: {
-            pt: ["Entrada na Na Pista (Opening Night)", "Entrada na Gold & Fire (Closing Party)", "Mais de 10 horas de festas", "Line-up completo de DJs"],
-            en: ["Entry to Na Pista (Opening Night)", "Entry to Gold & Fire (Closing Party)", "Over 10 hours of parties", "Full DJ line-up"],
-            es: ["Entrada a Na Pista (Opening Night)", "Entrada a Gold & Fire (Closing Party)", "Más de 10 horas de fiestas", "Line-up completo de DJs"]
+            pt: ["Entrada na Gold & Fire (Opening Night)", "Entrada na Na Pista (Closing Party)", "Mais de 10 horas de festas", "Line-up completo de DJs"],
+            en: ["Entry to Gold & Fire (Opening Night)", "Entry to Na Pista (Closing Party)", "Over 10 hours of parties", "Full DJ line-up"],
+            es: ["Entrada a Gold & Fire (Opening Night)", "Entrada a Na Pista (Closing Party)", "Más de 10 horas de fiestas", "Line-up completo de DJs"]
           },
           pagamentos: {
             asaas: { ativo: true, link: "https://www.asaas.com/000/c/ko70178o2yz9sk75" },
@@ -1523,9 +1575,9 @@
         {
           pergunta: { pt: "Qual traje e calçado devo usar nas aulas e festas?", en: "What dress code and footwear should I wear for classes and parties?", es: "¿Qué vestimenta y calzado debo usar en las clases y fiestas?" },
           resposta: {
-            pt: "Para os workshops, priorize roupas urbanas confortáveis e tênis leves ou sapatilhas. Para as festas, a temática da Na Pista é streetwear e casual elegante. Já para a Gold & Fire, o estilo Golden, Red & Black se encaixa perfeitamente no tema.",
-            en: "For workshops, go for comfortable urban clothes and light sneakers or dance shoes. For parties, Na Pista's theme is streetwear and smart casual, while Gold & Fire fits Golden, Red & Black best.",
-            es: "Para los workshops, prioriza ropa urbana cómoda y zapatillas ligeras o calzado de baile. Para las fiestas, la temática de Na Pista es streetwear y casual elegante, mientras que para Gold & Fire el estilo Golden, Red & Black encaja perfecto."
+            pt: "Para os workshops, priorize roupas urbanas confortáveis e tênis leves ou sapatilhas. Para a abertura Gold & Fire, o estilo Golden, Red & Black se encaixa perfeitamente no tema; já no encerramento Na Pista, a temática é streetwear e casual elegante.",
+            en: "For workshops, go for comfortable urban clothes and light sneakers or dance shoes. For the Gold & Fire opening night, Golden, Red & Black fits best, while Na Pista's closing party is streetwear and smart casual.",
+            es: "Para los workshops, prioriza ropa urbana cómoda y zapatillas ligeras o calzado de baile. Para la apertura Gold & Fire, el estilo Golden, Red & Black encaja perfecto; para el cierre Na Pista, la temática es streetwear y casual elegante."
           }
         }
       ],
@@ -1541,6 +1593,7 @@
           "djs.subtitle": "Zouk, R&B, Reggaeton, Chillout, Transcendental e batidas hipnóticas selecionadas para festas únicas e inesquecíveis.",
           "programacao.eyebrow": "CRONOGRAMA", "programacao.title": "Programação",
           "programacao.subtitle": "Acompanhe os blocos principais de aulas e festas e baixe o cronograma oficial completo.",
+          "programacao.artesFestasTitulo": "Artes das Festas Oficiais",
           "programacao.arteTitulo": "Arte Oficial do Cronograma", "programacao.cliqueAmpliar": "Clique para ampliar",
           "programacao.ampliarBtn": "Ampliar Imagem", "programacao.verTelaCheia": "Ver em Tela Cheia",
           "programacao.baixarBtn": "Baixar Cronograma",
@@ -1555,8 +1608,8 @@
           "checkout.step1Label": "Ficha de Inscrição do Participante",
           "checkout.regDayPass": "Dia Escolhido (Day Pass)",
           "checkout.regDayPassPlaceholder": "Selecione o dia...",
-          "checkout.regDayPassSat": "Sábado (02/01) • Workshops + Na Pista",
-          "checkout.regDayPassSun": "Domingo (03/01) • Workshops + Gold & Fire",
+          "checkout.regDayPassSat": "Sábado (02/01) • Workshops + Gold & Fire",
+          "checkout.regDayPassSun": "Domingo (03/01) • Workshops + Na Pista",
           "checkout.regNome": "Nome Completo", "checkout.regNomePlaceholder": "Ex: Marina Silva",
           "checkout.regInstagram": "Instagram (@usuario)", "checkout.regInstagramPlaceholder": "@seuuser",
           "checkout.regTelefone": "Telefone / WhatsApp", "checkout.regTelefonePlaceholder": "+55 21 99999-9999",
@@ -1574,7 +1627,7 @@
           "checkout.cupomInvalido": "Cupom não encontrado. Confira o código do promoter ou artista.",
           "checkout.instrucao": "Clique abaixo para prosseguir para o checkout seguro:",
           "checkout.asaasUnico": "Pagar com Pix ou Cartão (Asaas)", "checkout.asaasUnicoSub": "Pix instantâneo ou Cartão de Crédito nacional/internacional",
-          "checkout.pagamentoGlobal": "Pagamento Internacional (Wise)", "checkout.pagamentoGlobalSub": "Transferência global em USD / EUR / otras moedas",
+          "checkout.pagamentoGlobal": "Pagamento Internacional (Wise)", "checkout.pagamentoGlobalSub": "Transferência global em USD / EUR / outras moedas",
           "checkout.revolut": "Pagar com Revolut", "checkout.revolutSub": "Transferência ou link de pagamento internacional via Revolut",
           "checkout.nenhumMetodo": "Nenhum método de pagamento habilitado no momento. Fale conosco pelo WhatsApp.",
           "localizacao.eyebrow": "LOGÍSTICA NO RIO", "localizacao.title": "Localização & Acesso",
@@ -1603,6 +1656,7 @@
           "djs.subtitle": "Zouk, R&B, Reggaeton, Chillout, Transcendental and hypnotic beats curated for unforgettable nights.",
           "programacao.eyebrow": "TIMETABLE", "programacao.title": "Schedule",
           "programacao.subtitle": "Check the main workshop and party blocks and download the full official schedule.",
+          "programacao.artesFestasTitulo": "Official Party Artwork",
           "programacao.arteTitulo": "Official Schedule Poster", "programacao.cliqueAmpliar": "Click to zoom",
           "programacao.ampliarBtn": "Zoom Image", "programacao.verTelaCheia": "Full Screen",
           "programacao.baixarBtn": "Download Schedule",
@@ -1617,8 +1671,8 @@
           "checkout.step1Label": "Attendee Registration Form",
           "checkout.regDayPass": "Selected Day (Day Pass)",
           "checkout.regDayPassPlaceholder": "Select day...",
-          "checkout.regDayPassSat": "Saturday (Jan 2) • Workshops + Na Pista",
-          "checkout.regDayPassSun": "Sunday (Jan 3) • Workshops + Gold & Fire",
+          "checkout.regDayPassSat": "Saturday (Jan 2) • Workshops + Gold & Fire",
+          "checkout.regDayPassSun": "Sunday (Jan 3) • Workshops + Na Pista",
           "checkout.regNome": "Full Name", "checkout.regNomePlaceholder": "Ex: Marina Silva",
           "checkout.regInstagram": "Instagram (@handle)", "checkout.regInstagramPlaceholder": "@yourhandle",
           "checkout.regTelefone": "Phone / WhatsApp", "checkout.regTelefonePlaceholder": "+55 21 99999-9999",
@@ -1665,6 +1719,7 @@
           "djs.subtitle": "Zouk, R&B, Reggaeton, Chillout, Transcendental y ritmos hipnóticos seleccionados para noches memorables.",
           "programacao.eyebrow": "CRONOGRAMA", "programacao.title": "Programación",
           "programacao.subtitle": "Consulta los bloques principales de clases y fiestas y descarga el cronograma oficial completo.",
+          "programacao.artesFestasTitulo": "Artes de las Fiestas Oficiales",
           "programacao.arteTitulo": "Arte Oficial del Cronograma", "programacao.cliqueAmpliar": "Haz clic para ampliar",
           "programacao.ampliarBtn": "Ampliar Imagen", "programacao.verTelaCheia": "Pantalla Completa",
           "programacao.baixarBtn": "Descargar Cronograma",
@@ -1679,8 +1734,8 @@
           "checkout.step1Label": "Ficha de Inscripción del Participante",
           "checkout.regDayPass": "Día Elegido (Day Pass)",
           "checkout.regDayPassPlaceholder": "Selecciona el día...",
-          "checkout.regDayPassSat": "Sábado (02/01) • Workshops + Na Pista",
-          "checkout.regDayPassSun": "Domingo (03/01) • Workshops + Gold & Fire",
+          "checkout.regDayPassSat": "Sábado (02/01) • Workshops + Gold & Fire",
+          "checkout.regDayPassSun": "Domingo (03/01) • Workshops + Na Pista",
           "checkout.regNome": "Nombre Completo", "checkout.regNomePlaceholder": "Ej: Marina Silva",
           "checkout.regInstagram": "Instagram (@usuario)", "checkout.regInstagramPlaceholder": "@tuusuario",
           "checkout.regTelefone": "Teléfono / WhatsApp", "checkout.regTelefonePlaceholder": "+55 21 99999-9999",
@@ -2352,6 +2407,35 @@
         `;
       }).join("");
 
+      const partyArts = prog.artesFestas || [];
+      document.getElementById("programacao-party-arts").innerHTML = partyArts.map((arte, idx) => {
+        const fallbackSrc = makePartyArtFallbackSvg(arte.titulo, t(arte.subtitulo), arte.accentColor || "#FACC15");
+        const src = (arte.arteUrl && arte.arteUrl.trim()) ? arte.arteUrl.trim() : fallbackSrc;
+        return `
+          <button
+            type="button"
+            onclick="openPartyArtLightbox(${idx})"
+            class="group relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#050507] border border-white/10 hover:border-gold-400/60 transition-all text-left cursor-zoom-in"
+          >
+            <img
+              src="${escapeHtml(src)}"
+              data-fallback="${escapeHtml(fallbackSrc)}"
+              onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }"
+              alt="Arte oficial da festa ${escapeHtml(arte.titulo)}"
+              loading="lazy"
+              class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3 flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-extrabold uppercase tracking-widest text-gold-300">${escapeHtml(t(arte.tag))}</span>
+                <span class="block text-xs font-display font-bold text-white truncate">${escapeHtml(arte.titulo)}</span>
+              </div>
+              <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider text-gold-300 opacity-85 group-hover:opacity-100">${escapeHtml(uiText("programacao.ampliarBtn"))}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
       const posterUrl = prog.imagemCronogramaUrl;
       document.getElementById("schedule-poster-img").src = posterUrl;
       document.getElementById("schedule-modal-img").src = posterUrl;
@@ -2361,6 +2445,19 @@
       const cleanUrl = posterUrl.split("?")[0].toLowerCase();
       const ext = cleanUrl.endsWith(".png") ? "png" : (cleanUrl.endsWith(".jpg") || cleanUrl.endsWith(".jpeg")) ? "jpg" : "svg";
       downloadBtn.setAttribute("download", `AZR-Cronograma-Oficial.${ext}`);
+    }
+
+    function openPartyArtLightbox(idx) {
+      const arte = (SITE_CONFIG.programacao.artesFestas || [])[idx];
+      if (!arte) return;
+      const fallbackSrc = makePartyArtFallbackSvg(arte.titulo, t(arte.subtitulo), arte.accentColor || "#FACC15");
+      const src = (arte.arteUrl && arte.arteUrl.trim()) ? arte.arteUrl.trim() : fallbackSrc;
+      const imgEl = document.getElementById("schedule-modal-img");
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackSrc; };
+      imgEl.src = src;
+      imgEl.alt = `Arte da festa ${arte.titulo}`;
+      document.getElementById("schedule-modal-caption").textContent = `${arte.titulo} • ${t(arte.tag)}`;
+      setModalVisible("schedule-modal", true);
     }
 
     function renderLotesAndPasses() {
@@ -2615,7 +2712,12 @@
     const toggleMobileMenu = () => document.getElementById("mobile-menu").classList.toggle("hidden");
     const openTeaserModal = () => { if (isTeaserEnabled()) openVideoModal("AZR — Teaser Oficial", SITE_CONFIG.hero.teaserVideoUrl, "teaser"); };
     const openConceptVideo = () => { if (isConceptVideoEnabled()) openVideoModal(t(SITE_CONFIG.conceito.labelVideo), SITE_CONFIG.conceito.videoApresentacaoUrl, "manifesto"); };
-    const openScheduleLightbox = () => { setModalVisible("schedule-modal", true); trackEvent("ViewContent", { content_name: "Cronograma Oficial AZR", content_category: "schedule" }); };
+    const openScheduleLightbox = () => {
+      document.getElementById("schedule-modal-img").src = SITE_CONFIG.programacao.imagemCronogramaUrl;
+      document.getElementById("schedule-modal-caption").textContent = uiText("programacao.arteTitulo");
+      setModalVisible("schedule-modal", true);
+      trackEvent("ViewContent", { content_name: "Cronograma Oficial AZR", content_category: "schedule" });
+    };
     const closeScheduleLightbox = (e) => { if (!e || e.target.id === "schedule-modal") setModalVisible("schedule-modal", false); };
     const openPolicyModal = () => setModalVisible("policy-modal", true);
     const closePolicyModal = () => setModalVisible("policy-modal", false);
