@@ -540,7 +540,7 @@
                 <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                 <span data-i18n="programacao.verTelaCheia"></span>
               </button>
-              <a id="schedule-download-btn" href="#" download="AZR-Cronograma-Oficial.svg" class="flex-1 py-3 px-4 rounded-xl gold-gradient-bg text-black text-xs font-display font-extrabold uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center gap-2">
+              <a id="schedule-download-btn" href="#" download="AZR-Cronograma-Oficial.jpeg" class="flex-1 py-3 px-4 rounded-xl gold-gradient-bg text-black text-xs font-display font-extrabold uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 <span data-i18n="programacao.baixarBtn"></span>
               </a>
@@ -897,17 +897,17 @@
         <g font-family="Inter, Arial, sans-serif">
           <rect x="75" y="250" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="295" fill="#FACC15" font-size="15" font-weight="800">Dia 1 • Workshops + LAB</text>
-          <text x="110" y="330" fill="#FAFAFA" font-size="22" font-weight="700">13h00 — Técnicas Iniciais &amp; Conexão</text>
+          <text x="110" y="330" fill="#FAFAFA" font-size="22" font-weight="700">14h00 — Técnicas Iniciais &amp; Conexão</text>
           <text x="110" y="362" fill="#A1A1AA" font-size="15">Rua da Passagem, 172 • Botafogo</text>
 
           <rect x="75" y="420" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="465" fill="#FACC15" font-size="15" font-weight="800">Gold &amp; Fire • OPENING NIGHT - Gold And Fire</text>
-          <text x="110" y="500" fill="#FAFAFA" font-size="22" font-weight="700">às 23:00 — Gold &amp; Fire - Festa Oficial de Abertura</text>
+          <text x="110" y="500" fill="#FAFAFA" font-size="22" font-weight="700">às 22:00 — Gold &amp; Fire - Festa Oficial de Abertura</text>
           <text x="110" y="532" fill="#A1A1AA" font-size="15">Rua Riachuelo, 20 • Centro / Lapa</text>
 
           <rect x="75" y="590" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
           <text x="110" y="635" fill="#FACC15" font-size="15" font-weight="800">Dia 2 • Workshops + Encerramento</text>
-          <text x="110" y="670" fill="#FAFAFA" font-size="22" font-weight="700">13h00 — Estudo Criativo &amp; Encerramento</text>
+          <text x="110" y="670" fill="#FAFAFA" font-size="22" font-weight="700">14h00 — Estudo Criativo &amp; Encerramento</text>
           <text x="110" y="702" fill="#A1A1AA" font-size="15">Rua da Passagem, 172 • Botafogo</text>
 
           <rect x="75" y="760" width="650" height="140" rx="16" fill="#15151C" stroke="#FACC15" stroke-opacity="0.32"/>
@@ -1289,7 +1289,11 @@
         }
       ],
       programacao: {
-        imagemCronogramaUrl: DEFAULT_SCHEDULE_SVG,
+        imagemCronogramaUrl: {
+          pt: "https://raw.githubusercontent.com/matheuslage89/azr-assets/365be35e9fe4294838c0f6c325364156ae0c045a/O%20cronograma.jpeg",
+          en: "https://raw.githubusercontent.com/matheuslage89/azr-assets/365be35e9fe4294838c0f6c325364156ae0c045a/The%20Cronograma.jpeg",
+          es: "https://raw.githubusercontent.com/matheuslage89/azr-assets/365be35e9fe4294838c0f6c325364156ae0c045a/El%20cronograma.jpeg"
+        },
         artesFestas: [
           {
             id: "gold-and-fire",
@@ -1313,9 +1317,9 @@
             ativo: true,
             tipo: "aula",
             titulo: { pt: "Workshops 2-JAN", en: "Workshops JAN 2", es: "Workshops 2-ENE" },
-            dataHorario: { pt: "Sábado • 13h00", en: "Saturday • 1:00 PM", es: "Sábado • 14:00" },
+            dataHorario: { pt: "Sábado • 13h00", en: "Saturday • 1:00 PM", es: "Sábado • 13:00" },
             local: "Espaço Improviso II — Rua da Passagem, 172 — Botafogo",
-            descricao: { pt: "Aulas a partir de 13h + Alternative LAB RIO", en: "Classes starting at 1 PM + Alternative LAB RIO", es: "Clases desde las 14:00 + Alternative LAB RIO" }
+            descricao: { pt: "Aulas a partir de 13h + Alternative LAB RIO", en: "Classes starting at 1 PM + Alternative LAB RIO", es: "Clases desde las 13:00 + Alternative LAB RIO" }
           },
           {
             ativo: true,
@@ -1333,9 +1337,9 @@
             ativo: true,
             tipo: "aula",
             titulo: { pt: "Workshops 3-JAN", en: "Workshops JAN 3", es: "Workshops 3-ENE" },
-            dataHorario: { pt: "Domingo • 13h00", en: "Sunday • 1:00 PM", es: "Domingo • 14:00" },
+            dataHorario: { pt: "Domingo • 13h00", en: "Sunday • 1:00 PM", es: "Domingo • 13:00" },
             local: "Espaço Improviso II — Rua da Passagem, 172 — Botafogo",
-            descricao: { pt: "Aulas a partir de 13h + Encerramento", en: "Classes starting at 1 PM + Closing Gathering", es: "Clases desde las 14:00 + Cierre" }
+            descricao: { pt: "Aulas a partir de 13h + Encerramento", en: "Classes starting at 1 PM + Closing Gathering", es: "Clases desde las 13:00 + Cierre" }
           },
           {
             ativo: true,
@@ -1788,6 +1792,13 @@
     const isTeaserEnabled = () => Boolean(SITE_CONFIG.hero.teaserVideoAtivo && SITE_CONFIG.hero.teaserVideoUrl?.trim());
     const isConceptVideoEnabled = () => Boolean(SITE_CONFIG.conceito.videoApresentacaoAtivo && SITE_CONFIG.conceito.videoApresentacaoUrl?.trim());
     const isTeacherVideoEnabled = (prof) => Boolean(prof?.videoDemoAtivo && prof?.videoDemoUrl?.trim());
+
+    function getSchedulePosterUrl() {
+      const cfg = SITE_CONFIG.programacao?.imagemCronogramaUrl;
+      if (!cfg) return DEFAULT_SCHEDULE_SVG;
+      if (typeof cfg === "string") return cfg.trim() || DEFAULT_SCHEDULE_SVG;
+      return (cfg[currentLang] || cfg.pt || cfg.en || cfg.es || "").trim() || DEFAULT_SCHEDULE_SVG;
+    }
 
     function renderVenueShowcases() {
       const container = document.getElementById("venue-showcases-grid");
@@ -2436,15 +2447,19 @@
         `;
       }).join("");
 
-      const posterUrl = prog.imagemCronogramaUrl;
-      document.getElementById("schedule-poster-img").src = posterUrl;
-      document.getElementById("schedule-modal-img").src = posterUrl;
+      const posterUrl = getSchedulePosterUrl();
+      const posterImg = document.getElementById("schedule-poster-img");
+      const modalImg = document.getElementById("schedule-modal-img");
+      posterImg.onerror = () => { posterImg.onerror = null; posterImg.src = DEFAULT_SCHEDULE_SVG; };
+      modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = DEFAULT_SCHEDULE_SVG; };
+      posterImg.src = posterUrl;
+      modalImg.src = posterUrl;
 
       const downloadBtn = document.getElementById("schedule-download-btn");
       downloadBtn.href = posterUrl;
       const cleanUrl = posterUrl.split("?")[0].toLowerCase();
-      const ext = cleanUrl.endsWith(".png") ? "png" : (cleanUrl.endsWith(".jpg") || cleanUrl.endsWith(".jpeg")) ? "jpg" : "svg";
-      downloadBtn.setAttribute("download", `AZR-Cronograma-Oficial.${ext}`);
+      const ext = cleanUrl.endsWith(".jpeg") ? "jpeg" : cleanUrl.endsWith(".jpg") ? "jpg" : cleanUrl.endsWith(".png") ? "png" : "svg";
+      downloadBtn.setAttribute("download", `AZR-Cronograma-Oficial-${currentLang.toUpperCase()}.${ext}`);
     }
 
     function openPartyArtLightbox(idx) {
@@ -2713,8 +2728,12 @@
     const openTeaserModal = () => { if (isTeaserEnabled()) openVideoModal("AZR — Teaser Oficial", SITE_CONFIG.hero.teaserVideoUrl, "teaser"); };
     const openConceptVideo = () => { if (isConceptVideoEnabled()) openVideoModal(t(SITE_CONFIG.conceito.labelVideo), SITE_CONFIG.conceito.videoApresentacaoUrl, "manifesto"); };
     const openScheduleLightbox = () => {
-      document.getElementById("schedule-modal-img").src = SITE_CONFIG.programacao.imagemCronogramaUrl;
-      document.getElementById("schedule-modal-caption").textContent = uiText("programacao.arteTitulo");
+      const posterUrl = getSchedulePosterUrl();
+      const modalImg = document.getElementById("schedule-modal-img");
+      modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = DEFAULT_SCHEDULE_SVG; };
+      modalImg.src = posterUrl;
+      modalImg.alt = `Cronograma Oficial (${currentLang.toUpperCase()}) — Alternative Zouk Rio 2027`;
+      document.getElementById("schedule-modal-caption").textContent = `${uiText("programacao.arteTitulo")} (${currentLang.toUpperCase()})`;
       setModalVisible("schedule-modal", true);
       trackEvent("ViewContent", { content_name: "Cronograma Oficial AZR", content_category: "schedule" });
     };
